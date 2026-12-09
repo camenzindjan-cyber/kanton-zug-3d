@@ -6,6 +6,7 @@ const root=path.resolve(__dirname,'../..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const workflow=read('.github/workflows/browser-release-gate.yml');
 const runner=read('tests/browser/run_browser_matrix.py');
+const auditRunner=read('new-engine/automation/audit-runner.js');
 const gate=read('scripts/release-gate.sh');
 const pkg=JSON.parse(read('package.json'));
 check('Playwright pinned dependency declared',read('requirements-test.txt').includes('playwright==1.57.0'));
@@ -21,5 +22,5 @@ check('V145 uses separate audit database namespace',read('new-engine/storage/aud
 check('browser policy diagnosis is recorded',fs.existsSync(path.join(root,'new-engine/reports/V145-BROWSER-URSACHENANALYSE.json')));
 check('real 21,573-building NE-003 scan is asserted',runner.includes('adapterCount')&&runner.includes('scanned')&&runner.includes('21573'));
 check('facade candidate mesh topology is validated',runner.includes('facade_mesh_sample')&&runner.includes('validateGeometry'));
-check('roof measurement and UV coverage is reported',runner.includes('roofDataCoverageSample')&&runner.includes('roofMeasurementBuildings'));
+check('roof measurement and UV coverage is reported',runner.includes('roofDataCoverageSample')&&auditRunner.includes('roofMeasurementBuildings')&&auditRunner.includes('roofUVBuildings'));
 if(failed){console.error(`${failed} failed, ${passed} passed`);process.exit(1);}console.log(`V145 tests passed: ${passed}.`);
