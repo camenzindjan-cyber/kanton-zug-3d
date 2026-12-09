@@ -24,9 +24,9 @@ Der Workflow **Kanton Zug 3D – V145 engine audit** führt folgende Jobs aus:
 2. `Chromium, Firefox, WebKit, smartphone and tablet`
 3. `Release gate – no deployment`
 
-Für `main` müssen in GitHub Settings → Branches (oder Rulesets) die Optionen **Require a pull request before merging** und **Require status checks to pass before merging** aktiviert werden. Als Checks die drei oben genannten Jobnamen auswählen, sobald sie in GitHub angeboten werden. Mindestens eine Freigabe und das Blockieren veralteter Review-Freigaben sind zusätzlich sinnvoll.
+Für `main` **und** `import/v145-extracted` (enthält die unveränderte V141-Quelle und Originalgeometrien) müssen in GitHub Settings → Branches (oder Rulesets) die Optionen **Require a pull request before merging** und **Require status checks to pass before merging** aktiviert werden. Zusätzlich **Do not allow force pushes**, **Do not allow deletions** und **Require review from Code Owners** aktivieren. `CODEOWNERS` ist vorhanden, erzwingt aber ohne diese Regel keine Freigabe. Als Checks die drei oben genannten Jobnamen auswählen, sobald sie in GitHub angeboten werden. Mindestens eine Freigabe und das Blockieren veralteter Review-Freigaben sind zusätzlich sinnvoll.
 
-**Einschränkung:** Die verbundene GitHub-Integration stellt in dieser Sitzung nur lesende Branch-/Ruleset-Endpunkte und Datei-/Branch-Aktionen bereit. Sie kann Branch-Protection-Regeln nicht administrativ setzen oder deren Status vollständig auslesen. Deshalb ist die Durchsetzung noch nicht als eingerichtet bestätigt. Ein CODEOWNERS-Eintrag allein erzwingt keine Reviews.
+**Aktueller Status (09.12.2026):** GitHub meldet `main` und `import/v145-extracted` als `protected: false`. Der Rulesets-Endpunkt antwortet für dieses private Repository mit `403 – Upgrade to GitHub Pro or make this repository public`; die Branch-Protection-Endpunkte sind für die verbundene Integration nicht administrativ zugänglich. Ich habe das Repository nicht öffentlich gemacht und keine Schutzregel als eingerichtet ausgegeben. Die erforderlichen Regeln müssen nach Freischaltung von GitHub Pro durch den Repository-Inhaber gespeichert und anschliessend mit `protected: true` kontrolliert werden. Ein CODEOWNERS-Eintrag allein erzwingt keine Reviews.
 
 ## Tests und Nachweise
 - Node-/Geometrie-/Regression-/synthetischer Kapazitätstest.
@@ -63,6 +63,18 @@ Es werden ausschliesslich konservative Kandidaten für exakt aufeinanderfolgende
 - Dach-Bounding-Boxes sind keine vollständige Dach-Polygonprüfung.
 - LOD-Zählung ohne Streaming-Ereignisse beweist keine korrekte Kachelverwaltung.
 - Screenshot-Erzeugung allein beweist keine visuelle Korrektheit.
+
+## Tatsächlicher Prüfstand
+- Arbeitsbranch: `work/v145-github-hardening`, Commit `220960365457c05eaf6782fc2ef1e184a3d62b27`.
+- `main` bleibt auf `6ddbf0286a60c3338820a68bc7c5304696db278e`; `import/v145-extracted` bleibt auf `2c89558b5885cd7c7383bd770eafed9a3bec1cbf`.
+- Manuelle Rückfallbranches sichern beide Ausgangsstände; der automatische Backup-Workflow für den Arbeitsbranch wurde erfolgreich ausgeführt und hat denselben Commit `2209603` gesichert.
+- Core-Job des Actions-Laufs `48415840518`: erfolgreich. Berichtsexport 5 Tests, NE-001 9, NE-002 10, V144 11, V145 22; JavaScript-Syntaxprüfung 19 Dateien.
+- Synthetischer Kapazitätstest: 21'573 künstliche Datensätze, 21'573 gültig, 0 ungültig, 0 nicht bewertet, keine Quellmutation; 1'533 ms. **Kein echter Gebäudescannachweis.**
+- Chromium-/Firefox-/WebKit-/Touchmatrix läuft noch. Echter NE-003-Scan, FPS-/RAM-Werte, Screenshots und Browserberichte sind erst nach Abschluss des Browserjobs bestätigt.
+- Dachmesh-Inventur ist nicht vollständig verfügbar: Dachmess-/UV-Abdeckung und geladene Dachkacheln werden gezählt; echte Dach-Buffer werden nicht validiert.
+- LOD-/Streaming-Diagnostik erfasst LOD-/Szenenobjekte und Kamerareaktion; Tile-Residency-Ereignisse sind nicht instrumentiert.
+- Fassadenkandidaten werden nur stichprobenartig generiert; V141-Live-Mesh-Prüfung erfasst vorhandene Szene-Meshes. Das ist noch keine vollständige Neugenerierung/Prüfung aller Fassadenmesh-Flächen.
+- Mobile Profile sind emulierte Playwright-Profile, keine physischen Geräte.
 
 ## Freigaberegel
 Kein Merge nach `main`, keine produktive NE-003-Umschaltung, keine automatische Reparatur und kein itch.io-Deployment ohne ausdrücklich erteilte Freigabe und bestandene Prüfungen.
