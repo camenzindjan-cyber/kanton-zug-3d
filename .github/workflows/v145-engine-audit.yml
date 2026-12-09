@@ -1,22 +1,30 @@
 name: Kanton Zug 3D – V145 engine audit
+
 on:
   push:
-    branches: [import/v145-extracted]
+    branches: [import/v145-extracted, work/v145-github-hardening]
     paths:
       - 'imported-v145/zug126-work/**'
       - '.github/workflows/v145-engine-audit.yml'
   pull_request:
-    branches: [main]
+    branches: [main, import/v145-extracted]
     paths:
       - 'imported-v145/zug126-work/**'
       - '.github/workflows/v145-engine-audit.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: v145-audit-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   core-tests:
-    name: NE-003 geometry, regression and syntax tests
-    runs-on: ubuntu-latest
+    name: NE-003 geometry, regression, stress and syntax
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: imported-v145/zug126-work
@@ -33,13 +41,23 @@ jobs:
       - name: Install project dependencies
         run: npm ci --ignore-scripts
       - name: Run core, geometry, regression, stress and syntax tests
-        run: npm run test:local:core
+        run: |
+          mkdir -p artifacts/ci
+          set -o pipefail
+          npm run test:local:core 2>&1 | tee artifacts/ci/core-tests.log
+      - name: Upload core test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zug3d-v145-core-test-log
+          path: imported-v145/zug126-work/artifacts/ci/core-tests.log
+          if-no-files-found: warn
+          retention-days: 30
+
   browser-matrix:
     name: Chromium, Firefox, WebKit, smartphone and tablet
-    runs-on: ubuntu-latest
-    container:
-      image: mcr.microsoft.com/playwright/python:v1.57.0-noble
-    timeout-minutes: 55
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: imported-v145/zug126-work
@@ -50,33 +68,46 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: imported-v145/zug126-work/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: imported-v145/zug126-work/requirements-test.txt
       - name: Install project dependencies
         run: npm ci --ignore-scripts
-      - name: Verify bundled Playwright browsers
-        run: python -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print('Chromium:', p.chromium.executable_path); print('Firefox:', p.firefox.executable_path); print('WebKit:', p.webkit.executable_path); p.stop()"
+      - name: Install pinned Playwright Python package
+        run: python -m pip install -r requirements-test.txt
+      - name: Install Chromium, Firefox, WebKit and OS dependencies
+        run: python -m playwright install --with-deps chromium firefox webkit
       - name: Run desktop, smartphone and tablet browser matrix
-        run: python tests/browser/run_browser_matrix.py --browsers chromium,firefox,webkit --mobile --tablet
-      - name: Upload browser and audit artifacts
+        run: |
+          mkdir -p artifacts/ci
+          set -o pipefail
+          python tests/browser/run_browser_matrix.py --browsers chromium,firefox,webkit --mobile --tablet 2>&1 | tee artifacts/ci/browser-tests.log
+      - name: Upload browser screenshots, JSON reports and logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: zug3d-v145-engine-audit
-          path: imported-v145/zug126-work/artifacts/browser/
+          name: zug3d-v145-browser-audit
+          path: |
+            imported-v145/zug126-work/artifacts/browser/
+            imported-v145/zug126-work/artifacts/ci/browser-tests.log
           if-no-files-found: warn
           retention-days: 30
+
   release-gate:
     name: Release gate – no deployment
     needs: [core-tests, browser-matrix]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: always()
     steps:
-      - name: Block release unless both test jobs pass
+      - name: Block release unless all required tests pass
         env:
           CORE_RESULT: ${{ needs.core-tests.result }}
           BROWSER_RESULT: ${{ needs.browser-matrix.result }}
         run: |
           if [ "$CORE_RESULT" != "success" ] || [ "$BROWSER_RESULT" != "success" ]; then
-            echo "RELEASE BLOCKED: core or browser/device tests did not pass."
+            echo "::error::RELEASE BLOCKED: core or browser/device tests did not pass."
             exit 1
           fi
-          echo "NE-003 audit passed. No deployment was performed."
+          echo "V145 test gate passed. No deployment was performed."
