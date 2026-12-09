@@ -144,6 +144,39 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
             result["checks"]["facade_mesh_sample"]["validMeshes"] > 0
             and len(result["checks"]["facade_mesh_sample"]["meshFailures"]) == 0
         )
+        # Read-only inventory of the already rendered V141 meshes and loaded roof tiles.
+        result["checks"]["legacy_live_geometry"] = page.evaluate("""() => {
+          if(!window.__p || typeof window.__p.gebaeudeNetzPruefung!=='function') return {available:false};
+          const r=window.__p.gebaeudeNetzPruefung();
+          return {available:true,gepruefteGebaeude:r.gepruefteGebaeude,untersuchteNetze:r.untersuchteNetze,
+            wanddreiecke:r.wanddreiecke,nichtZuordenbareDreiecke:r.nichtZuordenbareDreiecke,
+            offeneKantenGesamt:r.offeneKantenGesamt,geometrischVertikaleOffeneKantenGesamt:r.geometrischVertikaleOffeneKantenGesamt,
+            nichtMannigfaltigeKantenGesamt:r.nichtMannigfaltigeKantenGesamt,auffaelligeGebaeude:r.auffaelligeGebaeude,
+            originaldatenVeraendert:false,einschraenkung:r.einschraenkung};
+        }""")
+        result["checks"]["roof_tile_screening"] = page.evaluate("""() => {
+          if(!window.__p || typeof window.__p.dachAbstimmungPruefung!=='function') return {available:false};
+          const r=window.__p.dachAbstimmungPruefung();
+          return {available:true,geladeneDachkacheln:r.geladeneDachkacheln,gepruefteGebaeude:r.gepruefteGebaeude,
+            auffaelligeGebaeude:r.auffaelligeGebaeude,originalDachdatenVeraendert:r.originalDachdatenVeraendert,
+            hinweis:r.hinweis};
+        }""")
+        # Automated camera viewpoints on two known diagnostic targets; screenshots are evidence, not pixel-perfect proof.
+        result["checks"]["visual_viewpoints"] = page.evaluate("""() => {
+          if(!window.__p || typeof window.__p.inspectorAnsicht!=='function') return {available:false,views:[]};
+          const out=[];
+          [17524,18549].forEach(id=>{for(let view=0;view<9;view++){try{out.push({buildingId:id,view:view,result:window.__p.inspectorAnsicht(id,view)});}catch(e){out.push({buildingId:id,view:view,error:String(e)});}}});
+          return {available:true,views:out,successful:out.filter(x=>x.result&&x.result.ok).length,failed:out.filter(x=>!x.result||!x.result.ok).length};
+        }""")
+        for target in [17524,18549]:
+            for view in range(9):
+                try:
+                    page.evaluate("(args)=>window.__p.inspectorAnsicht(args.id,args.view)", {"id":target,"view":view})
+                    page.wait_for_timeout(120)
+                    shot = OUT / f"{name}-{result['profile']}-building-{target}-view-{view}.png"
+                    page.screenshot(path=str(shot), full_page=False)
+                except Exception:
+                    break
         # Observe a short animation window for actual frame progress.
         result["checks"]["raf"] = page.evaluate("""() => new Promise(resolve => {
           let n=0, t0=performance.now(); function tick(t){n++; if(n>=120) resolve({frames:n,durationMs:Math.round(t-t0),fps:Math.round(n*1000/(t-t0))}); else requestAnimationFrame(tick);} requestAnimationFrame(tick);
@@ -181,7 +214,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
         page.screenshot(path=str(screenshot), full_page=False)
         result["checks"]["screenshot"] = str(screenshot.relative_to(ROOT))
         result["checks"]["page_crashed"] = False
-        result["status"] = "passed" if response and response.status == 200 and result["checks"]["canvas_visible"] and result["checks"]["webgl"].get("available") and result["checks"]["automatic_audit_completed"] and result["checks"]["real_building_scan_complete"] and result["checks"]["facade_mesh_sample_valid"] and not result["pageErrors"] and not result["consoleErrors"] else "failed"
+        result["status"] = "passed" if response and response.status == 200 and result["checks"]["canvas_visible"] and result["checks"]["webgl"].get("available") and result["checks"]["automatic_audit_completed"] and result["checks"]["real_building_scan_complete"] and result["checks"]["facade_mesh_sample_valid"] and result["checks"]["legacy_live_geometry"].get("available") and result["checks"]["legacy_live_geometry"].get("gepruefteGebaeude",0)>0 and not result["pageErrors"] and not result["consoleErrors"] else "failed"
         context.close()
     except Exception as exc:
         result["error"] = str(exc)
