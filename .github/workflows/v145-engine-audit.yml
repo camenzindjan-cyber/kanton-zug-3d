@@ -16,7 +16,7 @@ permissions:
 jobs:
   engine-audit:
     name: NE-003 core + browser/device matrix
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 55
     defaults:
       run:
@@ -56,7 +56,7 @@ jobs:
   release-gate:
     name: Release gate – no deployment
     needs: engine-audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: always()
     steps:
       - name: Block release unless audit passes
