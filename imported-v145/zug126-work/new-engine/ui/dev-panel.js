@@ -21,7 +21,7 @@
   function showStats(items){stats.textContent='';items.forEach(function(x){var c=el('div',{});c.style.cssText='padding:6px;background:#26313d;border-radius:5px;overflow-wrap:anywhere';c.textContent=x[0]+': '+String(x[1]);stats.appendChild(c);});}
   function showReport(r,label){
    last=r;var s=r.summary||{};
-   showStats([['Engine',r.engine||'NE-002'],['Gebäude',s.total===undefined?'—':Number(s.total).toLocaleString('de-CH')],['Gültig',s.valid===undefined?'—':s.valid],['Auffällig',s.invalid===undefined?'—':s.invalid],['Befunde',s.issues===undefined?'—':s.issues],['Kandidaten',s.safeRepairCandidates===undefined?(r.repairCandidates||[]).length:s.safeRepairCandidates],['Speicher',r.storageMode||'—'],['Sichtprüfung',s.visualChecksCompleted===undefined?0:s.visualChecksCompleted]]);
+   showStats([['Engine',r.engine||'NE-002'],['Gebäude',s.total===undefined?'—':Number(s.total).toLocaleString('de-CH')],['Gültig',s.valid===undefined?'—':s.valid],['Auffällig',s.invalid===undefined?'—':s.invalid],['Befunde',s.issues===undefined?'—':s.issues],['Kandidaten',s.safeRepairCandidates===undefined?(r.repairCandidates||[]).length:s.safeRepairCandidates],['Speicher',r.storageMode||'—'],['Dachmessdaten',s.roofMeasurementBuildings===undefined?'—':s.roofMeasurementBuildings],['Dach-UV-Daten',s.roofUVBuildings===undefined?'—':s.roofUVBuildings],['Dachkacheln',s.roofTileKeysAvailable===undefined?'—':s.roofTileKeysAvailable],['Dach-Mesh geprüft',s.roofGeometryValidated===undefined?0:s.roofGeometryValidated],['Sichtprüfung',s.visualChecksCompleted===undefined?0:s.visualChecksCompleted]]);
    output.textContent=JSON.stringify(r,null,2);
    say(label+' abgeschlossen. Quelldaten unverändert; keine Reparatur und keine Szenenintegration.');
   }
