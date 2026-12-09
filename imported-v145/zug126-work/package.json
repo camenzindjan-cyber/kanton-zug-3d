@@ -4,7 +4,7 @@
   "private": true,
   "description": "Kanton Zug 3D – browser testing and release gates",
   "scripts": {
-    "test:node": "node new-engine/tests/node-tests.js && node new-engine/tests/ne002-tests.js && node new-engine/tests/v144-tests.js && node new-engine/tests/v145-tests.js && node new-engine/tests/stress-21573.js",
+    "test:node": "node new-engine/tests/node-tests.js && node new-engine/tests/report-exporter-tests.js && node new-engine/tests/ne002-tests.js && node new-engine/tests/v144-tests.js && node new-engine/tests/v145-tests.js && node new-engine/tests/stress-21573.js",
     "test:browsers": "python tests/browser/run_browser_matrix.py --browsers chromium,firefox,webkit --mobile",
     "release:gate": "bash scripts/release-gate.sh",
     "test:local:core": "npm run test:node && npm run test:syntax",
