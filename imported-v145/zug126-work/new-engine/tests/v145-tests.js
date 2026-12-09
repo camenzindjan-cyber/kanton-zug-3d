@@ -19,4 +19,7 @@ check('CI release job blocks failed browser matrix',workflow.includes('RELEASE B
 check('CI workflow has no itch.io publish action',!workflow.toLowerCase().includes('itchio')&&!workflow.toLowerCase().includes('butler'));
 check('V145 uses separate audit database namespace',read('new-engine/storage/audit-store.js').includes('zug3d-audit-v145'));
 check('browser policy diagnosis is recorded',fs.existsSync(path.join(root,'new-engine/reports/V145-BROWSER-URSACHENANALYSE.json')));
+check('real 21,573-building NE-003 scan is asserted',runner.includes('adapterCount')&&runner.includes('scanned')&&runner.includes('21573'));
+check('facade candidate mesh topology is validated',runner.includes('facade_mesh_sample')&&runner.includes('validateGeometry'));
+check('roof measurement and UV coverage is reported',runner.includes('roofDataCoverageSample')&&runner.includes('roofMeasurementBuildings'));
 if(failed){console.error(`${failed} failed, ${passed} passed`);process.exit(1);}console.log(`V145 tests passed: ${passed}.`);
