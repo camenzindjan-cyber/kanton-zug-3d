@@ -2,6 +2,7 @@
 
 ## V145/V146 – Validierungs- und Diagnoseausbau (in Entwicklung, nicht veröffentlicht)
 - Neuer Backup- und Arbeitsbranch für die nächste Prüfphase.
+- Automatischer Zeitstempel-Backup-Workflow für jeden Push auf den V145/V146-Arbeitsbranch; erster Lauf erfolgreich.
 - V141-Adapter mit begrenztem LRU-Cache und defensiven Kopien.
 - Quellfingerprints umfassen Grundriss, Attribute und Provenienzflags.
 - Vollscan prüft Datensätze zusätzlich mit einem uncached fresh read auf unerwartete Änderungen.
