@@ -10,7 +10,7 @@
 
 ## Automatische Rückfallversionen
 
-Der Workflow `.github/workflows/automatic-branch-backup.yml` erstellt bei jedem Push auf `work/v145-github-hardening` einen eigenen Backup-Branch. Der Name enthält UTC-Zeitstempel und Quell-Commit. Die Sicherung verweist auf genau diesen Commit und verändert `main` nicht.
+Der Workflow `.github/workflows/automatic-branch-backup.yml` erstellt bei jedem Push auf `work/v145-github-hardening` einen eigenen Backup-Branch. Die Sicherung wurde für die Commits `2209603` und `4b13d95` erfolgreich ausgeführt. Der tägliche Snapshot-Workflow für `main` und `import/v145-extracted` liegt derzeit im Pull Request; er wird erst aktiv, wenn die Workflow-Datei in die jeweiligen Branches übernommen wurde. Für beide Ausgangsbranches existieren bereits manuelle Snapshots. Der Name enthält UTC-Zeitstempel und Quell-Commit. Die Sicherung verweist auf genau diesen Commit und verändert `main` nicht.
 
 Der erste automatische Lauf wurde erfolgreich ausgeführt:
 - Quell-Commit: `f43f86910f1c7a9bd67e11a0d203045208f94e0e`
@@ -53,6 +53,13 @@ Die NE-003-Diagnose exportiert zusätzlich JSON, CSV und HTML.
 ## Cache
 Der V141-Adapter verwendet einen begrenzten LRU-Cache mit 512 Einträgen. Nach aussen werden stets defensive Kopien geliefert. `getBuildingFresh` umgeht den Cache und wird für den Unverändertheitsvergleich verwendet. Der Cache verändert keine Quelldaten.
 
+## Mesh- und Dachdiagnostik
+- `wallGenerator.validateGeometry` prüft finite Positions-/Normalwerte, degenerierte Dreiecke, doppelte Flächen, offene Kanten und Non-Manifold-Kanten. Offene Kanten bleiben als Messwert sichtbar; sie sind nicht pauschal ein Fehler.
+- `wallGenerator.validateRoofGeometry` prüft Dreiecksorientierung (nach oben/unten), Flächeninhalt, Dachrandkanten und – wenn ein Wandmesh mitgeliefert wird – exakte Dach-Wand-Randkantenübereinstimmung.
+- Zwei synthetische Dachtests sind im Core-Job bestanden: korrekt orientiertes Dach mit vier passenden Wandrandkanten sowie Zurückweisung invertierter Dreiecksorientierung.
+- Diese Tests belegen das Prüfverfahren, nicht die Prüfung realer V141-Dachmeshes. Die Dach-Buffer der Bestandskarte sind über die Read-only-Diagnose-API noch nicht vollständig erreichbar.
+- Selbstüberschneidungen, überlappende Dreiecke, UV-Nahtfehler und eine vollständige Normalkonsistenzprüfung aller realen Gebäudemeshes sind noch nicht abgedeckt.
+
 ## Reparaturkandidaten
 Es werden ausschliesslich konservative Kandidaten für exakt aufeinanderfolgende doppelte Koordinaten vorgeschlagen. Kandidaten werden weder automatisch angewendet noch in die Hauptszene integriert.
 
@@ -68,11 +75,11 @@ Es werden ausschliesslich konservative Kandidaten für exakt aufeinanderfolgende
 - Arbeitsbranch: `work/v145-github-hardening`, Commit `220960365457c05eaf6782fc2ef1e184a3d62b27`.
 - `main` bleibt auf `6ddbf0286a60c3338820a68bc7c5304696db278e`; `import/v145-extracted` bleibt auf `2c89558b5885cd7c7383bd770eafed9a3bec1cbf`.
 - Manuelle Rückfallbranches sichern beide Ausgangsstände; der automatische Backup-Workflow für den Arbeitsbranch wurde erfolgreich ausgeführt und hat denselben Commit `2209603` gesichert.
-- Core-Job des Actions-Laufs `48415840518`: erfolgreich. Berichtsexport 5 Tests, NE-001 9, NE-002 10, V144 11, V145 22; JavaScript-Syntaxprüfung 19 Dateien.
-- Synthetischer Kapazitätstest: 21'573 künstliche Datensätze, 21'573 gültig, 0 ungültig, 0 nicht bewertet, keine Quellmutation; 1'533 ms. **Kein echter Gebäudescannachweis.**
-- Chromium-/Firefox-/WebKit-/Touchmatrix läuft noch. Echter NE-003-Scan, FPS-/RAM-Werte, Screenshots und Browserberichte sind erst nach Abschluss des Browserjobs bestätigt.
+- Core-Job des Actions-Laufs `48416890806` auf Commit `26dff1e616531ae704323f8841e85e81be8d456d`: erfolgreich. Node-Geometrie-/Adaptertests 15, Berichtsexport 5, NE-002 10, V144 11, V145 23; JavaScript-Syntaxprüfung 19 Dateien.
+- Synthetischer Kapazitätstest: 21'573 künstliche Datensätze, 21'573 gültig, 0 ungültig, 0 nicht bewertet, keine Quellmutation; 1'187 ms. **Kein echter Gebäudescannachweis.**
+- Chromium-/Firefox-/WebKit-/Touchmatrix des Laufs `48416890806` ist noch in Ausführung. Echter NE-003-Scan, FPS-/RAM-Werte, Screenshots und Browserberichte sind erst nach Abschluss des Browserjobs bestätigt.
 - Dachmesh-Inventur ist nicht vollständig verfügbar: Dachmess-/UV-Abdeckung und geladene Dachkacheln werden gezählt; echte Dach-Buffer werden nicht validiert.
-- LOD-/Streaming-Diagnostik führt 24 wechselnde Kamera-Wheel-Ereignisse aus und misst Kamera-/LOD-/Szenenobjektänderungen; Tile-Residency-Ereignisse sind weiterhin nicht instrumentiert.
+- LOD-/Streaming-Stresstest führt 24 wechselnde Kamera-Wheel-Ereignisse aus und misst Kamera-/LOD-/Szenenobjektänderungen; Tile-Residency-Ereignisse sind weiterhin nicht instrumentiert.
 - Fassadenkandidaten werden nur stichprobenartig generiert; V141-Live-Mesh-Prüfung erfasst vorhandene Szene-Meshes. Das ist noch keine vollständige Neugenerierung/Prüfung aller Fassadenmesh-Flächen.
 - Mobile Profile sind emulierte Playwright-Profile, keine physischen Geräte.
 
