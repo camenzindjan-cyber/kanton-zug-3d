@@ -14,8 +14,8 @@
   var controls=el('div',{});controls.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center';
   var idInput=el('input',{type:'number',min:'0',step:'1',inputmode:'numeric','aria-label':'Gebäude-ID',placeholder:'Gebäude-ID'});
   idInput.style.cssText='width:125px;min-height:32px;background:#111b25;color:#fff;border:1px solid #71869a;border-radius:6px;padding:5px;font:inherit';
-  var scan=el('button',{},'Vollscan starten'),inspect=el('button',{},'Gebäude prüfen'),wall=el('button',{},'Fassaden-Kandidat prüfen'),targets=el('button',{},'14 NE-002-Ziele'),candidates=el('button',{},'Reparaturkandidaten'),reportBtn=el('button',{},'JSON exportieren'),issuesBtn=el('button',{},'CSV exportieren');
-  [scan,inspect,wall,targets,candidates,reportBtn,issuesBtn].forEach(function(b){b.type='button';b.style.cssText='background:#263849;color:white;border:1px solid #71869a;border-radius:6px;padding:7px 9px;font:inherit;cursor:pointer'});
+  var scan=el('button',{},'Vollscan starten'),inspect=el('button',{},'Gebäude prüfen'),wall=el('button',{},'Fassaden-Kandidat prüfen'),targets=el('button',{},'14 NE-002-Ziele'),candidates=el('button',{},'Reparaturkandidaten'),reportBtn=el('button',{},'JSON exportieren'),issuesBtn=el('button',{},'CSV exportieren'),htmlBtn=el('button',{},'HTML exportieren');
+  [scan,inspect,wall,targets,candidates,reportBtn,issuesBtn,htmlBtn].forEach(function(b){b.type='button';b.style.cssText='background:#263849;color:white;border:1px solid #71869a;border-radius:6px;padding:7px 9px;font:inherit;cursor:pointer'});
   var last=null,scanBusy=false;
   function say(s){status.textContent=s;}
   function showStats(items){stats.textContent='';items.forEach(function(x){var c=el('div',{});c.style.cssText='padding:6px;background:#26313d;border-radius:5px;overflow-wrap:anywhere';c.textContent=x[0]+': '+String(x[1]);stats.appendChild(c);});}
@@ -40,7 +40,8 @@
   candidates.addEventListener('click',function(){var r=root.ZUG_NEW_ENGINE.auditRunner.lastReport;if(!r){say('Zuerst den NE-003-Vollscan abschliessen.');return;}showReport({engine:'NE-003 Reparaturkandidaten – nur Vorschläge',projectVersion:145,summary:{total:(r.repairCandidates||[]).length,valid:0,invalid:0,issues:0,visualChecksCompleted:0},results:r.repairCandidates||[],safety:{sourceReadOnly:true,sourceMutated:false,automaticRepairApplied:false,sceneIntegration:false}},'Kandidatenliste');});
   reportBtn.addEventListener('click',function(){if(!last){say('Zuerst eine Prüfung ausführen.');return;}download(JSON.stringify(last,null,2),'Kanton-Zug-3D-V145-Pruefbericht.json','application/json');});
   issuesBtn.addEventListener('click',function(){if(!last){say('Zuerst eine Prüfung ausführen.');return;}var rows=['Gebäude-ID;Status;Befunde;Visuell'];(last.results||last.issues||[]).forEach(function(x){rows.push([x.buildingId===undefined?x.id:x.buildingId,x.status||'',(x.issues||[]).length,x.visualStatus||'visuell_nicht_geprueft'].join(';'));});download(rows.join('\n'),'Kanton-Zug-3D-V145-Pruefergebnisse.csv','text/csv;charset=utf-8');});
-  controls.appendChild(idInput);[inspect,wall,scan,targets,candidates,reportBtn,issuesBtn].forEach(function(b){controls.appendChild(b);});
+  htmlBtn.addEventListener('click',function(){if(!last){say('Zuerst eine Prüfung ausführen.');return;}var exporter=root.ZUG_NEW_ENGINE.reportExporter;if(!exporter){say('HTML-Exporter ist nicht geladen.');return;}download(exporter.toHTML(last),'Kanton-Zug-3D-V145-Pruefbericht.html','text/html;charset=utf-8');});
+  controls.appendChild(idInput);[inspect,wall,scan,targets,candidates,reportBtn,issuesBtn,htmlBtn].forEach(function(b){controls.appendChild(b);});
   box.appendChild(summary);box.appendChild(desc);box.appendChild(controls);box.appendChild(status);box.appendChild(progress);box.appendChild(stats);box.appendChild(output);document.body.appendChild(box);
   try{var api=root.ZUG_NEW_ENGINE,meta=api.adapter.getMetadata();say('Engine geladen: NE-003 · V141 read-only · '+Number(meta.buildingCount).toLocaleString('de-CH')+' Gebäude. Automatischer Vollscan startet …');setTimeout(runScan,1200);}catch(e){say('Engine nicht startbereit: '+String(e&&e.message||e));}
  }
