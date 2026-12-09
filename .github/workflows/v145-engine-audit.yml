@@ -1,3 +1,4 @@
+# V145 CI hardening: install the pinned Playwright package before browser verification.
 name: Kanton Zug 3D – V145 engine audit
 
 on:
