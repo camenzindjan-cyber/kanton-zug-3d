@@ -33,4 +33,5 @@ check('LOD and camera streaming diagnostics are recorded',browserReport.includes
 check('browser test verifies zero source mutations and source read errors',browserReport.includes('sourceMutationCount')&&browserReport.includes('sourceReadErrors'));
 check('root CI includes the V145/V146 validation branch',rootWorkflow.includes('work/v145-v146-full-validation'));
 check('root CI retains release gate with no deployment',rootWorkflow.includes('RELEASE BLOCKED')&&!rootWorkflow.toLowerCase().includes('itchio'));
+check('full NE-003 audit runs only once on primary Chromium desktop',runner.includes('skip_audit')&&runner.includes('full real-data scan is performed once')&&read('new-engine/ui/dev-panel.js').includes('ZUG_SKIP_AUTO_AUDIT'));
 if(failed){console.error(`${failed} failed, ${passed} passed`);process.exit(1);}console.log(`V145 tests passed: ${passed}.`);
