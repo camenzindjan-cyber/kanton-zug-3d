@@ -276,7 +276,7 @@ def main():
     report_path = Path(args.report)
     report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     csv_path = report_path.with_suffix(".csv")
-    fields = ["browser","profile","status","startup_ms","fps","js_heap_used","scan_total","scan_invalid","scan_not_assessed","source_mutated","facade_candidates","facade_valid_meshes","lod_objects","scene_objects","camera_changed_after_wheel","error"]
+    fields = ["browser","profile","status","startup_ms","fps","js_heap_used","scan_total","scan_invalid","scan_not_assessed","source_mutated","facade_candidates","facade_valid_meshes","lod_objects","scene_objects","camera_changed_after_wheel","live_mesh_buildings","live_mesh_open_edges","live_mesh_nonmanifold","topology_buildings","topology_flagged","roof_tiles_loaded","roof_buildings_checked","visual_views_ok","error"]
     with csv_path.open("w", newline="", encoding="utf-8-sig") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, delimiter=";")
         writer.writeheader()
@@ -286,7 +286,7 @@ def main():
             facade = checks.get("facade_mesh_sample", {})
             lod = checks.get("lod_and_scene", {})
             camera = checks.get("camera_streaming_probe", {})
-            writer.writerow({"browser":item.get("browser"),"profile":item.get("profile"),"status":item.get("status"),"startup_ms":checks.get("startup_ms"),"fps":(checks.get("raf") or {}).get("fps"),"js_heap_used":(checks.get("memory") or {}).get("usedJSHeapSize"),"scan_total":scan.get("scanned"),"scan_invalid":scan.get("invalid"),"scan_not_assessed":scan.get("notAssessed"),"source_mutated":scan.get("sourceMutated"),"facade_candidates":facade.get("facadeCandidates"),"facade_valid_meshes":facade.get("validMeshes"),"lod_objects":lod.get("lodObjects"),"scene_objects":lod.get("objectCount"),"camera_changed_after_wheel":camera.get("cameraChangedAfterWheel"),"error":item.get("error","")})
+            writer.writerow({"browser":item.get("browser"),"profile":item.get("profile"),"status":item.get("status"),"startup_ms":checks.get("startup_ms"),"fps":(checks.get("raf") or {}).get("fps"),"js_heap_used":(checks.get("memory") or {}).get("usedJSHeapSize"),"scan_total":scan.get("scanned"),"scan_invalid":scan.get("invalid"),"scan_not_assessed":scan.get("notAssessed"),"source_mutated":scan.get("sourceMutated"),"facade_candidates":facade.get("facadeCandidates"),"facade_valid_meshes":facade.get("validMeshes"),"lod_objects":lod.get("lodObjects"),"scene_objects":lod.get("objectCount"),"camera_changed_after_wheel":camera.get("cameraChangedAfterWheel"),"live_mesh_buildings":(checks.get("legacy_live_geometry") or {}).get("gepruefteGebaeude"),"live_mesh_open_edges":(checks.get("legacy_live_geometry") or {}).get("offeneKantenGesamt"),"live_mesh_nonmanifold":(checks.get("legacy_live_geometry") or {}).get("nichtMannigfaltigeKantenGesamt"),"topology_buildings":(checks.get("all_building_topology") or {}).get("gepruefteGebaeude"),"topology_flagged":(checks.get("all_building_topology") or {}).get("auffaelligeGebaeude"),"roof_tiles_loaded":(checks.get("roof_tile_screening") or {}).get("geladeneDachkacheln"),"roof_buildings_checked":(checks.get("roof_tile_screening") or {}).get("gepruefteGebaeude"),"visual_views_ok":(checks.get("visual_viewpoints") or {}).get("successful"),"error":item.get("error","")})
     def esc(value): return html_lib.escape(str(value if value is not None else "—"))
     table_rows = []
     for item in report["results"]:
