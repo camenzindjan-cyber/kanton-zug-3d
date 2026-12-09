@@ -1,0 +1,58 @@
+name: Import V145 archive
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-v145.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble-and-import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Assemble split archive
+        run: |
+          test -s zug-v145.part00
+          test -s zug-v145.part01
+          cat zug-v145.part00 zug-v145.part01 > /tmp/Kanton-Zug-V145.zip
+          unzip -t /tmp/Kanton-Zug-V145.zip
+
+      - name: Safely extract archive
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          archive = "/tmp/Kanton-Zug-V145.zip"
+          target = "imported-v145"
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC failure: {bad}")
+              for item in z.infolist():
+                  name = item.filename.replace("\\\\", "/")
+                  if name.startswith("/") or any(part == ".." for part in name.split("/")):
+                      raise SystemExit(f"Unsafe archive path: {item.filename}")
+              z.extractall(target)
+          print(f"Extracted {len(z.infolist())} archive entries into {target}/")
+          PY
+
+      - name: Publish extracted files on a separate branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c import/v145-extracted
+          git add imported-v145
+          if git diff --cached --quiet; then
+            echo "No extracted files to commit."
+            exit 1
+          fi
+          git commit -m "Import V145 archive into separate branch"
+          git push origin import/v145-extracted
