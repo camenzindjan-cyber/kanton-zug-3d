@@ -34,6 +34,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
     profile = "mobile-touch" if mobile else ("tablet-touch" if tablet else "desktop")
     result = {"browser": name, "profile": profile, "status": "failed", "checks": {}, "consoleErrors": [], "pageErrors": [], "failedRequests": []}
     browser = None
+    page = None
     try:
         launch_args = ["--no-sandbox", "--disable-dev-shm-usage"] if name == "chromium" else []
         if name == "chromium":
@@ -59,10 +60,42 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         response = page.goto(url, wait_until="domcontentloaded", timeout=120000)
         result["checks"]["http_status"] = response.status if response else None
         result["checks"]["title"] = page.title()
-        page.wait_for_selector("canvas#bild", timeout=60000)
-        page.wait_for_function("window.__schritt === 'fertig'", timeout=300000)
+        # First verify that the canvas exists in the DOM. Visibility is checked
+        # only after startup, because the application may still be building its
+        # large scene and the browser cannot paint while synchronous work runs.
+        page.wait_for_selector("canvas#bild", state="attached", timeout=15000)
+        try:
+            page.wait_for_function("window.__schritt === 'fertig'", timeout=120000)
+        except Exception:
+            try:
+                result["checks"]["startup_diagnostics"] = page.evaluate("""() => {
+                  const c=document.querySelector('#bild'), r=c&&c.getBoundingClientRect();
+                  const s=e=>{if(!e)return null;const x=getComputedStyle(e),b=e.getBoundingClientRect();return {
+                    display:x.display,visibility:x.visibility,opacity:x.opacity,
+                    width:Math.round(b.width),height:Math.round(b.height),position:x.position
+                  };};
+                  return {
+                    readyState:document.readyState,step:window.__schritt||null,
+                    visibleStep:document.querySelector('#aufbau_schritt')?.textContent||null,
+                    webgl:window.__webgl||null,canvas:s(c),stage:s(c?.parentElement),
+                    wrapper:s(document.querySelector('.huelle')),
+                    title:document.title,scriptCount:document.scripts.length,
+                    heap:performance.memory?{
+                      usedMB:Math.round(performance.memory.usedJSHeapSize/1048576),
+                      totalMB:Math.round(performance.memory.totalJSHeapSize/1048576),
+                      limitMB:Math.round(performance.memory.jsHeapSizeLimit/1048576)
+                    }:null
+                  };
+                }""")
+            except Exception as diagnostic_error:
+                result["checks"]["startup_diagnostics_error"] = str(diagnostic_error)
+            raise
         result["checks"]["startup_ms"] = round((time.perf_counter() - started) * 1000, 1)
         canvas = page.locator("canvas#bild")
+        result["checks"]["canvas_visible"] = canvas.is_visible()
+        result["checks"]["canvas_box"] = canvas.bounding_box()
+        if not result["checks"]["canvas_visible"]:
+            raise RuntimeError("Canvas is attached but not visible: " + json.dumps(result["checks"]["canvas_box"]))
         result["checks"]["canvas_box"] = canvas.bounding_box()
         result["checks"]["canvas_visible"] = canvas.is_visible()
         result["checks"]["webgl"] = page.evaluate("""() => {
@@ -261,6 +294,34 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
     except Exception as exc:
         result["error"] = str(exc)
         result["traceback"] = traceback.format_exc(limit=3)
+        if page:
+            try:
+                if "startup_diagnostics" not in result["checks"]:
+                    result["checks"]["startup_diagnostics"] = page.evaluate("""() => {
+                      const c=document.querySelector('#bild'), s=e=>{if(!e)return null;const x=getComputedStyle(e),b=e.getBoundingClientRect();return {
+                        display:x.display,visibility:x.visibility,opacity:x.opacity,
+                        width:Math.round(b.width),height:Math.round(b.height),position:x.position
+                      };};
+                      return {
+                        readyState:document.readyState,step:window.__schritt||null,
+                        visibleStep:document.querySelector('#aufbau_schritt')?.textContent||null,
+                        webgl:window.__webgl||null,canvas:s(c),stage:s(c?.parentElement),
+                        wrapper:s(document.querySelector('.huelle')),title:document.title,
+                        heap:performance.memory?{
+                          usedMB:Math.round(performance.memory.usedJSHeapSize/1048576),
+                          totalMB:Math.round(performance.memory.totalJSHeapSize/1048576),
+                          limitMB:Math.round(performance.memory.jsHeapSizeLimit/1048576)
+                        }:null
+                      };
+                    }""")
+            except Exception as diagnostic_error:
+                result["checks"]["startup_diagnostics_error"] = str(diagnostic_error)
+            try:
+                diagnostic_shot = OUT / f"{name}-{result['profile']}-startup-failure.png"
+                page.screenshot(path=str(diagnostic_shot), full_page=False, timeout=10000)
+                result["checks"]["failure_screenshot"] = str(diagnostic_shot.relative_to(ROOT))
+            except Exception as screenshot_error:
+                result["checks"]["failure_screenshot_error"] = str(screenshot_error)
         if "ERR_BLOCKED_BY_ADMINISTRATOR" in str(exc):
             result["status"] = "blocked_by_admin_policy"
         elif "Executable doesn't exist" in str(exc):
