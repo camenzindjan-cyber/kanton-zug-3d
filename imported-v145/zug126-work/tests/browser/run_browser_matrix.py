@@ -73,7 +73,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
         result["checks"]["diagnostic_panel"] = page.locator("#zug-new-engine-panel").is_visible()
         # Wait for the automatic audit panel to settle, but don't mask app failures with an infinite wait.
         try:
-            page.wait_for_function("document.querySelector('#zug-new-engine-panel [aria-live]')?.textContent.includes('Scan abgeschlossen')", timeout=180000)
+            page.wait_for_function("document.querySelector('#zug-new-engine-panel [aria-live]')?.textContent.toLowerCase().includes('scan abgeschlossen')", timeout=180000)
             result["checks"]["automatic_audit_completed"] = True
         except Exception:
             result["checks"]["automatic_audit_completed"] = False
