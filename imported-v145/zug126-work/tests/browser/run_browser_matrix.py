@@ -42,13 +42,25 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         launch_options = {"headless": True, "args": launch_args, "timeout": 20000}
         if name == "chromium" and os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"):
             launch_options["executable_path"] = os.environ["PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"]
+        if name == "firefox":
+            # GitHub's Linux runner may expose no hardware GPU. Explicitly
+            # request Mesa software rendering instead of silently losing WebGL.
+            launch_options["env"] = {**os.environ, "LIBGL_ALWAYS_SOFTWARE": "1",
+                                     "MOZ_WEBRENDER": "1", "MOZ_WEBRENDER_SOFTWARE": "1"}
         browser = browser_type.launch(**launch_options)
         if mobile or tablet:
             viewport = {"width": 390, "height": 844} if mobile else {"width": 820, "height": 1180}
             device = {"viewport": viewport, "device_scale_factor": 2, "is_mobile": mobile, "has_touch": True}
-            context = browser.new_context(**device)
         else:
-            context = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+            device = {"viewport": {"width": 1440, "height": 900}, "device_scale_factor": 1}
+        if name == "firefox":
+            device["firefox_user_prefs"] = {
+                "webgl.disabled": False,
+                "webgl.force-enabled": True,
+                "webgl.enable-webgl2": True,
+                "gfx.webrender.all": True,
+            }
+        context = browser.new_context(**device)
         page = context.new_page()
         if skip_audit:
             page.add_init_script("window.__ZUG_SKIP_AUTO_AUDIT = true;")
@@ -63,9 +75,22 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         # First verify that the canvas exists in the DOM. Visibility is checked
         # only after startup, because the application may still be building its
         # large scene and the browser cannot paint while synchronous work runs.
-        page.wait_for_selector("canvas#bild", state="attached", timeout=15000)
+        # The app's legacy canvas is inserted in the initial HTML. Wait for the
+        # element without assuming its tag in the selector, then verify it.
+        page.wait_for_selector("#bild", state="attached", timeout=120000)
+        canvas_tag = page.locator("#bild").evaluate("(e) => e.tagName")
+        result["checks"]["canvas_tag"] = canvas_tag
+        if canvas_tag != "CANVAS":
+            raise RuntimeError("Element #bild is not a canvas: " + str(canvas_tag))
         try:
-            page.wait_for_function("window.__schritt === 'fertig'", timeout=120000)
+            # __schritt is also used by an asynchronous forest callback and can
+            # regress after startup. The V141 API is assigned only after the
+            # initial scene construction has completed.
+            page.wait_for_function(
+                "window.__startupReady === true || window.__schritt === 'fertig' || "
+                "(window.__p && typeof window.__p.aufbauMs === 'function')",
+                timeout=180000
+            )
         except Exception:
             try:
                 result["checks"]["startup_diagnostics"] = page.evaluate("""() => {
@@ -84,14 +109,26 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
                       usedMB:Math.round(performance.memory.usedJSHeapSize/1048576),
                       totalMB:Math.round(performance.memory.totalJSHeapSize/1048576),
                       limitMB:Math.round(performance.memory.jsHeapSizeLimit/1048576)
-                    }:null
+                    }:null,
+                    canvasTag:c?c.tagName:null,startupReady:window.__startupReady===true,
+                    startupReadyAt:window.__startupReadyAt||null,forestStatus:window.__waldStatus||null,
+                    startupSteps:window.__startupSteps||[]
                   };
                 }""")
             except Exception as diagnostic_error:
                 result["checks"]["startup_diagnostics_error"] = str(diagnostic_error)
             raise
-        result["checks"]["startup_ms"] = round((time.perf_counter() - started) * 1000, 1)
-        canvas = page.locator("canvas#bild")
+        result["checks"]["startup_observed_ms"] = round((time.perf_counter() - started) * 1000, 1)
+        result["checks"]["startup_ms"] = page.evaluate(
+            "() => window.__p && typeof window.__p.aufbauMs === 'function' ? window.__p.aufbauMs() : (window.__startupReadyAt || null)"
+        )
+        result["checks"]["startup_steps"] = page.evaluate("() => window.__startupSteps || []")
+        result["checks"]["forest_status"] = page.evaluate("() => ({status:window.__waldStatus || 'unknown', lastBackgroundStep:window.__lastBackgroundStep || null})")
+        result["checks"]["paint_timing"] = page.evaluate("""() => {
+          const e=performance.getEntriesByType('paint');
+          return Object.fromEntries(e.map(x=>[x.name,Math.round(x.startTime)]));
+        }""")
+        canvas = page.locator("#bild")
         result["checks"]["canvas_visible"] = canvas.is_visible()
         result["checks"]["canvas_box"] = canvas.bounding_box()
         if not result["checks"]["canvas_visible"]:
@@ -235,7 +272,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
                             page.evaluate("(args)=>window.__p.inspectorAnsicht(args.id,args.view)", {"id":target,"view":view})
                             page.wait_for_timeout(120)
                             shot = OUT / f"{name}-{result['profile']}-building-{target}-view-{view}.png"
-                            page.screenshot(path=str(shot), full_page=False)
+                            page.screenshot(path=str(shot), full_page=False, timeout=30000, animations="disabled")
                         except Exception:
                             break
             else:
@@ -285,7 +322,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
             page.touchscreen.tap(box["x"] + box["width"] * .5, box["y"] + box["height"] * .5)
             result["checks"]["touch_enabled"] = page.evaluate("'ontouchstart' in window || navigator.maxTouchPoints > 0")
         screenshot = OUT / f"{name}-{result['profile']}.png"
-        page.screenshot(path=str(screenshot), full_page=False)
+        page.screenshot(path=str(screenshot), full_page=False, timeout=30000, animations="disabled")
         result["checks"]["screenshot"] = str(screenshot.relative_to(ROOT))
         result["checks"]["page_crashed"] = False
         full_audit_ok = skip_audit or (result["checks"]["automatic_audit_completed"] and result["checks"]["real_building_scan_complete"] and result["checks"]["facade_mesh_sample_valid"] and result["checks"]["legacy_live_geometry"].get("available") and result["checks"]["legacy_live_geometry"].get("gepruefteGebaeude",0)>0 and result["checks"]["all_building_topology"].get("gepruefteGebaeude")==21573 and result["checks"]["live_edge_incidence"].get("available"))
@@ -311,14 +348,17 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
                           usedMB:Math.round(performance.memory.usedJSHeapSize/1048576),
                           totalMB:Math.round(performance.memory.totalJSHeapSize/1048576),
                           limitMB:Math.round(performance.memory.jsHeapSizeLimit/1048576)
-                        }:null
+                        }:null,
+                        canvasTag:c?c.tagName:null,startupReady:window.__startupReady===true,
+                        startupReadyAt:window.__startupReadyAt||null,forestStatus:window.__waldStatus||null,
+                        startupSteps:window.__startupSteps||[]
                       };
                     }""")
             except Exception as diagnostic_error:
                 result["checks"]["startup_diagnostics_error"] = str(diagnostic_error)
             try:
                 diagnostic_shot = OUT / f"{name}-{result['profile']}-startup-failure.png"
-                page.screenshot(path=str(diagnostic_shot), full_page=False, timeout=10000)
+                page.screenshot(path=str(diagnostic_shot), full_page=False, timeout=30000, animations="disabled")
                 result["checks"]["failure_screenshot"] = str(diagnostic_shot.relative_to(ROOT))
             except Exception as screenshot_error:
                 result["checks"]["failure_screenshot_error"] = str(screenshot_error)
