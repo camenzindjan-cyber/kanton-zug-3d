@@ -154,6 +154,20 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
             nichtMannigfaltigeKantenGesamt:r.nichtMannigfaltigeKantenGesamt,auffaelligeGebaeude:r.auffaelligeGebaeude,
             originaldatenVeraendert:false,einschraenkung:r.einschraenkung};
         }""")
+        result["checks"]["all_building_topology"] = page.evaluate("""() => {
+          if(!window.__p || typeof window.__p.inspectorGrundrissTopologie!=='function') return {available:false};
+          const r=window.__p.inspectorGrundrissTopologie();
+          return {available:true,gepruefteGebaeude:r.gepruefteGebaeude,auffaelligeGebaeude:r.auffaelligeGebaeude,
+            originaldatenVeraendert:false,resultsCount:(r.ergebnisse||[]).length};
+        }""")
+        result["checks"]["live_edge_incidence"] = page.evaluate("""() => {
+          if(!window.__p || typeof window.__p.gebaeudeKantenDetailPruefung!=='function') return {available:false};
+          const r=window.__p.gebaeudeKantenDetailPruefung();
+          return {available:true,gepruefteGebaeude:r.gepruefteGebaeude,untersuchteNetze:r.untersuchteNetze,
+            wanddreiecke:r.wanddreiecke,offeneKantenGesamt:r.offeneKantenGesamt,
+            nichtMannigfaltigeKantenGesamt:r.nichtMannigfaltigeKantenGesamt,
+            nichtZuordenbareDreiecke:r.nichtZuordenbareDreiecke,originaldatenVeraendert:false};
+        }""")
         result["checks"]["roof_tile_screening"] = page.evaluate("""() => {
           if(!window.__p || typeof window.__p.dachAbstimmungPruefung!=='function') return {available:false};
           const r=window.__p.dachAbstimmungPruefung();
@@ -214,7 +228,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
         page.screenshot(path=str(screenshot), full_page=False)
         result["checks"]["screenshot"] = str(screenshot.relative_to(ROOT))
         result["checks"]["page_crashed"] = False
-        result["status"] = "passed" if response and response.status == 200 and result["checks"]["canvas_visible"] and result["checks"]["webgl"].get("available") and result["checks"]["automatic_audit_completed"] and result["checks"]["real_building_scan_complete"] and result["checks"]["facade_mesh_sample_valid"] and result["checks"]["legacy_live_geometry"].get("available") and result["checks"]["legacy_live_geometry"].get("gepruefteGebaeude",0)>0 and not result["pageErrors"] and not result["consoleErrors"] else "failed"
+        result["status"] = "passed" if response and response.status == 200 and result["checks"]["canvas_visible"] and result["checks"]["webgl"].get("available") and result["checks"]["automatic_audit_completed"] and result["checks"]["real_building_scan_complete"] and result["checks"]["facade_mesh_sample_valid"] and result["checks"]["legacy_live_geometry"].get("available") and result["checks"]["legacy_live_geometry"].get("gepruefteGebaeude",0)>0 and result["checks"]["all_building_topology"].get("gepruefteGebaeude")==21573 and result["checks"]["live_edge_incidence"].get("available") and not result["pageErrors"] and not result["consoleErrors"] else "failed"
         context.close()
     except Exception as exc:
         result["error"] = str(exc)
