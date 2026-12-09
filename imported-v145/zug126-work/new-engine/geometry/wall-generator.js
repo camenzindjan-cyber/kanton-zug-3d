@@ -70,6 +70,27 @@
       boundaryNote:'Offene obere und untere Wandkanten sind bei diesem isolierten Fassadenkandidaten konstruktionsbedingt; Dach und Bodenabschluss fehlen absichtlich.'
     };
   }
+  function boundaryEdgesOf(geometry, epsilon) {
+    epsilon = Number.isFinite(epsilon) && epsilon > 0 ? epsilon : 1e-7;
+    var attr = typeof geometry.getAttribute === 'function' ? geometry.getAttribute('position') : geometry.attributes && geometry.attributes.position;
+    if (!attr || !attr.array || attr.itemSize !== 3) return [];
+    var values=attr.array, index=geometry.index&&(geometry.index.array||geometry.index), count=Math.floor(values.length/3), total=index?index.length:count, map=new Map();
+    function point(i){if(!Number.isInteger(i)||i<0||i>=count)return null;var x=Number(values[i*3]),y=Number(values[i*3+1]),z=Number(values[i*3+2]);if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(z))return null;var key=[Math.round(x/epsilon),Math.round(y/epsilon),Math.round(z/epsilon)].join(',');return {x:x,y:y,z:z,key:key};}
+    function edge(a,b){var key=a.key<b.key?a.key+'|'+b.key:b.key+'|'+a.key,entry=map.get(key)||{count:0,a:a,b:b};entry.count++;map.set(key,entry);}
+    for(var t=0;t+2<total;t+=3){var a=point(index?Number(index[t]):t),b=point(index?Number(index[t+1]):t+1),c=point(index?Number(index[t+2]):t+2);if(!a||!b||!c)continue;edge(a,b);edge(b,c);edge(c,a);}
+    var out=[];map.forEach(function(e){if(e.count===1)out.push({a:e.a,b:e.b,key:e.a.key<e.b.key?e.a.key+'|'+e.b.key:e.b.key+'|'+e.a.key});});return out;
+  }
+  function validateRoofGeometry(roofGeometry, wallGeometry, epsilon) {
+    var mesh=validateGeometry(roofGeometry,epsilon), attr=roofGeometry&&(typeof roofGeometry.getAttribute==='function'?roofGeometry.getAttribute('position'):roofGeometry.attributes&&roofGeometry.attributes.position);
+    if(!attr||!attr.array||attr.itemSize!==3)return {valid:false,reason:'roof_position_attribute_missing',mesh:mesh};
+    var values=attr.array,index=roofGeometry.index&&(roofGeometry.index.array||roofGeometry.index),count=Math.floor(values.length/3),total=index?index.length:count,up=0,down=0,vertical=0,area=0;
+    function xyz(i){if(!Number.isInteger(i)||i<0||i>=count)return null;var o=i*3,x=Number(values[o]),y=Number(values[o+1]),z=Number(values[o+2]);return Number.isFinite(x)&&Number.isFinite(y)&&Number.isFinite(z)?{x:x,y:y,z:z}:null;}
+    for(var t=0;t+2<total;t+=3){var a=xyz(index?Number(index[t]):t),b=xyz(index?Number(index[t+1]):t+1),c=xyz(index?Number(index[t+2]):t+2);if(!a||!b||!c)continue;var ux=b.x-a.x,uy=b.y-a.y,uz=b.z-a.z,vx=c.x-a.x,vy=c.y-a.y,vz=c.z-a.z,ny=uz*vx-ux*vz,nx=uy*vz-uz*vy,nz=ux*vy-uy*vx,m=Math.sqrt(nx*nx+ny*ny+nz*nz);area+=m/2;if(Math.abs(ny)<=(epsilon||1e-7))vertical++;else if(ny>0)up++;else down++;}
+    var roofEdges=boundaryEdgesOf(roofGeometry,epsilon),wallEdges=wallGeometry?boundaryEdgesOf(wallGeometry,epsilon):[],matched=0,unmatched=[];
+    if(wallGeometry){var wallSet=new Set(wallEdges.map(function(e){return e.key;}));roofEdges.forEach(function(e){if(wallSet.has(e.key))matched++;else unmatched.push(e.key);});}
+    var connection=wallGeometry?{checked:true,roofBoundaryEdges:roofEdges.length,wallBoundaryEdges:wallEdges.length,matchedRoofEdges:matched,unmatchedRoofEdges:unmatched.length,valid:unmatched.length===0&&roofEdges.length>0}:{checked:false,roofBoundaryEdges:roofEdges.length,matchedRoofEdges:0,unmatchedRoofEdges:null,valid:null};
+    return {valid:mesh.valid&&mesh.triangleCount>0&&down===0,mesh:mesh,orientation:{upwardTriangles:up,downwardTriangles:down,verticalTriangles:vertical,area:area},roofBoundaryEdges:roofEdges.length,roofWallConnection:connection,limitations:['Roof buffers are validated only when supplied by the caller. The current V141 scene does not expose every roof buffer through the read-only bridge.','Exact edge matching does not allow roof overhangs or tolerance-based offsets beyond the coordinate quantization epsilon.']};
+  }
   root.ZUG_NEW_ENGINE = root.ZUG_NEW_ENGINE || {};
-  root.ZUG_NEW_ENGINE.wallGenerator = { buildCandidate:build, validateGeometry:validateGeometry };
+  root.ZUG_NEW_ENGINE.wallGenerator = { buildCandidate:build, validateGeometry:validateGeometry, validateRoofGeometry:validateRoofGeometry, boundaryEdgesOf:boundaryEdgesOf };
 })(typeof window !== 'undefined' ? window : globalThis);

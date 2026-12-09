@@ -10,7 +10,7 @@
 - Grundriss-Topologieprüfung über alle 21'573 Gebäude.
 - Dachscreening geladener Dachkacheln dokumentiert.
 - Kameraansichten für bekannte Diagnoseziele werden automatisiert aufgenommen.
-- Performance- und LOD-Inventur erweitert.
+- Performance- und LOD-Inventur erweitert; 24 wiederholte Kamera-Wheel-Ereignisse mit Szenen-/LOD-Snapshots als Stresstest.
 - JSON-, CSV- und HTML-Berichte für Browserläufe.
 - HTML-Export und Live-Mesh/Dach-Diagnose im NE-003-Panel.
 - Automatische Reparaturen und produktive Szenenintegration bleiben deaktiviert.

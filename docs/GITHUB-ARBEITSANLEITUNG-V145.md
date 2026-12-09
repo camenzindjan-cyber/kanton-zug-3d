@@ -39,7 +39,7 @@ Für `main` **und** `import/v145-extracted` (enthält die unveränderte V141-Que
 - Zusätzliche Live-Dach-Mesh-Inventur ist noch nicht eingebunden, da die Dach-Mesh-Arrays im grossen bestehenden HTML in einer privaten Closure liegen und nicht über die read-only Diagnose-API exportiert werden.
 - Kameraansichten für die bekannten Diagnoseziele 17524 und 18549; Screenshots sind Indizien, kein pixelgenauer automatischer Beweis.
 - Performance-Telemetrie: Startup-Zeit, requestAnimationFrame-FPS, JS-Heap soweit verfügbar, Renderer-Statistik.
-- LOD-/Streaming-Telemetrie zählt sichtbare LOD-Objekte, prüft Kamera-Wheel-Reaktion und meldet explizit, wenn Tile-Residency-Ereignisse nicht instrumentiert sind.
+- LOD-/Streaming-Telemetrie zählt sichtbare LOD-Objekte, führt 24 wechselnde Kamera-Wheel-Ereignisse aus und misst Kamera-/LOD-/Szenenobjektänderungen; Tile-Residency-Ereignisse sind weiterhin nicht instrumentiert.
 
 ## Berichte
 Der Browserlauf erzeugt unter `artifacts/browser/`:
@@ -72,7 +72,7 @@ Es werden ausschliesslich konservative Kandidaten für exakt aufeinanderfolgende
 - Synthetischer Kapazitätstest: 21'573 künstliche Datensätze, 21'573 gültig, 0 ungültig, 0 nicht bewertet, keine Quellmutation; 1'533 ms. **Kein echter Gebäudescannachweis.**
 - Chromium-/Firefox-/WebKit-/Touchmatrix läuft noch. Echter NE-003-Scan, FPS-/RAM-Werte, Screenshots und Browserberichte sind erst nach Abschluss des Browserjobs bestätigt.
 - Dachmesh-Inventur ist nicht vollständig verfügbar: Dachmess-/UV-Abdeckung und geladene Dachkacheln werden gezählt; echte Dach-Buffer werden nicht validiert.
-- LOD-/Streaming-Diagnostik erfasst LOD-/Szenenobjekte und Kamerareaktion; Tile-Residency-Ereignisse sind nicht instrumentiert.
+- LOD-/Streaming-Diagnostik führt 24 wechselnde Kamera-Wheel-Ereignisse aus und misst Kamera-/LOD-/Szenenobjektänderungen; Tile-Residency-Ereignisse sind weiterhin nicht instrumentiert.
 - Fassadenkandidaten werden nur stichprobenartig generiert; V141-Live-Mesh-Prüfung erfasst vorhandene Szene-Meshes. Das ist noch keine vollständige Neugenerierung/Prüfung aller Fassadenmesh-Flächen.
 - Mobile Profile sind emulierte Playwright-Profile, keine physischen Geräte.
 

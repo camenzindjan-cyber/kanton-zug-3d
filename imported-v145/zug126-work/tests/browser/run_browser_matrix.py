@@ -238,12 +238,13 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         result["checks"]["camera_streaming_probe"] = page.evaluate("""async () => {
           const T=window.THREE; let camera=null, controls=null;
           for(const key of Object.keys(window).slice(0,3000)){try{const v=window[key];if(!camera&&v&&v.isCamera)camera=v;if(!controls&&v&&v.object&&v.object.isCamera&&typeof v.update==='function')controls=v;}catch(e){}}
-          const before=camera?{x:camera.position.x,y:camera.position.y,z:camera.position.z}:null;
-          const canvas=document.querySelector('#bild');if(canvas){canvas.dispatchEvent(new WheelEvent('wheel',{deltaY:-240,bubbles:true,cancelable:true}));}
-          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-          const after=camera?{x:camera.position.x,y:camera.position.y,z:camera.position.z}:null;
-          const changed=!!(before&&after&&(before.x!==after.x||before.y!==after.y||before.z!==after.z));
-          return {cameraFound:!!camera,controlsFound:!!controls,cameraChangedAfterWheel:changed,streamingEvidence:'camera movement only; tile/LOD residency events are not instrumented'};
+          const canvas=document.querySelector('#bild');
+          function snapshot(){let objects=0,lods=0,meshes=0;if(T){const scenes=new Set();for(const key of Object.keys(window).slice(0,3000)){try{const v=window[key];if(v instanceof T.Scene)scenes.add(v);}catch(e){}}scenes.forEach(s=>s.traverse(o=>{objects++;if(o.isMesh)meshes++;if(T.LOD&&o instanceof T.LOD)lods++;}));}return {objects:objects,meshes:meshes,lods:lods};}
+          const before=camera?{x:camera.position.x,y:camera.position.y,z:camera.position.z}:null,sceneBefore=snapshot(),positions=[];
+          for(let i=0;i<24;i++){if(canvas)canvas.dispatchEvent(new WheelEvent('wheel',{deltaY:i%2===0?-120:120,bubbles:true,cancelable:true}));await new Promise(r=>setTimeout(r,20));if(camera)positions.push([camera.position.x,camera.position.y,camera.position.z]);}
+          const after=camera?{x:camera.position.x,y:camera.position.y,z:camera.position.z}:null,sceneAfter=snapshot();
+          const distinct=new Set(positions.map(p=>p.map(v=>Math.round(v*1000)/1000).join(',')));
+          return {cameraFound:!!camera,controlsFound:!!controls,wheelEvents:24,cameraChanged:!!(before&&after&&(before.x!==after.x||before.y!==after.y||before.z!==after.z)),distinctCameraPositions:distinct.size,sceneBefore:sceneBefore,sceneAfter:sceneAfter,streamingEvidence:'24 alternating camera-wheel events; scene/LOD object counts sampled; tile residency events are not instrumented'};
         }""")
         # Touch profile: exercise touch-capable event path on the 3D canvas.
         if mobile:

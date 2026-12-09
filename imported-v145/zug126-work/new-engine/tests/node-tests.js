@@ -11,8 +11,8 @@ const cases=[
  ['zero-area',[[0,0],[1,0],[2,0]],false],
  ['bad-number',[[0,0],[1,0],[NaN,1]],false]
 ];
-let failed=0;
-function check(name,ok){console.log((ok?'PASS ':'FAIL ')+name);if(!ok)failed++;}
+let failed=0,passed=0;
+function check(name,ok){console.log((ok?'PASS ':'FAIL ')+name);if(ok)passed++;else failed++;}
 for(const [name,ring,want] of cases)check(name,v.validate(ring).valid===want);
 // Read-only adapter contract: returned arrays must be defensive copies.
 ctx.__ZUG_LEGACY_BRIDGE={sourceVersion:141,getBuildingCount:()=>1,getBuildingRecord:()=>({id:0,ring:[[0,0],[5,0],[5,5],[0,5]],attributes:[100,0,0,0,0,0],roofMeasurementDatasetPresent:true,roofUVDatasetPresent:false}),getTerrainHeight:()=>10,getRoofTileKeys:()=>[],getMetadata:()=>({buildingCount:1})};
@@ -26,7 +26,13 @@ check('wall-candidate-created',candidate.ok===true&&candidate.metadata.triangles
 const mesh=ctx.ZUG_NEW_ENGINE.wallGenerator.validateGeometry(candidate.geometry);
 check('wall-mesh-has-no-degenerate-duplicate-or-nonmanifold-faces',mesh.valid===true&&mesh.triangleCount===8&&mesh.degenerateTriangles===0&&mesh.duplicateFaces===0&&mesh.nonManifoldEdges===0);
 check('wall-mesh-open-top-bottom-boundaries-explicitly-reported',mesh.boundaryEdges===8&&mesh.closedManifold===false);
+const roof=new MockGeometry();roof.setAttribute('position',new MockAttr([-2.5,20,-2.5,2.5,20,2.5,2.5,20,-2.5,-2.5,20,-2.5,-2.5,20,2.5,2.5,20,2.5],3));
+const roofCheck=ctx.ZUG_NEW_ENGINE.wallGenerator.validateRoofGeometry(roof,candidate.geometry);
+check('roof-mesh-upward-facing-and-top-edge-matches-wall',roofCheck.valid&&roofCheck.orientation.upwardTriangles===2&&roofCheck.orientation.downwardTriangles===0&&roofCheck.roofWallConnection.valid&&roofCheck.roofWallConnection.matchedRoofEdges===4);
+const invertedRoof=new MockGeometry();invertedRoof.setAttribute('position',new MockAttr([-2.5,20,-2.5,2.5,20,-2.5,2.5,20,2.5,-2.5,20,-2.5,2.5,20,2.5,-2.5,20,2.5],3));
+const invertedCheck=ctx.ZUG_NEW_ENGINE.wallGenerator.validateRoofGeometry(invertedRoof,candidate.geometry);
+check('roof-mesh-inverted-winding-is-rejected',!invertedCheck.valid&&invertedCheck.orientation.downwardTriangles===2);
 const bad=ctx.ZUG_NEW_ENGINE.wallGenerator.buildCandidate({id:2,footprint:[[0,0],[10,10],[0,10],[10,0]],sourceAttributes:[100]},()=>10,ctx.THREE);
 check('invalid-ring-blocks-wall-generation',bad.ok===false&&bad.geometry===null);
 if(failed)process.exit(1);
-console.log('All tests passed: '+(cases.length+3)+'.');
+console.log('All tests passed: '+passed+'.');
