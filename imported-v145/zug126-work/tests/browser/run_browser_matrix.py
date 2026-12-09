@@ -103,6 +103,44 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
             and scan.get("sourceMutated") is False
             and scan.get("automaticRepairsApplied") == 0
         )
+        # Sample isolated facade meshes and report roof-data coverage without scene insertion.
+        result["checks"]["facade_mesh_sample"] = page.evaluate("""() => {
+          const api = window.ZUG_NEW_ENGINE;
+          const count = api.adapter.getCount();
+          const roof = {measurementBuildings:0, uvBuildings:0, tileKeys:0};
+          let examined=0, candidates=0, validMeshes=0, meshFailures=[];
+          for(let i=0;i<Math.min(count,500)&&validMeshes<5;i++) {
+            const rec=api.adapter.getBuilding(i);
+            if(!rec) continue;
+            examined++;
+            const flags=rec.sourceFlags||{};
+            if(flags.roofMeasurementDatasetPresent) roof.measurementBuildings++;
+            if(flags.roofUVDatasetPresent) roof.uvBuildings++;
+            let candidate=null;
+            try {
+              candidate=api.wallGenerator.buildCandidate(rec,(x,z)=>api.adapter.getTerrainHeight(x,z),window.THREE);
+              if(candidate && candidate.ok && candidate.geometry) {
+                candidates++;
+                const mesh=api.wallGenerator.validateGeometry(candidate.geometry);
+                if(mesh.valid) validMeshes++;
+                else meshFailures.push({buildingId:rec.id,mesh});
+              }
+            } catch(e) { meshFailures.push({buildingId:rec.id,error:String(e)}); }
+            finally { if(candidate&&candidate.geometry&&candidate.geometry.dispose) candidate.geometry.dispose(); }
+          }
+          const keys=api.adapter.getRoofTileKeys();
+          roof.tileKeys=Array.isArray(keys)?keys.length:0;
+          return {
+            buildingsExamined:examined, facadeCandidates:candidates, validMeshes:validMeshes,
+            meshFailures:meshFailures, roofDataCoverageSample:roof,
+            roofGeometryValidated:0,
+            roofStatus:'Roof measurement/UV coverage counted; no roof mesh generator is currently available for geometric validation.'
+          };
+        }""")
+        result["checks"]["facade_mesh_sample_valid"] = (
+            result["checks"]["facade_mesh_sample"]["validMeshes"] > 0
+            and len(result["checks"]["facade_mesh_sample"]["meshFailures"]) == 0
+        )
         # Observe a short animation window for actual frame progress.
         result["checks"]["raf"] = page.evaluate("""() => new Promise(resolve => {
           let n=0, t0=performance.now(); function tick(t){n++; if(n>=60) resolve({frames:n,durationMs:Math.round(t-t0),fps:Math.round(n*1000/(t-t0))}); else requestAnimationFrame(tick);} requestAnimationFrame(tick);
@@ -117,7 +155,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
         page.screenshot(path=str(screenshot), full_page=False)
         result["checks"]["screenshot"] = str(screenshot.relative_to(ROOT))
         result["checks"]["page_crashed"] = False
-        result["status"] = "passed" if response and response.status == 200 and result["checks"]["canvas_visible"] and result["checks"]["webgl"].get("available") and result["checks"]["automatic_audit_completed"] and result["checks"]["real_building_scan_complete"] and not result["pageErrors"] and not result["consoleErrors"] else "failed"
+        result["status"] = "passed" if response and response.status == 200 and result["checks"]["canvas_visible"] and result["checks"]["webgl"].get("available") and result["checks"]["automatic_audit_completed"] and result["checks"]["real_building_scan_complete"] and result["checks"]["facade_mesh_sample_valid"] and not result["pageErrors"] and not result["consoleErrors"] else "failed"
         context.close()
     except Exception as exc:
         result["error"] = str(exc)
