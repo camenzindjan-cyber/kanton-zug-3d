@@ -118,3 +118,10 @@ Offene Prüfpunkte:
 5. Performanceprofile auf Desktop und realen Mobilgeräten durchführen, bevor die Engine produktiv umgeschaltet wird.
 
 **Freigabeempfehlung:** V145 bleibt ein Entwicklungs-/Prüfstand. Keine Produktivumschaltung, kein Merge nach `main` und kein itch.io-Release auf Basis dieses Audits.
+
+
+## 10. GitHub-Actions-Erreichbarkeit im Repository
+
+Beim Abgleich mit den tatsächlichen GitHub-Actions-Läufen wurden nur die beiden Import-/Assemble-Workflows auf Root-Ebene gefunden und erfolgreich abgeschlossen. Die V145-Datei `browser-release-gate.yml` liegt im importierten Projekt unter `imported-v145/zug126-work/.github/workflows/` und damit verschachtelt innerhalb des Projektarchivs. GitHub erkennt diesen verschachtelten Pfad nicht als aktiven Repository-Workflow.
+
+Der Draft-Pull-Request wurde erstellt, aber es ist kein Browser-Release-Gate-Lauf gestartet worden. Die vorhandene V145-CI-Datei ist daher derzeit nur Teil des importierten Projektbestands, nicht als aktiver Workflow registriert. Eine Aktivierung erfordert das Hinzufügen der Workflow-Datei nach `.github/workflows/` auf dem Repository-Standardbranch. Das würde `main` verändern und wurde ausdrücklich nicht ohne Freigabe vorgenommen.
