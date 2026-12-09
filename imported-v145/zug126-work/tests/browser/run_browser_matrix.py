@@ -78,6 +78,31 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
         except Exception:
             result["checks"]["automatic_audit_completed"] = False
             result["checks"]["audit_status"] = page.locator("#zug-new-engine-panel [aria-live]").inner_text() if page.locator("#zug-new-engine-panel [aria-live]").count() else "missing"
+        # Verify the actual V141-backed dataset was scanned, not only a synthetic fixture.
+        result["checks"]["real_building_scan"] = page.evaluate("""() => {
+          const api = window.ZUG_NEW_ENGINE;
+          const report = api && api.auditRunner && api.auditRunner.lastReport;
+          const summary = report && report.summary;
+          return {
+            adapterCount: api && api.adapter ? api.adapter.getCount() : null,
+            scanned: summary ? summary.total : null,
+            valid: summary ? summary.valid : null,
+            invalid: summary ? summary.invalid : null,
+            notAssessed: summary ? summary.notAssessed : null,
+            sourceMutated: summary ? summary.sourceMutated : null,
+            automaticRepairsApplied: summary ? summary.automaticRepairsApplied : null,
+            engine: report ? report.engine : null
+          };
+        }""")
+        scan = result["checks"]["real_building_scan"]
+        result["checks"]["real_building_scan_complete"] = (
+            scan.get("engine") == "NE-003"
+            and scan.get("adapterCount") == 21573
+            and scan.get("scanned") == 21573
+            and scan.get("notAssessed") == 0
+            and scan.get("sourceMutated") is False
+            and scan.get("automaticRepairsApplied") == 0
+        )
         # Observe a short animation window for actual frame progress.
         result["checks"]["raf"] = page.evaluate("""() => new Promise(resolve => {
           let n=0, t0=performance.now(); function tick(t){n++; if(n>=60) resolve({frames:n,durationMs:Math.round(t-t0),fps:Math.round(n*1000/(t-t0))}); else requestAnimationFrame(tick);} requestAnimationFrame(tick);
@@ -92,7 +117,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
         page.screenshot(path=str(screenshot), full_page=False)
         result["checks"]["screenshot"] = str(screenshot.relative_to(ROOT))
         result["checks"]["page_crashed"] = False
-        result["status"] = "passed" if response and response.status == 200 and result["checks"]["canvas_visible"] and result["checks"]["webgl"].get("available") and not result["pageErrors"] and not result["consoleErrors"] else "failed"
+        result["status"] = "passed" if response and response.status == 200 and result["checks"]["canvas_visible"] and result["checks"]["webgl"].get("available") and result["checks"]["automatic_audit_completed"] and result["checks"]["real_building_scan_complete"] and not result["pageErrors"] and not result["consoleErrors"] else "failed"
         context.close()
     except Exception as exc:
         result["error"] = str(exc)
