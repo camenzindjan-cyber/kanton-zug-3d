@@ -176,21 +176,24 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
             hinweis:r.hinweis};
         }""")
         # Automated camera viewpoints on two known diagnostic targets; screenshots are evidence, not pixel-perfect proof.
-        result["checks"]["visual_viewpoints"] = page.evaluate("""() => {
-          if(!window.__p || typeof window.__p.inspectorAnsicht!=='function') return {available:false,views:[]};
-          const out=[];
-          [17524,18549].forEach(id=>{for(let view=0;view<9;view++){try{out.push({buildingId:id,view:view,result:window.__p.inspectorAnsicht(id,view)});}catch(e){out.push({buildingId:id,view:view,error:String(e)});}}});
-          return {available:true,views:out,successful:out.filter(x=>x.result&&x.result.ok).length,failed:out.filter(x=>!x.result||!x.result.ok).length};
-        }""")
-        for target in [17524,18549]:
-            for view in range(9):
-                try:
-                    page.evaluate("(args)=>window.__p.inspectorAnsicht(args.id,args.view)", {"id":target,"view":view})
-                    page.wait_for_timeout(120)
-                    shot = OUT / f"{name}-{result['profile']}-building-{target}-view-{view}.png"
-                    page.screenshot(path=str(shot), full_page=False)
-                except Exception:
-                    break
+        if name == "chromium" and not mobile and not tablet:
+            result["checks"]["visual_viewpoints"] = page.evaluate("""() => {
+              if(!window.__p || typeof window.__p.inspectorAnsicht!=='function') return {available:false,views:[]};
+              const out=[];
+              [17524,18549].forEach(id=>{for(let view=0;view<9;view++){try{out.push({buildingId:id,view:view,result:window.__p.inspectorAnsicht(id,view)});}catch(e){out.push({buildingId:id,view:view,error:String(e)});}}});
+              return {available:true,views:out,successful:out.filter(x=>x.result&&x.result.ok).length,failed:out.filter(x=>!x.result||!x.result.ok).length};
+            }""")
+            for target in [17524,18549]:
+                for view in range(9):
+                    try:
+                        page.evaluate("(args)=>window.__p.inspectorAnsicht(args.id,args.view)", {"id":target,"view":view})
+                        page.wait_for_timeout(120)
+                        shot = OUT / f"{name}-{result['profile']}-building-{target}-view-{view}.png"
+                        page.screenshot(path=str(shot), full_page=False)
+                    except Exception:
+                        break
+        else:
+            result["checks"]["visual_viewpoints"] = {"available":False,"status":"only run on Chromium desktop"}
         # Observe a short animation window for actual frame progress.
         result["checks"]["raf"] = page.evaluate("""() => new Promise(resolve => {
           let n=0, t0=performance.now(); function tick(t){n++; if(n>=120) resolve({frames:n,durationMs:Math.round(t-t0),fps:Math.round(n*1000/(t-t0))}); else requestAnimationFrame(tick);} requestAnimationFrame(tick);
@@ -291,8 +294,9 @@ def main():
     table_rows = []
     for item in report["results"]:
         checks=item.get("checks",{}); scan=checks.get("real_building_scan",{}); lod=checks.get("lod_and_scene",{})
-        table_rows.append("<tr>"+"".join("<td>"+esc(v)+"</td>" for v in [item.get("browser"),item.get("profile"),item.get("status"),checks.get("startup_ms"),(checks.get("raf") or {}).get("fps"),scan.get("scanned"),scan.get("invalid"),scan.get("notAssessed"),lod.get("lodObjects"),item.get("error","")])+"</tr>")
-    html_doc = """<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Kanton Zug 3D – V145 Browserbericht</title><style>body{font:14px system-ui;margin:2rem;background:#f5f6f8;color:#17202a}main{max-width:1200px;margin:auto}table{border-collapse:collapse;width:100%;background:white}th,td{padding:9px;border:1px solid #ccd2d9;text-align:left}th{background:#e8edf2}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:1rem}</style><main><h1>Kanton Zug 3D – Browser- und Performancebericht</h1><p>Version """+esc(report["version"])+""" · """+esc(report["startedAt"])+""" bis """+esc(report["completedAt"])+"""</p><h2>Zusammenfassung</h2><pre>"""+esc(json.dumps(report["summary"],ensure_ascii=False,indent=2))+"""</pre><h2>Browserprofile</h2><table><thead><tr><th>Browser</th><th>Profil</th><th>Status</th><th>Start ms</th><th>FPS</th><th>Scan</th><th>Ungültig</th><th>Nicht bewertet</th><th>LOD</th><th>Fehler</th></tr></thead><tbody>"""+ "".join(table_rows)+"""</tbody></table><h2>Hinweise</h2><p>Smartphone- und Tabletprofile sind emulierte Playwright-Profile. FPS-Werte aus headless CI sind keine Messung physischer Geräte. RAM wird nur ausgewiesen, wenn der Browser eine entsprechende API bereitstellt. LOD-Zählung und Kamera-Wheel-Probe sind Diagnosehinweise, kein Beweis für korrektes Kachel-Streaming.</p></main></html>"""
+        mesh=checks.get("legacy_live_geometry",{}); topology=checks.get("all_building_topology",{}); roof=checks.get("roof_tile_screening",{}); visual=checks.get("visual_viewpoints",{})
+        table_rows.append("<tr>"+"".join("<td>"+esc(v)+"</td>" for v in [item.get("browser"),item.get("profile"),item.get("status"),checks.get("startup_ms"),(checks.get("raf") or {}).get("fps"),scan.get("scanned"),scan.get("invalid"),scan.get("notAssessed"),mesh.get("offeneKantenGesamt"),mesh.get("nichtMannigfaltigeKantenGesamt"),topology.get("gepruefteGebaeude"),roof.get("geladeneDachkacheln"),lod.get("lodObjects"),visual.get("successful"),item.get("error","")])+"</tr>")
+    html_doc = """<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Kanton Zug 3D – V145 Browserbericht</title><style>body{font:14px system-ui;margin:2rem;background:#f5f6f8;color:#17202a}main{max-width:1200px;margin:auto}table{border-collapse:collapse;width:100%;background:white}th,td{padding:9px;border:1px solid #ccd2d9;text-align:left}th{background:#e8edf2}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:1rem}</style><main><h1>Kanton Zug 3D – Browser- und Performancebericht</h1><p>Version """+esc(report["version"])+""" · """+esc(report["startedAt"])+""" bis """+esc(report["completedAt"])+"""</p><h2>Zusammenfassung</h2><pre>"""+esc(json.dumps(report["summary"],ensure_ascii=False,indent=2))+"""</pre><h2>Browserprofile</h2><table><thead><tr><th>Browser</th><th>Profil</th><th>Status</th><th>Start ms</th><th>FPS</th><th>Scan</th><th>Ungültig</th><th>Nicht bewertet</th><th>Wand offene Kanten</th><th>Wand Non-Manifold</th><th>Grundriss geprüft</th><th>Dachkacheln</th><th>LOD</th><th>Ansichten OK</th><th>Fehler</th></tr></thead><tbody>"""+ "".join(table_rows)+"""</tbody></table><h2>Hinweise</h2><p>Smartphone- und Tabletprofile sind emulierte Playwright-Profile. FPS-Werte aus headless CI sind keine Messung physischer Geräte. RAM wird nur ausgewiesen, wenn der Browser eine entsprechende API bereitstellt. LOD-Zählung und Kamera-Wheel-Probe sind Diagnosehinweise, kein Beweis für korrektes Kachel-Streaming.</p></main></html>"""
     html_path = report_path.with_suffix(".html")
     html_path.write_text(html_doc, encoding="utf-8")
     print(json.dumps({**report["summary"],"json":str(report_path),"csv":str(csv_path),"html":str(html_path)}, ensure_ascii=False))
