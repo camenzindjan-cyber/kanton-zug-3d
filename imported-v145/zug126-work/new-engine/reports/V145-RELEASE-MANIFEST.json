@@ -1,0 +1,30 @@
+{
+  "project": "Kanton Zug 3D",
+  "version": 145,
+  "baseVersion": 144,
+  "createdAt": "2026-12-09",
+  "sourceDataMutated": false,
+  "automaticRepairsApplied": 0,
+  "itchIoPublished": false,
+  "testSummary": {
+    "nodeAssertionsPassed": 41,
+    "nodeAssertionsFailed": 0,
+    "javascriptSyntaxFilesPassed": 17,
+    "syntheticBuildingsProcessed": 21573,
+    "browserProfilesAttempted": 4,
+    "browserProfilesPassed": 0,
+    "browserProfilesBlockedByAdminPolicy": 2,
+    "browserProfilesNotInstalled": 2,
+    "githubActionsConfigured": true,
+    "githubActionsExecuted": false
+  },
+  "releaseGate": "blocked_pending_ci_browser_matrix",
+  "deliverables": [
+    "Kanton-Zug-3D-V145-Browser-Testsystem.zip",
+    "CHANGELOG-V145.md",
+    "INSTALLATION-V145.md",
+    "README-V145.md",
+    "new-engine/reports/V145-TESTERGEBNISSE.md",
+    "new-engine/reports/V145-BROWSER-URSACHENANALYSE.json"
+  ]
+}

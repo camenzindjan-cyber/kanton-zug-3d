@@ -1,0 +1,10 @@
+PASS simple-square
+PASS concave-L
+PASS duplicate-point
+PASS bow-tie
+PASS zero-area
+PASS bad-number
+PASS adapter-defensive-copy
+PASS wall-candidate-created
+PASS invalid-ring-blocks-wall-generation
+All tests passed: 9.

@@ -1,0 +1,17 @@
+{
+  "name": "kanton-zug-3d",
+  "version": "145.0.0",
+  "private": true,
+  "description": "Kanton Zug 3D – browser testing and release gates",
+  "scripts": {
+    "test:node": "node new-engine/tests/node-tests.js && node new-engine/tests/ne002-tests.js && node new-engine/tests/v144-tests.js && node new-engine/tests/v145-tests.js && node new-engine/tests/stress-21573.js",
+    "test:browsers": "python tests/browser/run_browser_matrix.py --browsers chromium,firefox,webkit --mobile",
+    "release:gate": "bash scripts/release-gate.sh",
+    "test:local:core": "npm run test:node && npm run test:syntax",
+    "test:syntax": "python scripts/check-js-syntax.py",
+    "test:local:browser": "bash scripts/run-browser-matrix.sh",
+    "test:local": "npm run test:local:core && npm run test:local:browser",
+    "serve": "python scripts/serve-local.py",
+    "test:ci": "npm run test:local:core && npm run test:local:browser"
+  }
+}

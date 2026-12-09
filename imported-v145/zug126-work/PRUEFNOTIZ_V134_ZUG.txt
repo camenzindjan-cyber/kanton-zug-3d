@@ -1,0 +1,7 @@
+Version 134 – Gemeinde Zug
+
+Neu: grundrissEinzelnPruefen(ID) als rein diagnostische Funktion. Sie untersucht den bereinigten Ring auf nicht benachbarte doppelte/nahe Punkte sowie Kreuzungen, Beruehrungen und kollineare Ueberlappungen nicht benachbarter Kanten. Sie veraendert keine Quelldaten, keine r3d-Grundrisse und keine Netze.
+
+Die Diagnoseoberflaeche erhaelt zwei Aktionen: Einzelpruefung der eingegebenen ID und gezielte Pruefung der IDs 17524 und 18549. Ergebnisse erscheinen im Diagnosefeld; das Gebaeude wird, sofern seine Fassadengeometrie geladen ist, mit der bestehenden roten Bounding-Box markiert.
+
+Nicht umgesetzt/weiter offen: echte pixelbasierte Mehrwinkel-Renderabnahme, automatische Kameraausrichtung/Isolierung, definitive Klassifikation der 889 offenen Randkanten, Dachkachel-Lade-/Anschlusspruefung. Keine automatische Reparatur.
