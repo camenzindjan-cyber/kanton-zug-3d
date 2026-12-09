@@ -1,5 +1,36 @@
 /* V145/NE-003 control panel: read-only diagnostics and isolated wall-candidate checks. */
 (function(root){'use strict';
+ // The legacy page marks the main scene ready before its asynchronous forest
+ // image callback completes. That callback may later emit "Wald gebaut".
+ // Keep readiness monotonic so diagnostics and release gates cannot regress.
+ var initialStep = window.__schritt || 'unknown';
+ window.__startupReady = window.__startupReady === true || initialStep === 'fertig';
+ window.__startupSteps = window.__startupSteps || [];
+ if (window.__startupReady && !window.__startupReadyAt) {
+  window.__startupReadyAt = window.__p && typeof window.__p.aufbauMs === 'function'
+   ? window.__p.aufbauMs() : Math.round(performance.now());
+ }
+ if (typeof window.__SCHRITT === 'function') {
+  var originalStep = window.__SCHRITT;
+  window.__SCHRITT = function(step) {
+   if (window.__startupReady && step !== 'fertig') {
+    window.__lastBackgroundStep = step;
+    return;
+   }
+   window.__startupSteps.push({step:String(step), atMs:Math.round(performance.now())});
+   if (step === 'fertig') {
+    window.__startupReady = true;
+    window.__startupReadyAt = window.__startupReadyAt || Math.round(performance.now());
+   }
+   return originalStep.apply(this, arguments);
+  };
+ }
+ window.__startupTelemetry = {
+  ready: window.__startupReady,
+  readyAtMs: window.__startupReadyAt || null,
+  initialStep: initialStep,
+  forestStatus: window.__waldStatus || 'pending'
+ };
  function el(tag,attrs,text){var n=document.createElement(tag);Object.keys(attrs||{}).forEach(function(k){n.setAttribute(k,attrs[k]);});if(text!==undefined)n.textContent=text;return n;}
  function download(data,name,type){var blob=new Blob([data],{type:type}),url=URL.createObjectURL(blob),a=el('a',{href:url,download:name});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1500);}
  function init(){
