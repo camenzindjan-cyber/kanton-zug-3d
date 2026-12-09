@@ -23,6 +23,9 @@ class MockAttr{constructor(array,itemSize){this.array=array;this.itemSize=itemSi
 ctx.THREE={BufferGeometry:MockGeometry,Float32BufferAttribute:MockAttr};
 const rec2=ctx.ZUG_NEW_ENGINE.adapter.getBuilding(0);const candidate=ctx.ZUG_NEW_ENGINE.wallGenerator.buildCandidate(rec2,()=>10,ctx.THREE);
 check('wall-candidate-created',candidate.ok===true&&candidate.metadata.triangles===8&&candidate.metadata.insertedIntoMainScene===false);
+const mesh=ctx.ZUG_NEW_ENGINE.wallGenerator.validateGeometry(candidate.geometry);
+check('wall-mesh-has-no-degenerate-duplicate-or-nonmanifold-faces',mesh.valid===true&&mesh.triangleCount===8&&mesh.degenerateTriangles===0&&mesh.duplicateFaces===0&&mesh.nonManifoldEdges===0);
+check('wall-mesh-open-top-bottom-boundaries-explicitly-reported',mesh.boundaryEdges===8&&mesh.closedManifold===false);
 const bad=ctx.ZUG_NEW_ENGINE.wallGenerator.buildCandidate({id:2,footprint:[[0,0],[10,10],[0,10],[10,0]],sourceAttributes:[100]},()=>10,ctx.THREE);
 check('invalid-ring-blocks-wall-generation',bad.ok===false&&bad.geometry===null);
 if(failed)process.exit(1);
