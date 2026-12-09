@@ -1,0 +1,19 @@
+{
+  "project": "Kanton Zug 3D",
+  "version": 145,
+  "date": "2026-12-09",
+  "finding": "ERR_BLOCKED_BY_ADMINISTRATOR is caused by a managed Chromium URL block policy in this execution environment, not by the project application or its local HTTP server.",
+  "evidence": {
+    "managedPolicyFile": "/etc/chromium/policies/managed/000_policy_merge.json",
+    "urlBlocklist": ["*"],
+    "environmentFlag": "CUA_DD_ENABLE_CHROME=false",
+    "playwrightHttpProbe": "Page.goto to http://127.0.0.1:<ephemeral-port>/index.html returned net::ERR_BLOCKED_BY_ADMINISTRATOR",
+    "localHttpServer": "Started successfully and served the test URL; the browser navigation was blocked by policy"
+  },
+  "interpretation": "Chromium launch can start under Playwright, but navigation to URLs is denied by the managed policy. A project-level code change cannot legitimately override this administrator control.",
+  "remediation": "Run the committed Playwright matrix on an isolated CI runner with its own browser installation and no restrictive URLBlocklist policy. The CI workflow installs Chromium, Firefox and WebKit and gates release on the complete matrix.",
+  "policyModified": false,
+  "securityPolicyBypassed": false,
+  "localBrowserTests": "blocked_by_admin_policy",
+  "ciTests": "configured_not_yet_executed"
+}

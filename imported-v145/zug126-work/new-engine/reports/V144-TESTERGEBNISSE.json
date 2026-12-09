@@ -1,0 +1,22 @@
+{
+  "version": 144,
+  "baseVersion": 143,
+  "timestamp": "2026-12-09",
+  "tests": {
+    "NE001": {"passed": 9, "failed": 0},
+    "NE002": {"passed": 10, "failed": 0},
+    "V144": {"passed": 11, "failed": 0},
+    "syntheticCapacity": {"records": 21573, "valid": 21573, "invalid": 0, "notAssessed": 0, "sourceMutated": false, "batchSize": 50, "durationMs": 759},
+    "javascriptSyntax": "passed",
+    "baselineSha256": {"checked": 245, "matched": 245, "changed": 0, "missing": 0},
+    "zipIntegrity": "passed"
+  },
+  "notRun": ["browser", "webgl", "visual", "physical-mobile"],
+  "browserBlocker": "Chromium ERR_BLOCKED_BY_ADMINISTRATOR for file:// and local HTTP",
+  "sourceDataMutated": false,
+  "automaticRepairsApplied": 0,
+  "sceneIntegrations": 0,
+  "visualChecksCompleted": 0,
+  "itchIoPublished": false,
+  "releaseStatus": "code-and-node-test-partial-release; browser-visual-mobile-gates-open"
+}

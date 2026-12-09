@@ -1,0 +1,82 @@
+name: Kanton Zug 3D – V145 engine audit
+on:
+  push:
+    branches: [import/v145-extracted]
+    paths:
+      - 'imported-v145/zug126-work/**'
+      - '.github/workflows/v145-engine-audit.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'imported-v145/zug126-work/**'
+      - '.github/workflows/v145-engine-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core-tests:
+    name: NE-003 geometry, regression and syntax tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: imported-v145/zug126-work
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: imported-v145/zug126-work/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install project dependencies
+        run: npm ci --ignore-scripts
+      - name: Run core, geometry, regression, stress and syntax tests
+        run: npm run test:local:core
+  browser-matrix:
+    name: Chromium, Firefox, WebKit, smartphone and tablet
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: imported-v145/zug126-work
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: imported-v145/zug126-work/package-lock.json
+      - name: Install project dependencies
+        run: npm ci --ignore-scripts
+      - name: Verify bundled Playwright browsers
+        run: python -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print('Chromium:', p.chromium.executable_path); print('Firefox:', p.firefox.executable_path); print('WebKit:', p.webkit.executable_path); p.stop()"
+      - name: Run desktop, smartphone and tablet browser matrix
+        run: python tests/browser/run_browser_matrix.py --browsers chromium,firefox,webkit --mobile --tablet
+      - name: Upload browser and audit artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zug3d-v145-engine-audit
+          path: imported-v145/zug126-work/artifacts/browser/
+          if-no-files-found: warn
+          retention-days: 30
+  release-gate:
+    name: Release gate – no deployment
+    needs: [core-tests, browser-matrix]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Block release unless both test jobs pass
+        env:
+          CORE_RESULT: ${{ needs.core-tests.result }}
+          BROWSER_RESULT: ${{ needs.browser-matrix.result }}
+        run: |
+          if [ "$CORE_RESULT" != "success" ] || [ "$BROWSER_RESULT" != "success" ]; then
+            echo "RELEASE BLOCKED: core or browser/device tests did not pass."
+            exit 1
+          fi
+          echo "NE-003 audit passed. No deployment was performed."
