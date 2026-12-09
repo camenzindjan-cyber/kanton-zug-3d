@@ -28,6 +28,48 @@
     g.computeBoundingBox();
     return {ok:true,status:'kandidat_nicht_freigegeben',geometry:g,validation:check,metadata:{buildingId:record.id,wallSegments:n,triangles:n*2,roofIncluded:false,groundCapIncluded:false,insertedIntoMainScene:false,sourceMutated:false,origin:[cx,cz],eaveHeightMeters:eaveDm/10}};
   }
+  function validateGeometry(geometry, epsilon) {
+    epsilon = Number.isFinite(epsilon) && epsilon > 0 ? epsilon : 1e-7;
+    if (!geometry) return {valid:false,reason:'geometry_missing'};
+    var attr = typeof geometry.getAttribute === 'function' ? geometry.getAttribute('position') : geometry.attributes && geometry.attributes.position;
+    if (!attr || !attr.array || attr.itemSize !== 3) return {valid:false,reason:'position_attribute_missing_or_invalid'};
+    var values = attr.array, index = geometry.index && (geometry.index.array || geometry.index), vertexCount = Math.floor(values.length / 3);
+    var triangleCount = index ? Math.floor(index.length / 3) : Math.floor(vertexCount / 3);
+    var invalidCoordinates = 0, degenerateTriangles = 0, duplicateFaces = 0, nonFiniteNormals = 0;
+    var vertices = new Map(), faces = new Set(), edges = new Map();
+    function vertex(i) {
+      var x=Number(values[i*3]), y=Number(values[i*3+1]), z=Number(values[i*3+2]);
+      if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(z)) { invalidCoordinates++; return null; }
+      var key=[Math.round(x/epsilon),Math.round(y/epsilon),Math.round(z/epsilon)].join(',');
+      vertices.set(key,true);
+      return {x:x,y:y,z:z,key:key};
+    }
+    function edge(a,b) { var key=a.key<b.key?a.key+'|'+b.key:b.key+'|'+a.key; edges.set(key,(edges.get(key)||0)+1); }
+    for(var t=0;t<triangleCount;t++) {
+      var ia=index?Number(index[t*3]):t*3, ib=index?Number(index[t*3+1]):t*3+1, ic=index?Number(index[t*3+2]):t*3+2;
+      var a=vertex(ia), b=vertex(ib), d=vertex(ic);
+      if(!a||!b||!d) continue;
+      if(a.key===b.key||b.key===d.key||d.key===a.key) { degenerateTriangles++; continue; }
+      var ux=b.x-a.x, uy=b.y-a.y, uz=b.z-a.z, vx=d.x-a.x, vy=d.y-a.y, vz=d.z-a.z;
+      var cx=uy*vz-uz*vy, cy=uz*vx-ux*vz, cz=ux*vy-uy*vx;
+      if((cx*cx+cy*cy+cz*cz) <= epsilon*epsilon) degenerateTriangles++;
+      var face=[a.key,b.key,d.key].sort().join('|');
+      if(faces.has(face)) duplicateFaces++; else faces.add(face);
+      edge(a,b); edge(b,d); edge(d,a);
+    }
+    var boundaryEdges=0, nonManifoldEdges=0;
+    edges.forEach(function(n){if(n===1)boundaryEdges++;else if(n>2)nonManifoldEdges++;});
+    var normalAttr=typeof geometry.getAttribute==='function'?geometry.getAttribute('normal'):geometry.attributes&&geometry.attributes.normal;
+    if(normalAttr&&normalAttr.array) for(var n=0;n<normalAttr.array.length;n++) if(!Number.isFinite(Number(normalAttr.array[n]))) nonFiniteNormals++;
+    return {
+      valid:invalidCoordinates===0&&degenerateTriangles===0&&duplicateFaces===0&&nonManifoldEdges===0&&nonFiniteNormals===0,
+      vertexCount:vertexCount,uniqueVertexCount:vertices.size,triangleCount:triangleCount,
+      invalidCoordinates:invalidCoordinates,degenerateTriangles:degenerateTriangles,duplicateFaces:duplicateFaces,
+      boundaryEdges:boundaryEdges,nonManifoldEdges:nonManifoldEdges,nonFiniteNormals:nonFiniteNormals,
+      closedManifold:boundaryEdges===0&&nonManifoldEdges===0,epsilon:epsilon,
+      boundaryNote:'Offene obere und untere Wandkanten sind bei diesem isolierten Fassadenkandidaten konstruktionsbedingt; Dach und Bodenabschluss fehlen absichtlich.'
+    };
+  }
   root.ZUG_NEW_ENGINE = root.ZUG_NEW_ENGINE || {};
-  root.ZUG_NEW_ENGINE.wallGenerator = { buildCandidate:build };
+  root.ZUG_NEW_ENGINE.wallGenerator = { buildCandidate:build, validateGeometry:validateGeometry };
 })(typeof window !== 'undefined' ? window : globalThis);
