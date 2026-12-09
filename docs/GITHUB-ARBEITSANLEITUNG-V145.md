@@ -8,6 +8,16 @@
 - Arbeitsbranch: `work/v145-v146-full-validation`.
 - Der frühere V145-Stand bleibt unter `work/v145-github-hardening`.
 
+## Automatische Rückfallversionen
+
+Der Workflow `.github/workflows/automatic-branch-backup.yml` erstellt bei jedem Push auf `work/v145-v146-full-validation` einen eigenen Backup-Branch. Der Name enthält UTC-Zeitstempel und Quell-Commit. Die Sicherung verweist auf genau diesen Commit und verändert `main` nicht.
+
+Der erste automatische Lauf wurde erfolgreich ausgeführt:
+- Quell-Commit: `f43f86910f1c7a9bd67e11a0d203045208f94e0e`
+- Rückfallbranch: `backup/auto/work-v145-v146-full-validation/20261209T215929Z-f43f8691`
+
+Der manuelle Backup-Branch vor dieser Runde bleibt zusätzlich erhalten.
+
 ## Pull Requests und erforderliche Checks
 Der Workflow **Kanton Zug 3D – V145 engine audit** führt folgende Jobs aus:
 1. `NE-003 geometry, regression, stress and syntax`
