@@ -11,15 +11,18 @@
 - Dachscreening geladener Dachkacheln dokumentiert.
 - Kameraansichten für bekannte Diagnoseziele werden automatisiert aufgenommen.
 - Performance- und LOD-Inventur erweitert; 24 wiederholte Kamera-Wheel-Ereignisse mit Szenen-/LOD-Snapshots als Stresstest.
+- Generische Dachmesh-Prüfung ergänzt: Orientierung, Dreiecksfläche, Randkanten und exakter Dach-Wand-Randkantenabgleich; zwei synthetische Dachtests bestanden.
+- Mesh-Prüfung um explizite Diagnose von Dach-/Wandrandkanten erweitert; Grenzen realer V141-Dachbuffer dokumentiert.
 - JSON-, CSV- und HTML-Berichte für Browserläufe.
 - HTML-Export und Live-Mesh/Dach-Diagnose im NE-003-Panel.
 - Automatische Reparaturen und produktive Szenenintegration bleiben deaktiviert.
 
 ## Verifizierter Zwischenstand (09.12.2026)
-- Core-CI auf Commit `220960365457c05eaf6782fc2ef1e184a3d62b27` erfolgreich: NE-001 9, Berichtsexport 5, NE-002 10, V144 11, V145 22; Syntaxprüfung 19 Dateien.
-- Synthetischer Kapazitätstest 21'573 Datensätze in 1'533 ms; nicht mit echtem V141-Vollscan verwechseln.
+- Core-CI auf Commit `26dff1e616531ae704323f8841e85e81be8d456d` erfolgreich: Node-Geometrie-/Adaptertests 15, Berichtsexport 5, NE-002 10, V144 11, V145 23; Syntaxprüfung 19 Dateien.
+- Zwei synthetische Dachmesh-Tests bestanden.
+- Synthetischer Kapazitätstest 21'573 Datensätze in 1'187 ms; nicht mit echtem V141-Vollscan verwechseln.
 - Automatischer Rollback-Branch für den Arbeitsbranch erfolgreich angelegt; zusätzlich manuelle Snapshots von `main` und `import/v145-extracted` erstellt.
-- Browsermatrix im Actions-Lauf `48415840518` läuft; Browser-/Vollscan-Ergebnisse stehen noch aus.
+- Browsermatrix im Actions-Lauf `48416890806` läuft; Browser-/Vollscan-Ergebnisse stehen noch aus.
 - `main` und `import/v145-extracted` sind in GitHub noch nicht als geschützt markiert.
 
 ## Noch offen
