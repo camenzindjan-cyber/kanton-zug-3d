@@ -16,7 +16,7 @@ function check(name,ok){console.log((ok?'PASS ':'FAIL ')+name);if(!ok)failed++;}
 for(const [name,ring,want] of cases)check(name,v.validate(ring).valid===want);
 // Read-only adapter contract: returned arrays must be defensive copies.
 ctx.__ZUG_LEGACY_BRIDGE={sourceVersion:141,getBuildingCount:()=>1,getBuildingRecord:()=>({id:0,ring:[[0,0],[5,0],[5,5],[0,5]],attributes:[100,0,0,0,0,0],roofMeasurementDatasetPresent:true,roofUVDatasetPresent:false}),getTerrainHeight:()=>10,getRoofTileKeys:()=>[],getMetadata:()=>({buildingCount:1})};
-const rec=ctx.ZUG_NEW_ENGINE.adapter.getBuilding(0);rec.footprint[0][0]=999;check('adapter-defensive-copy',ctx.ZUG_NEW_ENGINE.adapter.getBuilding(0).footprint[0][0]===0);
+const rec=ctx.ZUG_NEW_ENGINE.adapter.getBuilding(0);rec.footprint[0][0]=999;rec.sourceAttributes[0]=999;check('adapter-defensive-copy',ctx.ZUG_NEW_ENGINE.adapter.getBuilding(0).footprint[0][0]===0&&ctx.ZUG_NEW_ENGINE.adapter.getBuilding(0).sourceAttributes[0]===100);check('adapter-lru-cache-hit',ctx.ZUG_NEW_ENGINE.adapter.cacheStats().hits>=2&&ctx.ZUG_NEW_ENGINE.adapter.cacheStats().entries===1);check('adapter-fresh-read-bypasses-cache',ctx.ZUG_NEW_ENGINE.adapter.getBuildingFresh(0).footprint[0][0]===0);
 // Minimal Three.js mock tests wall-candidate generation without a renderer.
 class MockGeometry{constructor(){this.attributes={};}setAttribute(k,v){this.attributes[k]=v;}computeVertexNormals(){}computeBoundingBox(){}}
 class MockAttr{constructor(array,itemSize){this.array=array;this.itemSize=itemSize;}}

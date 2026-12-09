@@ -3,7 +3,7 @@
 Runs against a local HTTP server. Does not alter project data.
 """
 from __future__ import annotations
-import argparse, json, os, socket, subprocess, sys, threading, time, traceback
+import argparse, csv, html as html_lib, io, json, os, socket, subprocess, sys, threading, time, traceback
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.request import urlopen
@@ -101,6 +101,9 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
             and scan.get("scanned") == 21573
             and scan.get("notAssessed") == 0
             and scan.get("sourceMutated") is False
+            and scan.get("sourceReadErrors") == 0
+            and scan.get("sourceVersionMismatch") == 0
+            and scan.get("sourceMutationCount") == 0
             and scan.get("automaticRepairsApplied") == 0
         )
         # Sample isolated facade meshes and report roof-data coverage without scene insertion.
@@ -141,11 +144,90 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
             result["checks"]["facade_mesh_sample"]["validMeshes"] > 0
             and len(result["checks"]["facade_mesh_sample"]["meshFailures"]) == 0
         )
+        # Read-only inventory of the already rendered V141 meshes and loaded roof tiles.
+        result["checks"]["legacy_live_geometry"] = page.evaluate("""() => {
+          if(!window.__p || typeof window.__p.gebaeudeNetzPruefung!=='function') return {available:false};
+          const r=window.__p.gebaeudeNetzPruefung();
+          return {available:true,gepruefteGebaeude:r.gepruefteGebaeude,untersuchteNetze:r.untersuchteNetze,
+            wanddreiecke:r.wanddreiecke,nichtZuordenbareDreiecke:r.nichtZuordenbareDreiecke,
+            offeneKantenGesamt:r.offeneKantenGesamt,geometrischVertikaleOffeneKantenGesamt:r.geometrischVertikaleOffeneKantenGesamt,
+            nichtMannigfaltigeKantenGesamt:r.nichtMannigfaltigeKantenGesamt,auffaelligeGebaeude:r.auffaelligeGebaeude,
+            originaldatenVeraendert:false,einschraenkung:r.einschraenkung};
+        }""")
+        result["checks"]["all_building_topology"] = page.evaluate("""() => {
+          if(!window.__p || typeof window.__p.inspectorGrundrissTopologie!=='function') return {available:false};
+          const r=window.__p.inspectorGrundrissTopologie();
+          return {available:true,gepruefteGebaeude:r.gepruefteGebaeude,auffaelligeGebaeude:r.auffaelligeGebaeude,
+            originaldatenVeraendert:false,resultsCount:(r.ergebnisse||[]).length};
+        }""")
+        result["checks"]["live_edge_incidence"] = page.evaluate("""() => {
+          if(!window.__p || typeof window.__p.gebaeudeKantenDetailPruefung!=='function') return {available:false};
+          const r=window.__p.gebaeudeKantenDetailPruefung();
+          return {available:true,gepruefteGebaeude:r.gepruefteGebaeude,untersuchteNetze:r.untersuchteNetze,
+            wanddreiecke:r.wanddreiecke,offeneKantenGesamt:r.offeneKantenGesamt,
+            nichtMannigfaltigeKantenGesamt:r.nichtMannigfaltigeKantenGesamt,
+            nichtZuordenbareDreiecke:r.nichtZuordenbareDreiecke,originaldatenVeraendert:false};
+        }""")
+        result["checks"]["runtime_system"] = page.evaluate("""() => {
+          if(!window.__p || typeof window.__p.inspectorSystem!=='function') return {available:false};
+          const r=window.__p.inspectorSystem();
+          return {available:true,gebaeudeGesamt:r.gebaeudeGesamt,wandNetze:r.wandNetze,geladeneDachkacheln:r.geladeneDachkacheln,
+            renderer:r.renderer,fps:r.fps,webgl:r.webgl,strassenObjekte:r.strassenObjekte,schienenSegmente:r.schienenSegmente};
+        }""")
+        result["checks"]["roof_tile_screening"] = page.evaluate("""() => {
+          if(!window.__p || typeof window.__p.dachAbstimmungPruefung!=='function') return {available:false};
+          const r=window.__p.dachAbstimmungPruefung();
+          return {available:true,geladeneDachkacheln:r.geladeneDachkacheln,gepruefteGebaeude:r.gepruefteGebaeude,
+            auffaelligeGebaeude:r.auffaelligeGebaeude,originalDachdatenVeraendert:r.originalDachdatenVeraendert,
+            hinweis:r.hinweis};
+        }""")
+        # Automated camera viewpoints on two known diagnostic targets; screenshots are evidence, not pixel-perfect proof.
+        if name == "chromium" and not mobile and not tablet:
+            result["checks"]["visual_viewpoints"] = page.evaluate("""() => {
+              if(!window.__p || typeof window.__p.inspectorAnsicht!=='function') return {available:false,views:[]};
+              const out=[];
+              [17524,18549].forEach(id=>{for(let view=0;view<9;view++){try{out.push({buildingId:id,view:view,result:window.__p.inspectorAnsicht(id,view)});}catch(e){out.push({buildingId:id,view:view,error:String(e)});}}});
+              return {available:true,views:out,successful:out.filter(x=>x.result&&x.result.ok).length,failed:out.filter(x=>!x.result||!x.result.ok).length};
+            }""")
+            for target in [17524,18549]:
+                for view in range(9):
+                    try:
+                        page.evaluate("(args)=>window.__p.inspectorAnsicht(args.id,args.view)", {"id":target,"view":view})
+                        page.wait_for_timeout(120)
+                        shot = OUT / f"{name}-{result['profile']}-building-{target}-view-{view}.png"
+                        page.screenshot(path=str(shot), full_page=False)
+                    except Exception:
+                        break
+        else:
+            result["checks"]["visual_viewpoints"] = {"available":False,"status":"only run on Chromium desktop"}
         # Observe a short animation window for actual frame progress.
         result["checks"]["raf"] = page.evaluate("""() => new Promise(resolve => {
-          let n=0, t0=performance.now(); function tick(t){n++; if(n>=60) resolve({frames:n,durationMs:Math.round(t-t0),fps:Math.round(n*1000/(t-t0))}); else requestAnimationFrame(tick);} requestAnimationFrame(tick);
+          let n=0, t0=performance.now(); function tick(t){n++; if(n>=120) resolve({frames:n,durationMs:Math.round(t-t0),fps:Math.round(n*1000/(t-t0))}); else requestAnimationFrame(tick);} requestAnimationFrame(tick);
         })""")
-        result["checks"]["memory"] = page.evaluate("""() => performance.memory ? {usedJSHeapSize:performance.memory.usedJSHeapSize,totalJSHeapSize:performance.memory.totalJSHeapSize,jsHeapSizeLimit:performance.memory.jsHeapSizeLimit} : null""")
+        result["checks"]["memory"] = page.evaluate("""() => performance.memory ? {usedJSHeapSize:performance.memory.usedJSHeapSize,totalJSHeapSize:performance.memory.totalJSHeapSize,jsHeapSizeLimit:performance.memory.jsHeapSizeLimit} : {available:false,reason:'performance.memory is Chromium-specific'}""")
+        result["checks"]["lod_and_scene"] = page.evaluate("""() => {
+          const T=window.THREE, found={sceneCount:0,cameraCount:0,rendererCount:0,lodObjects:0,objectCount:0,meshCount:0,triangleCount:0,geometryCount:0,renderCalls:null,rendererMemory:null};
+          if(!T) return found;
+          const scenes=new Set(), cameras=new Set(), renderers=new Set();
+          for(const key of Object.keys(window).slice(0,3000)) {
+            try { const v=window[key]; if(v instanceof T.Scene) scenes.add(v); if(v && (v.isCamera || v instanceof T.Camera)) cameras.add(v); if(v && v.isWebGLRenderer) renderers.add(v); } catch(e) {}
+          }
+          found.sceneCount=scenes.size; found.cameraCount=cameras.size; found.rendererCount=renderers.size;
+          scenes.forEach(scene=>scene.traverse(o=>{found.objectCount++;if(o.isMesh){found.meshCount++;const g=o.geometry;if(g){found.geometryCount++;const p=g.getAttribute&&g.getAttribute('position');if(p)found.triangleCount+=g.index?g.index.count/3:(p.count/3);}}if(T.LOD&&o instanceof T.LOD)found.lodObjects++;}));
+          const renderer=renderers.values().next().value;
+          if(renderer&&renderer.info){found.renderCalls=renderer.info.render.calls;found.rendererMemory=renderer.info.memory;}
+          return found;
+        }""")
+        result["checks"]["camera_streaming_probe"] = page.evaluate("""async () => {
+          const T=window.THREE; let camera=null, controls=null;
+          for(const key of Object.keys(window).slice(0,3000)){try{const v=window[key];if(!camera&&v&&v.isCamera)camera=v;if(!controls&&v&&v.object&&v.object.isCamera&&typeof v.update==='function')controls=v;}catch(e){}}
+          const before=camera?{x:camera.position.x,y:camera.position.y,z:camera.position.z}:null;
+          const canvas=document.querySelector('#bild');if(canvas){canvas.dispatchEvent(new WheelEvent('wheel',{deltaY:-240,bubbles:true,cancelable:true}));}
+          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+          const after=camera?{x:camera.position.x,y:camera.position.y,z:camera.position.z}:null;
+          const changed=!!(before&&after&&(before.x!==after.x||before.y!==after.y||before.z!==after.z));
+          return {cameraFound:!!camera,controlsFound:!!controls,cameraChangedAfterWheel:changed,streamingEvidence:'camera movement only; tile/LOD residency events are not instrumented'};
+        }""")
         # Touch profile: exercise touch-capable event path on the 3D canvas.
         if mobile:
             box = canvas.bounding_box()
@@ -155,7 +237,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False):
         page.screenshot(path=str(screenshot), full_page=False)
         result["checks"]["screenshot"] = str(screenshot.relative_to(ROOT))
         result["checks"]["page_crashed"] = False
-        result["status"] = "passed" if response and response.status == 200 and result["checks"]["canvas_visible"] and result["checks"]["webgl"].get("available") and result["checks"]["automatic_audit_completed"] and result["checks"]["real_building_scan_complete"] and result["checks"]["facade_mesh_sample_valid"] and not result["pageErrors"] and not result["consoleErrors"] else "failed"
+        result["status"] = "passed" if response and response.status == 200 and result["checks"]["canvas_visible"] and result["checks"]["webgl"].get("available") and result["checks"]["automatic_audit_completed"] and result["checks"]["real_building_scan_complete"] and result["checks"]["facade_mesh_sample_valid"] and result["checks"]["legacy_live_geometry"].get("available") and result["checks"]["legacy_live_geometry"].get("gepruefteGebaeude",0)>0 and result["checks"]["all_building_topology"].get("gepruefteGebaeude")==21573 and result["checks"]["live_edge_incidence"].get("available") and not result["pageErrors"] and not result["consoleErrors"] else "failed"
         context.close()
     except Exception as exc:
         result["error"] = str(exc)
@@ -200,8 +282,30 @@ def main():
     report["completedAt"] = datetime.now(timezone.utc).isoformat()
     report["summary"] = {"total":len(report["results"]), "passed":sum(x["status"]=="passed" for x in report["results"]), "blocked":sum(x["status"]=="blocked_by_admin_policy" for x in report["results"]), "notInstalled":sum(x["status"]=="not_installed" for x in report["results"]), "failed":sum(x["status"]=="failed" for x in report["results"])}
     Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.report).write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps(report["summary"], ensure_ascii=False))
+    report_path = Path(args.report)
+    report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    csv_path = report_path.with_suffix(".csv")
+    fields = ["browser","profile","status","startup_ms","fps","js_heap_used","scan_total","scan_invalid","scan_not_assessed","source_mutated","facade_candidates","facade_valid_meshes","lod_objects","scene_objects","camera_changed_after_wheel","live_mesh_buildings","live_mesh_open_edges","live_mesh_nonmanifold","topology_buildings","topology_flagged","roof_tiles_loaded","roof_buildings_checked","runtime_fps","renderer_triangles","renderer_geometries","renderer_textures","visual_views_ok","error"]
+    with csv_path.open("w", newline="", encoding="utf-8-sig") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, delimiter=";")
+        writer.writeheader()
+        for item in report["results"]:
+            checks = item.get("checks", {})
+            scan = checks.get("real_building_scan", {})
+            facade = checks.get("facade_mesh_sample", {})
+            lod = checks.get("lod_and_scene", {})
+            camera = checks.get("camera_streaming_probe", {})
+            writer.writerow({"browser":item.get("browser"),"profile":item.get("profile"),"status":item.get("status"),"startup_ms":checks.get("startup_ms"),"fps":(checks.get("raf") or {}).get("fps"),"js_heap_used":(checks.get("memory") or {}).get("usedJSHeapSize"),"scan_total":scan.get("scanned"),"scan_invalid":scan.get("invalid"),"scan_not_assessed":scan.get("notAssessed"),"source_mutated":scan.get("sourceMutated"),"facade_candidates":facade.get("facadeCandidates"),"facade_valid_meshes":facade.get("validMeshes"),"lod_objects":lod.get("lodObjects"),"scene_objects":lod.get("objectCount"),"camera_changed_after_wheel":camera.get("cameraChangedAfterWheel"),"live_mesh_buildings":(checks.get("legacy_live_geometry") or {}).get("gepruefteGebaeude"),"live_mesh_open_edges":(checks.get("legacy_live_geometry") or {}).get("offeneKantenGesamt"),"live_mesh_nonmanifold":(checks.get("legacy_live_geometry") or {}).get("nichtMannigfaltigeKantenGesamt"),"topology_buildings":(checks.get("all_building_topology") or {}).get("gepruefteGebaeude"),"topology_flagged":(checks.get("all_building_topology") or {}).get("auffaelligeGebaeude"),"roof_tiles_loaded":(checks.get("roof_tile_screening") or {}).get("geladeneDachkacheln"),"roof_buildings_checked":(checks.get("roof_tile_screening") or {}).get("gepruefteGebaeude"),"runtime_fps":((checks.get("runtime_system") or {}).get("fps") or {}).get("bilderProS"),"renderer_triangles":((checks.get("runtime_system") or {}).get("renderer") or {}).get("triangles"),"renderer_geometries":((checks.get("runtime_system") or {}).get("renderer") or {}).get("geometries"),"renderer_textures":((checks.get("runtime_system") or {}).get("renderer") or {}).get("textures"),"visual_views_ok":(checks.get("visual_viewpoints") or {}).get("successful"),"error":item.get("error","")})
+    def esc(value): return html_lib.escape(str(value if value is not None else "—"))
+    table_rows = []
+    for item in report["results"]:
+        checks=item.get("checks",{}); scan=checks.get("real_building_scan",{}); lod=checks.get("lod_and_scene",{})
+        mesh=checks.get("legacy_live_geometry",{}); topology=checks.get("all_building_topology",{}); roof=checks.get("roof_tile_screening",{}); visual=checks.get("visual_viewpoints",{}); runtime=checks.get("runtime_system",{})
+        table_rows.append("<tr>"+"".join("<td>"+esc(v)+"</td>" for v in [item.get("browser"),item.get("profile"),item.get("status"),checks.get("startup_ms"),(checks.get("raf") or {}).get("fps"),((runtime.get("fps") or {}).get("bilderProS")),scan.get("scanned"),scan.get("invalid"),scan.get("notAssessed"),mesh.get("offeneKantenGesamt"),mesh.get("nichtMannigfaltigeKantenGesamt"),topology.get("gepruefteGebaeude"),roof.get("geladeneDachkacheln"),lod.get("lodObjects"),visual.get("successful"),item.get("error","")])+"</tr>")
+    html_doc = """<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Kanton Zug 3D – V145 Browserbericht</title><style>body{font:14px system-ui;margin:2rem;background:#f5f6f8;color:#17202a}main{max-width:1200px;margin:auto}table{border-collapse:collapse;width:100%;background:white}th,td{padding:9px;border:1px solid #ccd2d9;text-align:left}th{background:#e8edf2}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:1rem}</style><main><h1>Kanton Zug 3D – Browser- und Performancebericht</h1><p>Version """+esc(report["version"])+""" · """+esc(report["startedAt"])+""" bis """+esc(report["completedAt"])+"""</p><h2>Zusammenfassung</h2><pre>"""+esc(json.dumps(report["summary"],ensure_ascii=False,indent=2))+"""</pre><h2>Browserprofile</h2><table><thead><tr><th>Browser</th><th>Profil</th><th>Status</th><th>Start ms</th><th>RAF FPS</th><th>Runtime FPS</th><th>Scan</th><th>Ungültig</th><th>Nicht bewertet</th><th>Wand offene Kanten</th><th>Wand Non-Manifold</th><th>Grundriss geprüft</th><th>Dachkacheln</th><th>LOD</th><th>Ansichten OK</th><th>Fehler</th></tr></thead><tbody>"""+ "".join(table_rows)+"""</tbody></table><h2>Hinweise</h2><p>Smartphone- und Tabletprofile sind emulierte Playwright-Profile. FPS-Werte aus headless CI sind keine Messung physischer Geräte. RAM wird nur ausgewiesen, wenn der Browser eine entsprechende API bereitstellt. LOD-Zählung und Kamera-Wheel-Probe sind Diagnosehinweise, kein Beweis für korrektes Kachel-Streaming.</p></main></html>"""
+    html_path = report_path.with_suffix(".html")
+    html_path.write_text(html_doc, encoding="utf-8")
+    print(json.dumps({**report["summary"],"json":str(report_path),"csv":str(csv_path),"html":str(html_path)}, ensure_ascii=False))
     for r in report["results"]: print(f"{r['browser']:8} {r['profile']:12} {r['status']}: {r.get('error','')}")
     return 0 if report["summary"]["passed"] == report["summary"]["total"] and report["summary"]["total"] else 2
 

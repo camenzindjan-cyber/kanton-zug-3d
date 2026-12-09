@@ -3,7 +3,7 @@ name: Kanton Zug 3D – V145 engine audit
 
 on:
   push:
-    branches: [import/v145-extracted, work/v145-github-hardening]
+    branches: [import/v145-extracted, work/v145-github-hardening, work/v145-v146-full-validation]
     paths:
       - 'imported-v145/zug126-work/**'
       - '.github/workflows/v145-engine-audit.yml'
