@@ -1,0 +1,35 @@
+name: Assemble V145 archive
+on:
+  push:
+    paths:
+      - 'zug-v145.part00'
+      - 'zug-v145.part01'
+      - '.github/workflows/assemble-v145.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assemble-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Assemble archive
+        run: cat zug-v145.part00 zug-v145.part01 > Kanton-Zug-V145.zip
+      - name: Verify archive integrity
+        run: unzip -t Kanton-Zug-V145.zip
+      - name: Extract and inventory files
+        run: |
+          mkdir extracted
+          unzip -q Kanton-Zug-V145.zip -d extracted
+          find extracted -type f | sort > file-inventory.txt
+          echo "Files: $(wc -l < file-inventory.txt)" >> "$GITHUB_STEP_SUMMARY"
+          du -sh extracted >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload verified archive and inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kanton-Zug-V145-verified
+          path: |
+            Kanton-Zug-V145.zip
+            file-inventory.txt
+          retention-days: 7
