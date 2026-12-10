@@ -54,9 +54,8 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         else:
             device = {"viewport": {"width": 1440, "height": 900}, "device_scale_factor": 1}
         if name == "firefox":
-            # Firefox preferences are supported by launch_persistent_context,
-            # not Browser.new_context(). Use an isolated temporary profile so
-            # WebGL settings are applied to the actual Firefox process.
+            # Firefox needs an explicit software-rendering path on headless
+            # Linux runners; use a fresh profile so the prefs reach the process.
             profile_dir = tempfile.mkdtemp(prefix="zug3d-firefox-")
             context = browser_type.launch_persistent_context(
                 profile_dir,
@@ -66,10 +65,11 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
                     "webgl.disabled": False,
                     "webgl.force-enabled": True,
                     "webgl.enable-webgl2": True,
+                    "webgl.min_capability_mode": False,
+                    "webgl.disable-fail-if-major-performance-caveat": True,
                     "gfx.webrender.all": True,
                     "gfx.webrender.software": True,
                     "layers.acceleration.force-enabled": True,
-                    "webgl.disable-fail-if-major-performance-caveat": True,
                 },
             )
             browser = context.browser
@@ -94,6 +94,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         page.on("crash", lambda: result.update({"status":"failed", "pageCrashed":True}))
         page.on("requestfailed", lambda req: result["failedRequests"].append({"url": req.url, "error": req.failure}))
         page.on("response", lambda res: result.setdefault("httpErrors", []).append({"url": res.url, "status": res.status}) if res.status >= 400 else None)
+        page.on("request", lambda req: result.setdefault("requests", []).append(req.url) if req.resource_type in ("script", "stylesheet") else None)
         started = time.perf_counter()
         # Do not wait for DOMContentLoaded here: the legacy map performs large
         # synchronous startup work and may delay that event despite HTTP 200.
@@ -101,11 +102,18 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         result["checks"]["navigation_commit_ms"] = round((time.perf_counter() - started) * 1000, 1)
         result["checks"]["http_status"] = response.status if response else None
         result["checks"]["title"] = page.title()
+        # Fail fast with a useful diagnosis when the browser cannot create WebGL.
+        # In that case the app intentionally renders an explanatory fallback
+        # instead of creating a canvas; waiting two minutes for a canvas hides
+        # the real cause and wastes the rest of the matrix.
+        if name == "firefox":
+            page.wait_for_function("window.__webgl !== undefined", timeout=45000)
+            webgl_probe = page.evaluate("() => window.__webgl")
+            if webgl_probe == "KEIN KONTEXT" or str(webgl_probe).startswith("Fehler:"):
+                raise RuntimeError("Firefox WebGL initialization failed: " + str(webgl_probe))
         # First verify that the canvas exists in the DOM. Visibility is checked
         # only after startup, because the application may still be building its
         # large scene and the browser cannot paint while synchronous work runs.
-        # The app's legacy canvas is inserted in the initial HTML. Wait for the
-        # element without assuming its tag in the selector, then verify it.
         page.wait_for_selector("canvas", state="attached", timeout=120000)
         canvas_tag = page.locator("canvas").evaluate("(e) => e.tagName")
         result["checks"]["canvas_tag"] = canvas_tag
@@ -148,6 +156,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
                 result["checks"]["startup_diagnostics_error"] = str(diagnostic_error)
             raise
         result["checks"]["startup_observed_ms"] = round((time.perf_counter() - started) * 1000, 1)
+        result["checks"]["startup_ready_marker"] = page.evaluate("() => ({step:window.__schritt||null,ready:window.__startupReady===true,readyAt:window.__startupReadyAt||null,api:!!window.__p})")
         result["checks"]["startup_ms"] = page.evaluate(
             "() => window.__p && typeof window.__p.aufbauMs === 'function' ? window.__p.aufbauMs() : (window.__startupReadyAt || null)"
         )
