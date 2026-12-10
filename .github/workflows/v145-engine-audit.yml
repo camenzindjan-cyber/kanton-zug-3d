@@ -111,4 +111,17 @@ jobs:
             echo "::error::RELEASE BLOCKED: core or browser/device tests did not pass."
             exit 1
           fi
-          echo "V145 test gate passed. No deployment was performed."
+          echo "V146 test gate passed. No deployment was performed."
+
+      - name: Build validated itch.io HTML5 ZIP
+        run: |
+          cd imported-v145/zug126-work
+          bash scripts/package-itch.sh /tmp/zug3d-itch-release
+
+      - name: Upload itch.io ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kanton-Zug-3D-V146.0.0-itch
+          path: /tmp/zug3d-itch-release/Kanton-Zug-3D-V146.0.0-itch.zip
+          if-no-files-found: error
+          retention-days: 30
