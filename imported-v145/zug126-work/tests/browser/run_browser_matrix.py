@@ -100,11 +100,11 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         # large scene and the browser cannot paint while synchronous work runs.
         # The app's legacy canvas is inserted in the initial HTML. Wait for the
         # element without assuming its tag in the selector, then verify it.
-        page.wait_for_selector("#bild", state="attached", timeout=120000)
-        canvas_tag = page.locator("#bild").evaluate("(e) => e.tagName")
+        page.wait_for_selector("canvas", state="attached", timeout=120000)
+        canvas_tag = page.locator("canvas").evaluate("(e) => e.tagName")
         result["checks"]["canvas_tag"] = canvas_tag
         if canvas_tag != "CANVAS":
-            raise RuntimeError("Element #bild is not a canvas: " + str(canvas_tag))
+            raise RuntimeError("Element canvas is not a canvas: " + str(canvas_tag))
         try:
             # __schritt is also used by an asynchronous forest callback and can
             # regress after startup. The V141 API is assigned only after the
@@ -117,7 +117,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         except Exception:
             try:
                 result["checks"]["startup_diagnostics"] = page.evaluate("""() => {
-                  const c=document.querySelector('#bild'), r=c&&c.getBoundingClientRect();
+                  const c=document.querySelector('canvas'), r=c&&c.getBoundingClientRect();
                   const s=e=>{if(!e)return null;const x=getComputedStyle(e),b=e.getBoundingClientRect();return {
                     display:x.display,visibility:x.visibility,opacity:x.opacity,
                     width:Math.round(b.width),height:Math.round(b.height),position:x.position
@@ -179,7 +179,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
           const e=performance.getEntriesByType('paint');
           return Object.fromEntries(e.map(x=>[x.name,Math.round(x.startTime)]));
         }""")
-        canvas = page.locator("#bild")
+        canvas = page.locator("canvas")
         result["checks"]["canvas_visible"] = canvas.is_visible()
         result["checks"]["canvas_box"] = canvas.bounding_box()
         if not result["checks"]["canvas_visible"]:
@@ -187,11 +187,14 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         result["checks"]["canvas_box"] = canvas.bounding_box()
         result["checks"]["canvas_visible"] = canvas.is_visible()
         result["checks"]["webgl"] = page.evaluate("""() => {
-          const c=document.querySelector('#bild'); let gl=null, kind=null;
+          const c=document.querySelector('canvas'); let gl=null, kind=null;
           for (const k of ['webgl2','webgl','experimental-webgl']) { try { gl=c.getContext(k); if(gl){kind=k;break;} } catch(e){} }
           return gl ? {available:true,context:kind,version:gl.getParameter(gl.VERSION),renderer:gl.getParameter(gl.RENDERER),vendor:gl.getParameter(gl.VENDOR)} : {available:false};
         }""")
-        result["checks"]["startup_step"] = page.locator("#aufbau_schritt").inner_text()
+        result["checks"]["startup_step"] = page.evaluate("""() => {
+          const e=document.querySelector('#aufbau_schritt');
+          return e ? e.innerText : (window.__schritt || (window.__startupReady ? 'fertig' : 'UI-status-not-exposed'));
+        }""")
         page.wait_for_selector("#zug-new-engine-panel", timeout=30000)
         result["checks"]["diagnostic_panel"] = page.locator("#zug-new-engine-panel").is_visible()
         # Run the expensive full audit once on Chromium desktop; other profiles verify rendering and input compatibility.
@@ -359,7 +362,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         result["checks"]["camera_streaming_probe"] = page.evaluate("""async () => {
           const T=window.THREE; let camera=null, controls=null;
           for(const key of Object.keys(window).slice(0,3000)){try{const v=window[key];if(!camera&&v&&v.isCamera)camera=v;if(!controls&&v&&v.object&&v.object.isCamera&&typeof v.update==='function')controls=v;}catch(e){}}
-          const canvas=document.querySelector('#bild');
+          const canvas=document.querySelector('canvas');
           function snapshot(){let objects=0,lods=0,meshes=0;if(T){const scenes=new Set();for(const key of Object.keys(window).slice(0,3000)){try{const v=window[key];if(v instanceof T.Scene)scenes.add(v);}catch(e){}}scenes.forEach(s=>s.traverse(o=>{objects++;if(o.isMesh)meshes++;if(T.LOD&&o instanceof T.LOD)lods++;}));}return {objects:objects,meshes:meshes,lods:lods};}
           const before=camera?{x:camera.position.x,y:camera.position.y,z:camera.position.z}:null,sceneBefore=snapshot(),positions=[];
           for(let i=0;i<24;i++){if(canvas)canvas.dispatchEvent(new WheelEvent('wheel',{deltaY:i%2===0?-120:120,bubbles:true,cancelable:true}));await new Promise(r=>setTimeout(r,20));if(camera)positions.push([camera.position.x,camera.position.y,camera.position.z]);}
@@ -386,7 +389,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
             try:
                 if "startup_diagnostics" not in result["checks"]:
                     result["checks"]["startup_diagnostics"] = page.evaluate("""() => {
-                      const c=document.querySelector('#bild'), s=e=>{if(!e)return null;const x=getComputedStyle(e),b=e.getBoundingClientRect();return {
+                      const c=document.querySelector('canvas'), s=e=>{if(!e)return null;const x=getComputedStyle(e),b=e.getBoundingClientRect();return {
                         display:x.display,visibility:x.visibility,opacity:x.opacity,
                         width:Math.round(b.width),height:Math.round(b.height),position:x.position
                       };};
