@@ -15,6 +15,24 @@ STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/Kanton-Zug-3D-V$VERSION"
 cp -a "$PROJECT_DIR/." "$STAGE/Kanton-Zug-3D-V$VERSION/"
+# Remove the development-only V145 test banner from the distributable copy.
+python3 - "$STAGE/Kanton-Zug-3D-V$VERSION/index.html" <<'PY'
+import re, sys
+from pathlib import Path
+p = Path(sys.argv[1])
+html = p.read_text(encoding="utf-8")
+html, removed = re.subn(r'<div id="zug-v142-release-banner"[^>]*>.*?</div>', '', html, count=1, flags=re.S)
+if removed != 1:
+    raise SystemExit("Expected development banner was not found; refusing to package an unreviewed page.")
+html = html.replace(
+    "<title>Kanton Zug 3D · V145 Browser- & Release-Testsystem</title>",
+    "<title>Kanton Zug 3D · V146</title>",
+    1,
+)
+p.write_text(html, encoding="utf-8")
+if "BROWSER- & RELEASE-TESTSYSTEM" in html or "<title>Kanton Zug 3D · V145" in html:
+    raise SystemExit("Development branding remains in the distributable page.")
+PY
 rm -rf "$STAGE/Kanton-Zug-3D-V$VERSION/node_modules" "$STAGE/Kanton-Zug-3D-V$VERSION/.venv" "$STAGE/Kanton-Zug-3D-V$VERSION/__pycache__" "$STAGE/Kanton-Zug-3D-V$VERSION/test-results" "$STAGE/Kanton-Zug-3D-V$VERSION/playwright-report"
 rm -rf "$STAGE/Kanton-Zug-3D-V$VERSION/artifacts/browser" "$STAGE/Kanton-Zug-3D-V$VERSION/artifacts/ci"
 cat > "$STAGE/Kanton-Zug-3D-V$VERSION/START-HERE-ITCH.txt" <<'EOF'
