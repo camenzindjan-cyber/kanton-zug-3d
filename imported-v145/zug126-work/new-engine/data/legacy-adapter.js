@@ -1,7 +1,7 @@
-/* Read-only V141 adapter with bounded LRU cache and defensive copies. */
+/* Read-only V141 adapter with bounded O(1) LRU cache and defensive copies. */
 (function (root) {
   'use strict';
-  var CACHE_LIMIT=512,cache=new Map(),lru=[],hits=0,misses=0;
+  var CACHE_LIMIT=512,cache=new Map(),hits=0,misses=0;
   function bridge() {
     var b = root.__ZUG_LEGACY_BRIDGE;
     if (!b || b.sourceVersion !== 141) throw new Error('V141-Datenbruecke nicht verfuegbar.');
@@ -33,9 +33,12 @@
       sourceFlags:Object.assign({},record.sourceFlags)
     };
   }
+  // Map preserves insertion order: delete+set promotes a hit to MRU in O(1).
   function touch(id) {
-    var at=lru.indexOf(id);if(at>=0)lru.splice(at,1);lru.push(id);
-    while(lru.length>CACHE_LIMIT){var evicted=lru.shift();cache.delete(evicted);}
+    var record=cache.get(id);
+    cache.delete(id);
+    cache.set(id,record);
+    if(cache.size>CACHE_LIMIT) cache.delete(cache.keys().next().value);
   }
   function readFresh(id) {
     if (!Number.isInteger(id) || id < 0 || id >= bridge().getBuildingCount()) return null;
@@ -48,11 +51,14 @@
     getBuilding: function (id) {
       if (!Number.isInteger(id) || id < 0 || id >= this.getCount()) return null;
       if(cache.has(id)){hits++;touch(id);return clone(cache.get(id));}
-      misses++;var record=readFresh(id);if(!record)return null;cache.set(id,record);touch(id);return clone(record);
+      misses++;var record=readFresh(id);if(!record)return null;
+      cache.set(id,record);
+      if(cache.size>CACHE_LIMIT) cache.delete(cache.keys().next().value);
+      return clone(record);
     },
     getBuildingFresh: function(id){return clone(readFresh(id));},
-    clearCache: function(){cache.clear();lru.length=0;hits=0;misses=0;},
-    cacheStats: function(){return {entries:cache.size,limit:CACHE_LIMIT,hits:hits,misses:misses,policy:'LRU',sourceReadOnly:true};},
+    clearCache: function(){cache.clear();hits=0;misses=0;},
+    cacheStats: function(){return {entries:cache.size,limit:CACHE_LIMIT,hits:hits,misses:misses,policy:'LRU-O(1)',sourceReadOnly:true};},
     getMetadata: function () { return Object.assign({},bridge().getMetadata()); },
     getTerrainHeight: function (x, z) { return bridge().getTerrainHeight(x, z); },
     getRoofTileKeys: function () { return bridge().getRoofTileKeys().slice(); }
