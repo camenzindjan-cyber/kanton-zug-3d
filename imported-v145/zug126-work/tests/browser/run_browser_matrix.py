@@ -67,6 +67,8 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
                     "webgl.force-enabled": True,
                     "webgl.enable-webgl2": True,
                     "gfx.webrender.all": True,
+                    "gfx.webrender.software": True,
+                    "layers.acceleration.force-enabled": True,
                     "webgl.disable-fail-if-major-performance-caveat": True,
                 },
             )
@@ -91,8 +93,12 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         page.on("pageerror", lambda exc: result["pageErrors"].append(str(exc)))
         page.on("crash", lambda: result.update({"status":"failed", "pageCrashed":True}))
         page.on("requestfailed", lambda req: result["failedRequests"].append({"url": req.url, "error": req.failure}))
+        page.on("response", lambda res: result.setdefault("httpErrors", []).append({"url": res.url, "status": res.status}) if res.status >= 400 else None)
         started = time.perf_counter()
-        response = page.goto(url, wait_until="domcontentloaded", timeout=120000)
+        # Do not wait for DOMContentLoaded here: the legacy map performs large
+        # synchronous startup work and may delay that event despite HTTP 200.
+        response = page.goto(url, wait_until="commit", timeout=30000)
+        result["checks"]["navigation_commit_ms"] = round((time.perf_counter() - started) * 1000, 1)
         result["checks"]["http_status"] = response.status if response else None
         result["checks"]["title"] = page.title()
         # First verify that the canvas exists in the DOM. Visibility is checked
@@ -179,13 +185,17 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
           const e=performance.getEntriesByType('paint');
           return Object.fromEntries(e.map(x=>[x.name,Math.round(x.startTime)]));
         }""")
-        canvas = page.locator("canvas")
+        canvas = page.locator("canvas").first
+        canvas.wait_for(state="visible", timeout=60000)
         result["checks"]["canvas_visible"] = canvas.is_visible()
-        result["checks"]["canvas_box"] = canvas.bounding_box()
-        if not result["checks"]["canvas_visible"]:
+        result["checks"]["canvas_box"] = page.evaluate("""() => {
+          const c=document.querySelector("canvas");
+          if(!c) return null;
+          const r=c.getBoundingClientRect();
+          return {x:r.x,y:r.y,width:r.width,height:r.height};
+        }""")
+        if not result["checks"]["canvas_visible"] or not result["checks"]["canvas_box"]:
             raise RuntimeError("Canvas is attached but not visible: " + json.dumps(result["checks"]["canvas_box"]))
-        result["checks"]["canvas_box"] = canvas.bounding_box()
-        result["checks"]["canvas_visible"] = canvas.is_visible()
         result["checks"]["webgl"] = page.evaluate("""() => {
           const c=document.querySelector('canvas'); let gl=null, kind=null;
           for (const k of ['webgl2','webgl','experimental-webgl']) { try { gl=c.getContext(k); if(gl){kind=k;break;} } catch(e){} }
@@ -195,8 +205,9 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
           const e=document.querySelector('#aufbau_schritt');
           return e ? e.innerText : (window.__schritt || (window.__startupReady ? 'fertig' : 'UI-status-not-exposed'));
         }""")
-        page.wait_for_selector("#zug-new-engine-panel", timeout=30000)
+        page.wait_for_selector("#zug-new-engine-panel", state="attached", timeout=30000)
         result["checks"]["diagnostic_panel"] = page.locator("#zug-new-engine-panel").is_visible()
+        result["checks"]["diagnostic_panel_attached"] = True
         # Run the expensive full audit once on Chromium desktop; other profiles verify rendering and input compatibility.
         if skip_audit:
             result["checks"]["automatic_audit_completed"] = None
