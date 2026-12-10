@@ -32,7 +32,7 @@
 - Physische Geräte- und GPU/RAM-Messungen bleiben offen.
 - Echtes LOD-/Tile-Streaming-Instrumentarium bleibt offen.
 
-## V145/V146 – Startdiagnostik und Browser-Stabilisierung (10.12.2026)
+- V141-Adapter-LRU optimiert: Cache-Hits aktualisieren die MRU-Reihenfolge direkt in `Map`; Eviction entfernt den ältesten Map-Eintrag. Separate Array-Suche und -Verschiebung entfallen. Regressionstest für 512er Cache-Kapazität und echtes LRU-Verhalten ergänzt; CI-Nachprüfung ausstehend.\n\n## V145/V146 – Startdiagnostik und Browser-Stabilisierung (10.12.2026)
 - Startbereitschaft wird im NE-003-Panel monoton erfasst; nach abgeschlossenem Hauptaufbau kann ein asynchroner Wald-Aufbau den Status nicht mehr auf einen früheren Schritt zurücksetzen.
 - Browsermatrix wartet auf die tatsächliche Karten-API statt ausschliesslich auf den internen Status-String und protokolliert Canvas-Tag, Startzeit, Startschritte, Paint-Timing sowie Wald-Hintergrundstatus.
 - Firefox-Testprofil fordert Mesa-Software-Rendering und WebGL explizit an; tatsächliche WebGL-Verfügbarkeit bleibt ein Laufzeitkriterium.
