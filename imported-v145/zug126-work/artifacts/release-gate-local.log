@@ -1,0 +1,76 @@
+PASS simple-square
+PASS concave-L
+PASS duplicate-point
+PASS bow-tie
+PASS zero-area
+PASS bad-number
+PASS adapter-defensive-copy
+PASS wall-candidate-created
+PASS invalid-ring-blocks-wall-generation
+All tests passed: 9.
+PASS target-list-exactly-14
+PASS report-scope-14
+PASS all-14-match-NE001-baseline
+PASS issue-totals-match-NE001
+PASS crossing-is-isolated-to-20856
+PASS report-read-only
+PASS no-repair-or-scene-integration
+PASS per-building-source-version
+PASS coordinate-evidence-present
+PASS missing-building-not-assessed
+PASS source-fixture-unchanged
+NE-002 tests passed: 10.
+PASS safe-candidate-created-for-adjacent-exact-duplicate
+PASS candidate-does-not-mutate-source
+PASS self-crossing-is-not-auto-repaired
+PASS first-run-creates-baseline
+PASS matching-baseline-has-no-regression
+PASS changed-source-is-detected
+PASS automatic-full-scan-covers-all-fixture-buildings
+PASS full-scan-identifies-valid-invalid-counts
+PASS full-scan-does-not-apply-repairs
+PASS full-scan-explicitly-leaves-visual-check-open
+PASS audit-store-saves-run
+PASS original-fixture-unchanged-after-complete-pipeline
+V144 tests passed: 11.
+PASS Playwright pinned dependency declared
+PASS browser runner uses local HTTP server
+PASS browser matrix covers Chromium Firefox WebKit
+PASS mobile touch profile configured
+PASS WebGL and frame-rate telemetry configured
+PASS screenshots and runtime error logs configured
+PASS release gate invokes browser matrix
+PASS CI release job blocks failed browser matrix
+PASS CI workflow has no itch.io publish action
+PASS V145 uses separate audit database namespace
+PASS browser policy diagnosis is recorded
+V145 tests passed: 11.
+{"test":"synthetic-21573-record-capacity","total":21573,"valid":21573,"invalid":0,"notAssessed":0,"sourceMutated":false,"batchSize":50,"durationMs":723,"baselineCreated":true}
+JavaScript syntax OK: 17 files
+{"total": 4, "passed": 0, "blocked": 2, "notInstalled": 2, "failed": 0}
+chromium desktop      blocked_by_admin_policy: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:45419/index.html
+Call log:
+  - navigating to "http://127.0.0.1:45419/index.html", waiting until "domcontentloaded"
+
+chromium mobile-touch blocked_by_admin_policy: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:45419/index.html
+Call log:
+  - navigating to "http://127.0.0.1:45419/index.html", waiting until "domcontentloaded"
+
+firefox  desktop      not_installed: BrowserType.launch: Executable doesn't exist at /home/oai/.cache/ms-playwright/firefox-1497/firefox/firefox
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+webkit   desktop      not_installed: BrowserType.launch: Executable doesn't exist at /home/oai/.cache/ms-playwright/webkit-2227/pw_run.sh
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝

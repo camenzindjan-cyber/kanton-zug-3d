@@ -1,0 +1,46 @@
+/* V145 browser/release pipeline configuration tests. */
+const fs=require('fs'),path=require('path');
+let failed=0,passed=0;
+function check(name,ok){console.log((ok?'PASS ':'FAIL ')+name);if(ok)passed++;else failed++;}
+const root=path.resolve(__dirname,'../..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const workflow=read('.github/workflows/browser-release-gate.yml');
+const runner=read('tests/browser/run_browser_matrix.py');
+const auditRunner=read('new-engine/automation/audit-runner.js');
+const rootWorkflow=fs.readFileSync(path.resolve(root,'../../.github/workflows/v145-engine-audit.yml'),'utf8');
+const browserReport=runner;
+const gate=read('scripts/release-gate.sh');
+const pkg=JSON.parse(read('package.json'));
+check('Playwright pinned dependency declared',read('requirements-test.txt').includes('playwright==1.57.0'));
+check('browser runner uses local HTTP server',runner.includes('ThreadingHTTPServer')&&runner.includes('http://127.0.0.1'));
+check('browser matrix covers Chromium Firefox WebKit',workflow.includes('chromium firefox webkit')&&runner.includes('chromium,firefox,webkit'));
+check('startup readiness remains monotonic after asynchronous forest work',read('new-engine/ui/dev-panel.js').includes('window.__startupReady')&&read('new-engine/ui/dev-panel.js').includes('window.__lastBackgroundStep'));
+check('browser runner waits for the app API and records actual startup timing',runner.includes('window.__p && typeof window.__p.aufbauMs')&&runner.includes('startup_observed_ms')&&runner.includes('startup_steps'));
+check('browser runner waits for an attached canvas and verifies its element type',runner.includes('wait_for_selector("canvas", state="attached"')&&runner.includes('canvas_tag')&&!runner.includes('canvas#bild'));
+check('Firefox CI explicitly enables software WebGL rendering',runner.includes('LIBGL_ALWAYS_SOFTWARE')&&runner.includes('webgl.force-enabled'));
+check('browser reports include forest background status and paint timing',runner.includes('forest_status')&&runner.includes('paint_timing'));
+
+check('smartphone and tablet touch profiles configured',runner.includes('has_touch')&&runner.includes('touchscreen.tap')&&runner.includes('tablet-touch')&&runner.includes('1180'));
+check('WebGL and frame-rate telemetry configured',runner.includes('webgl2')&&runner.includes('requestAnimationFrame')&&runner.includes('fps'));
+check('screenshots and runtime error logs configured',runner.includes('page.screenshot')&&runner.includes('pageErrors')&&runner.includes('consoleErrors'));
+check('release gate invokes browser matrix',gate.includes('run_browser_matrix.py')&&pkg.scripts['release:gate']);
+check('CI release job blocks failed browser matrix',workflow.includes('RELEASE BLOCKED')&&workflow.includes('needs.browser-matrix.result'));
+check('CI workflow has no itch.io publish action',!workflow.toLowerCase().includes('itchio')&&!workflow.toLowerCase().includes('butler'));
+check('V145 uses separate audit database namespace',read('new-engine/storage/audit-store.js').includes('zug3d-audit-v145'));
+check('browser policy diagnosis is recorded',fs.existsSync(path.join(root,'new-engine/reports/V145-BROWSER-URSACHENANALYSE.json')));
+check('real 21,573-building NE-003 scan is asserted',runner.includes('adapterCount')&&runner.includes('scanned')&&runner.includes('21573'));
+check('facade candidate mesh topology is validated',runner.includes('facade_mesh_sample')&&runner.includes('validateGeometry'));
+check('roof measurement and UV coverage is reported',runner.includes('roofDataCoverageSample')&&auditRunner.includes('roofMeasurementBuildings')&&auditRunner.includes('roofUVBuildings'));
+check('source immutability is verified by double-reading records',auditRunner.includes('sourceMutationCount')&&auditRunner.includes('api.adapter.getBuilding(pos)'));
+check('source fingerprints include original attributes and provenance',read('new-engine/regression/fingerprint.js').includes('sourceAttributes')&&read('new-engine/regression/fingerprint.js').includes('sourceFlags'));
+check('browser test exports JSON CSV and HTML reports',browserReport.includes('with_suffix(".csv")')&&browserReport.includes('with_suffix(".html")')&&browserReport.includes('json.dumps(report'));
+check('browser performance telemetry includes startup FPS and JS heap',browserReport.includes('startup_ms')&&browserReport.includes('usedJSHeapSize')&&browserReport.includes('fps'));
+check('LOD and camera streaming diagnostics are recorded',browserReport.includes('lod_and_scene')&&browserReport.includes('camera_streaming_probe'));
+check('browser test verifies zero source mutations and source read errors',browserReport.includes('sourceMutationCount')&&browserReport.includes('sourceReadErrors'));
+check('root CI includes the V145/V146 validation branch',rootWorkflow.includes('work/v145-v146-full-validation'));
+check('root CI retains release gate with no deployment',rootWorkflow.includes('RELEASE BLOCKED')&&!rootWorkflow.toLowerCase().includes('itchio'));
+check('full NE-003 audit runs only once on primary Chromium desktop',runner.includes('skip_audit')&&runner.includes('full real-data scan is performed once')&&read('new-engine/ui/dev-panel.js').includes('ZUG_SKIP_AUTO_AUDIT'));
+check('automatic NE-003 scan waits for map startup readiness',read('new-engine/ui/dev-panel.js').includes('function waitForReady()')&&read('new-engine/ui/dev-panel.js').includes('root.__startupReady===true'));
+check('automatic NE-003 scan uses browser idle scheduling',read('new-engine/ui/dev-panel.js').includes('requestIdleCallback(start,{timeout:15000})')&&read('new-engine/ui/dev-panel.js').includes('else setTimeout(start,3000)'));
+check('automatic NE-003 scan pauses while tab is hidden',read('new-engine/ui/dev-panel.js').includes('if(document.hidden)')&&read('new-engine/ui/dev-panel.js').includes("document.addEventListener('visibilitychange'"));
+if(failed){console.error(`${failed} failed, ${passed} passed`);process.exit(1);}console.log(`V145 tests passed: ${passed}.`);

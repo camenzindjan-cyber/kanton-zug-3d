@@ -1,0 +1,13 @@
+PASS safe-candidate-created-for-adjacent-exact-duplicate
+PASS candidate-does-not-mutate-source
+PASS self-crossing-is-not-auto-repaired
+PASS first-run-creates-baseline
+PASS matching-baseline-has-no-regression
+PASS changed-source-is-detected
+PASS automatic-full-scan-covers-all-fixture-buildings
+PASS full-scan-identifies-valid-invalid-counts
+PASS full-scan-does-not-apply-repairs
+PASS full-scan-explicitly-leaves-visual-check-open
+PASS audit-store-saves-run
+PASS original-fixture-unchanged-after-complete-pipeline
+V144 tests passed: 11.

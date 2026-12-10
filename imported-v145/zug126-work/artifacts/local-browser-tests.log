@@ -1,0 +1,35 @@
+
+> kanton-zug-3d@145.0.0 test:local:browser
+> bash scripts/run-browser-matrix.sh
+
+{"total": 5, "passed": 0, "blocked": 3, "notInstalled": 2, "failed": 0}
+chromium desktop      blocked_by_admin_policy: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34829/index.html
+Call log:
+  - navigating to "http://127.0.0.1:34829/index.html", waiting until "domcontentloaded"
+
+chromium mobile-touch blocked_by_admin_policy: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34829/index.html
+Call log:
+  - navigating to "http://127.0.0.1:34829/index.html", waiting until "domcontentloaded"
+
+chromium tablet-touch blocked_by_admin_policy: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34829/index.html
+Call log:
+  - navigating to "http://127.0.0.1:34829/index.html", waiting until "domcontentloaded"
+
+firefox  desktop      not_installed: BrowserType.launch: Executable doesn't exist at /home/oai/.cache/ms-playwright/firefox-1497/firefox/firefox
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+webkit   desktop      not_installed: BrowserType.launch: Executable doesn't exist at /home/oai/.cache/ms-playwright/webkit-2227/pw_run.sh
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝

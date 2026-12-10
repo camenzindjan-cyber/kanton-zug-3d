@@ -1,0 +1,40 @@
+name: Automatic branch backup – V145/V146
+
+on:
+  push:
+    branches:
+      - work/v145-github-hardening
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: automatic-backup-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  create-backup:
+    name: Create immutable timestamped rollback branch
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out exact pushed commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create unique rollback branch
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          short="${SOURCE_SHA:0:8}"
+          safe_branch="$(printf '%s' "$SOURCE_BRANCH" | tr '/' '-')"
+          backup="backup/auto/${safe_branch}/${stamp}-${short}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git branch "$backup" "$SOURCE_SHA"
+          git push origin "refs/heads/$backup"
+          echo "Created rollback ref: $backup"
+          echo "Source commit: $SOURCE_SHA"

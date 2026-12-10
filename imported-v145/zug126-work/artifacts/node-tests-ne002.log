@@ -1,0 +1,12 @@
+PASS target-list-exactly-14
+PASS report-scope-14
+PASS all-14-match-NE001-baseline
+PASS issue-totals-match-NE001
+PASS crossing-is-isolated-to-20856
+PASS report-read-only
+PASS no-repair-or-scene-integration
+PASS per-building-source-version
+PASS coordinate-evidence-present
+PASS missing-building-not-assessed
+PASS source-fixture-unchanged
+NE-002 tests passed: 10.

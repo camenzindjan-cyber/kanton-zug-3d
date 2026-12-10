@@ -1,0 +1,1243 @@
+{
+  "baseline": "Kanton-Zug-3D-V141-Pruefer-Update.zip",
+  "baselineZipSha256": "2138832de0e79014850d0608a48c8d727a72833e1a5c2a688f63c7bee7be7a1b",
+  "baselineFiles": 247,
+  "files": [
+    {
+      "path": "zug126-work/gelaende.jpg",
+      "size": 8581609,
+      "sha256": "f697b7d19482e2c5dba12824178e17d546b3bf959f05b9a0594157819a2ec190"
+    },
+    {
+      "path": "zug126-work/README.txt",
+      "size": 6093,
+      "sha256": "c9d3dedb1430a3d567a989d693443906c95ecaab198d0ee8fa215d34d896716c"
+    },
+    {
+      "path": "zug126-work/PRUEFNOTIZ_V134_ZUG.txt",
+      "size": 855,
+      "sha256": "924af34e2eb8800bc05af89465da3ff07df16d43f3a72631e191f30a63523c3f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2673-1231.txt",
+      "size": 312,
+      "sha256": "acd6d1c9b8fd18c3ea44bcd2f0d23de47798f6fff347328af0f79167c1a04684"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1229.txt",
+      "size": 34072,
+      "sha256": "cb39eefaab65d34dc80d32da44deb3c19af9c9071dd026df208f60467867f006"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1223.txt",
+      "size": 18640,
+      "sha256": "b82741737271366b0813b179f9c72204adb6e11421ba0e66c6741bca2cbd421c"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1225.txt",
+      "size": 410364,
+      "sha256": "12e3e04f0d9cfd951c9ccce22a6878015c8c6d0d806a75a1938c63354fb152be"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1229.txt",
+      "size": 4932,
+      "sha256": "81fa53b98d977304156440cf960e0bd3c691749cd472918c64e4f4a2b5d810b5"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1219.txt",
+      "size": 13324,
+      "sha256": "8c06b659e716ff20b048d22828d24f104b0d40cec3122117f641d65026bb3076"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2691-1224.txt",
+      "size": 6836,
+      "sha256": "4b3c9d40f9a24fb60b037f0ed9808b26991fd8f47d8b447c0ddce291a3851dbe"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2694-1221.txt",
+      "size": 952,
+      "sha256": "4e7aec9252fb5cb2411f3a9851c763d4d21cc45c5bc835c70050b20fe41c07ca"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1222.txt",
+      "size": 2036,
+      "sha256": "d8c9ba8c7c325c7890c9af800ed27520226032fecdd3fe9bfbeab406c1412b6b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1223.txt",
+      "size": 6320,
+      "sha256": "db4bce6d982b2211d1c08336d38535aaa9524ead84d2bcf700382e797453b38c"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2676-1222.txt",
+      "size": 25416,
+      "sha256": "d6f265f43343d7031f76d01708c6de73acc51231b5a0bc5c569b75c027016b83"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2680-1226.txt",
+      "size": 64680,
+      "sha256": "8fd9f6a56c38c49a6253ccd077ed5cf820dc1300e5f31c230310bf4f6eb99fd8"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1227.txt",
+      "size": 6768,
+      "sha256": "ba961e3040d15714cf67d358974cdc04cf00a5913832d0858b4c75bc4d71cb74"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1216.txt",
+      "size": 118704,
+      "sha256": "31055b8aeb0d590cec3d6f85ab184de6558d2d0af52e83d2bb7693e8191fcb4f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2675-1221.txt",
+      "size": 360944,
+      "sha256": "c4d64ebd19ccae967dff4be4f29265e04cc6af9cc22e3e57a9b309ba119455c9"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1223.txt",
+      "size": 237824,
+      "sha256": "eafe8205ba8ede77d0b7abba92abd6545724c47b4a64a3224554321245c13818"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1229.txt",
+      "size": 134712,
+      "sha256": "41ca433cecc54dca23c90a0fc7ea98d1a53c05dcbe64acab1dc1a72277d506a6"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2673-1225.txt",
+      "size": 15332,
+      "sha256": "e59622a81d1aec25829a63ef308b72621a22db544a68606583729fe6d932535e"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2674-1225.txt",
+      "size": 348152,
+      "sha256": "eaa7f697441973837decc65d83630258067e8c0e239fb2e7e68adffb28a78e6d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1218.txt",
+      "size": 1928,
+      "sha256": "f4552560bac03d3bf147b36e8ce3c1b374ca50693e0d7760b2441c6083069a08"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2674-1227.txt",
+      "size": 3876,
+      "sha256": "44fdcbd8dd6c75b76317e6f3fa511a3f6e13fcb25f2048eb2ce406acfb6ed7e4"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1229.txt",
+      "size": 41556,
+      "sha256": "245a747db47583ac88c4f35515e3fe936d783cc37a733fb5ccd2b4f94cd0fc83"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1219.txt",
+      "size": 62328,
+      "sha256": "8d875bc504e4df845773f476d708fd7ee7c94d4c97de35a3c69c0980ffece1c9"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2675-1225.txt",
+      "size": 84980,
+      "sha256": "c6a86fdb9eec6e91474b211e51cc9efe28e2d6370fb2c3d869384cfba49333b6"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1219.txt",
+      "size": 13152,
+      "sha256": "b6392727ce0d099f45e6e999bbff4088d7da8c49f1595e24f1610e07132c9196"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2676-1223.txt",
+      "size": 33680,
+      "sha256": "18757d5a42b8b953e2a673a6a935e6d3be164ea133d07fc9ff2b79b81757e280"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1226.txt",
+      "size": 86696,
+      "sha256": "36978e544c2ca6dccabec3c0b8a7f8cc6d3c5a643fba820d864acbd9a410bd00"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2689-1217.txt",
+      "size": 3136,
+      "sha256": "868d6524ba05ca39641ad159f4b70eb016a8f18c05afc920add1c6104edb491b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2677-1227.txt",
+      "size": 36480,
+      "sha256": "7827a35f4c3a021ea92afbc53bd494c653029d91d79e0a4205adcb34c9364a56"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2676-1221.txt",
+      "size": 65636,
+      "sha256": "f8babe726f9d6ef4c5717fbb7f18997605faeef76841477fade854d0ebda0f4c"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2676-1226.txt",
+      "size": 81788,
+      "sha256": "f6ae9359fce47b5d7a2aa4dc4a79cff7c35805535d37b359017be3381ad0628b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2679-1226.txt",
+      "size": 99336,
+      "sha256": "baddbd43e7191f92d80adc35300cb1e4e74ef1e6b2b983aa4db0eb4595557274"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2675-1230.txt",
+      "size": 7184,
+      "sha256": "d41a256e9adb73d8b95d15b2ec3583604b5c9b111c6817963189c0f6d5181877"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1224.txt",
+      "size": 33940,
+      "sha256": "283c0931fac5f3968c0b9776b9461fc113e6d846636b96a30902d89b0b56f7ce"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2677-1221.txt",
+      "size": 94284,
+      "sha256": "143921519fc760a2cf1c6baf5d2adf4139007075a9895157a998a279e916b826"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1226.txt",
+      "size": 65504,
+      "sha256": "bee85fe86170f24ddde6b89f35b5df6a705a758beb9b799ddb5fcbc12f5f2359"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2672-1231.txt",
+      "size": 580,
+      "sha256": "c3b75a46890d3d935cb0818556bba834c74f5af4e480cbcbc0a32dbc8f5e41a2"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1220.txt",
+      "size": 2688,
+      "sha256": "3ce9f6361ac776bb7eaafdc623b245bf85cfe341e269ba646f3c14be949c4ee9"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1217.txt",
+      "size": 45036,
+      "sha256": "a16ebe5010f1c0ad5962d7069d73ecfa97a9b42375b5453362c4dee0c5ef472a"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2693-1219.txt",
+      "size": 6816,
+      "sha256": "cc313652a8e207152a1962fdf1e4376d61136fc44a1d53020537f6154031390f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2680-1222.txt",
+      "size": 29820,
+      "sha256": "f49190469d3dba9f951282fb680698fe6a09e2ca3425e920ad5c6299cf37aca9"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2693-1221.txt",
+      "size": 2584,
+      "sha256": "9a04462baa109fcf26391e7dce96ba9daebab1adbb4a36dbadb30fb57f2b925a"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2675-1224.txt",
+      "size": 58208,
+      "sha256": "b4e3c52a6c70a110e5294bb2972cae0662e5f0e7a31fbdfeb5bbc5234f97b552"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1216.txt",
+      "size": 232,
+      "sha256": "a8608b79143f50e4e7ebc06d488f21af698185ec9faf091c210aac53cc470c87"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2690-1218.txt",
+      "size": 872,
+      "sha256": "d19f8ee9738125c5416477b76d04884216bb8a46c984549372041b2fd0681a40"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1224.txt",
+      "size": 12456,
+      "sha256": "5053ce62e252a18abdd8daada59eeb86695ff225dbebde5540c5e9c368572e68"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2690-1222.txt",
+      "size": 20464,
+      "sha256": "492c572b622f39f6d14f266242a7185596c6ced6e13609f99cd96db82ed98472"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1225.txt",
+      "size": 239720,
+      "sha256": "c10a92cf4771087cb32987aad5e163d3ecf934745f6b470ce41a730ccf9ff0ef"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2692-1220.txt",
+      "size": 544,
+      "sha256": "30c5a22e1248a876369327703a28b431d0f49de2549f7071914f0e6d795cfed7"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2673-1229.txt",
+      "size": 8736,
+      "sha256": "f04656e05de1bd0b6d1c9b690a42fc2e6cbbb4f08fba29a4fa3a07576e2aee80"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2675-1223.txt",
+      "size": 52372,
+      "sha256": "33a91579b824fe9161f924454de6c9c82c11df2adc7f07754f93796b9db8dab6"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1225.txt",
+      "size": 31720,
+      "sha256": "e1a259e1a0f1a8f3a2c9697eefecab2c0dd6612d4b4d24b964a5f2eac1da4f9d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1230.txt",
+      "size": 2728,
+      "sha256": "91be1ee058a8ecafca39c9ebad36c3519a3de2d1b349540339e62fd7b09c1ce5"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1218.txt",
+      "size": 120,
+      "sha256": "3dd009701542fc5c46d9cbef8e8d770a22e43af6752c9c4e17e8a8a706ded74c"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2690-1220.txt",
+      "size": 59400,
+      "sha256": "96cd3238057f04032fecdcd16700820481a79ef87d9dd8e7f54726a7f456426b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1218.txt",
+      "size": 54124,
+      "sha256": "fdb66847c87cc5634155008d99f42d3435ef74fe331563d4d6cfb83bc6d46ad9"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2692-1224.txt",
+      "size": 5144,
+      "sha256": "14c561ad84881105be8bc72dc6c01d1ce9211096ab95da32dd7dbfd577c9bb7f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1230.txt",
+      "size": 5948,
+      "sha256": "774af637f381f104f477cabd0fa105ac9d590b1ac5d1b3317cda07d62d5f8e6f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1224.txt",
+      "size": 560224,
+      "sha256": "5c317b0141b54a5e07bde49ee5ae9c8be0b186cff60ff3a77850c582e53ed3ad"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1226.txt",
+      "size": 87976,
+      "sha256": "09bae0493ed231128242b9c67c739328fb5c6c5d27c0dfa078ff4342693b61e6"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1225.txt",
+      "size": 39720,
+      "sha256": "b5b02bb07c340a72f7a2387d743a6095669e2dafb940a0156b1aa33eb5096950"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2676-1225.txt",
+      "size": 412868,
+      "sha256": "90d08d431e1fcb6808728654a955406ec612d5727867e2fe7e3e256b9c7b94bf"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2677-1228.txt",
+      "size": 15664,
+      "sha256": "8a3ced03f227b2c16a43b1b888532ad8e59940a20225e1b068022940d0520433"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1229.txt",
+      "size": 25168,
+      "sha256": "97a527bf39823b0ca13a2a0d7c6c80c913b6090d9c9a390e9276e114998b8bc2"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1228.txt",
+      "size": 170328,
+      "sha256": "9b80fce43308f2b4c2c9a4a3fd72580c23feb3e857e74dbfe2cd170757f2113a"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2677-1229.txt",
+      "size": 29888,
+      "sha256": "ad30282b0876d68ffc651a5cb29a95a82da60755999b40d35a84b941fda36a0f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2691-1218.txt",
+      "size": 35432,
+      "sha256": "4c2e7534d2dfd4ca1f6cd44b977bf2df5e7f57d2f9567def423d4c3c623dcdc6"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2673-1230.txt",
+      "size": 26912,
+      "sha256": "2641a11091266d7a0606cd47ce58aa74d9c2ccdfae1efb816d20d5b8eec309cc"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2676-1224.txt",
+      "size": 112408,
+      "sha256": "e7833868c4d3323f361531e6b2ce45781b073b58bd32eb4785a1a79e1845da0d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2692-1219.txt",
+      "size": 9964,
+      "sha256": "bcb803b50d38eb5678f3e01bded645850fd46fe0f12216b0753ae947f938d0d1"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2689-1221.txt",
+      "size": 244452,
+      "sha256": "6215f5f0a38b1a6db2296d86792e3731e1a0a87c1affd49b0e911de4640feed3"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2691-1219.txt",
+      "size": 42936,
+      "sha256": "1c2570fa908dfbdb1edf8f00fad6d947b97c71e775df3d6af4458d8a780a2f7b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2675-1229.txt",
+      "size": 22760,
+      "sha256": "0fef2b0a55d48ae13a3d0eb821ffb77b65da16189eb1312d99ff967069652091"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2675-1222.txt",
+      "size": 104144,
+      "sha256": "8050e1155d99ea99db942ace86310fcc1adabe6f3b69577c3ff4053a1c796588"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2673-1222.txt",
+      "size": 1204,
+      "sha256": "790938b7b7a988e464693acfd00e48a8b651340af58d0071321b6d674656120b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2677-1226.txt",
+      "size": 459392,
+      "sha256": "003ad4527b77b6babc1aba09e313a691b2b27576fe339a252244a41441131a7f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1226.txt",
+      "size": 77488,
+      "sha256": "36196b42ec32113deb5c17d69617148ab76c1929b39ef0215bef95f9ea47d762"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1218.txt",
+      "size": 728,
+      "sha256": "3a071415fa0b2bcab61c67a865df6f583a3b8effab517b819facfd38cb9ddb9e"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2695-1222.txt",
+      "size": 12040,
+      "sha256": "7258955a74c9a32ddbcbf8e2ce9054bc072dbc2f2fdd584a5559e39dfcfa7664"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2694-1222.txt",
+      "size": 6532,
+      "sha256": "c98e9e35c793428ff1d77a855ee1cdc46fe7bec6ec91f111db163a4d4274322f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1217.txt",
+      "size": 692,
+      "sha256": "e1e1c346c45b828c77f065e930d31a9f115547f1bb27f45d9d8d64ec756db812"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2691-1216.txt",
+      "size": 10080,
+      "sha256": "852552e509bddaa689805dca94d11296e24167d93f5530d2d56d40627239199b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2678-1226.txt",
+      "size": 207124,
+      "sha256": "3e31800eda028dca76d78ad3aa9ca2784b6e900218db44d654769d56b9b2ebea"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1216.txt",
+      "size": 60424,
+      "sha256": "8ef4807abb44bd7495a14caad8701d82eb1057ff5c735300f3cc25a5b586305f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1221.txt",
+      "size": 3128,
+      "sha256": "bcbda697f188bf3a8656f7b0a894ace81b5da5d446056d46277e3fa6ff6edb7f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2675-1227.txt",
+      "size": 29144,
+      "sha256": "4b3a00446cebd03f989a44b8fe726de221c7681e8ec89d5a8945d43676d3ff47"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1219.txt",
+      "size": 160,
+      "sha256": "cfae5a075069e2f2500361301726d5f0fecb7fbcc423ae13447e6f18fa8d5b9f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1224.txt",
+      "size": 30704,
+      "sha256": "2d9e795bab5d8ee670b64f001730cc01e1455bcd7c2a101d95e9f2532be6ca29"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2679-1227.txt",
+      "size": 379208,
+      "sha256": "61a0f8dafd54cc23f462cbf8f0698194e8d001dc677ba85e0e2eaa008fd29d6b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1226.txt",
+      "size": 116912,
+      "sha256": "081541b65f957586b0f2d390eb75cf4df772d28696bf6445300922e17e7a28a0"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2691-1221.txt",
+      "size": 7080,
+      "sha256": "fc5f98d8ed012dd838600b539d295cff5730e86c3047ee821f8cd66b2ecd3a98"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1220.txt",
+      "size": 184776,
+      "sha256": "27f74ac484d0d4cccddae71e21ee81a5cdd319859f09b38a998de9e2040af6d5"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1220.txt",
+      "size": 1220,
+      "sha256": "9b93dd9e53ae94e9bb72107b7480b0c69f2de20d04f94634efa6566f1e58e50d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1227.txt",
+      "size": 4752,
+      "sha256": "2cfb345889330bbf71119dc490b02576b869e9f9fa81d65da192ee4818474670"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2692-1221.txt",
+      "size": 7152,
+      "sha256": "813432e4ca8fd03dd9e90b5bfdf229bcd1c9761642398b15aad4d8d48658e9d5"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1219.txt",
+      "size": 3336,
+      "sha256": "4f934ee15fed0adea82058a32974947003b0ba5bdb65d2cb579a67cdc4bcfe59"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2674-1223.txt",
+      "size": 20704,
+      "sha256": "857454877fe5cf80efd1913a33ede87293b4ec36f1654f68df336d352e1d9098"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2690-1225.txt",
+      "size": 6424,
+      "sha256": "6019c8c6f5a02e5baa2874f600dcbd7c1317104c8a40d093d4eece2f3bdd9f98"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1227.txt",
+      "size": 25316,
+      "sha256": "33973b9bd84e74bfcb427520a2164f1a1bf1e37049949ff38e5dd07919f78889"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2678-1229.txt",
+      "size": 3464,
+      "sha256": "9ab0ae5434def6234c7a7fbcd002af4e5c599fbe4a16921716350409cd42c934"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1227.txt",
+      "size": 103128,
+      "sha256": "bd3053d5360de5201d943cd3bf6ccd7601032a16e27a878c2f00573f39bb402e"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1222.txt",
+      "size": 124628,
+      "sha256": "d3b060bd59e30bff93816717d7e3ba5056847063208cdb3a65340cfa209691b9"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1224.txt",
+      "size": 173624,
+      "sha256": "e0403b3fcd29c97b942d860fe856f4d1b9f997516620c39eb83b1a2bacf9867c"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1219.txt",
+      "size": 3992,
+      "sha256": "752ce0ad9acb9e26416c7756a19bfd5fa0bba8e0801a04a88ed61d44be4070fd"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2673-1221.txt",
+      "size": 980,
+      "sha256": "0f0a135d1a78ad78967fe3340cb8428227d03833b4c97a70a56c5665738c4df7"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2673-1228.txt",
+      "size": 17924,
+      "sha256": "c9dba71aa57804a18c75d5c916db3ab7ccbe7735fc63a3a6dfb31e5b4ef325af"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1225.txt",
+      "size": 238884,
+      "sha256": "11b480b7bc7edfeaba08205ddfc15ee99956da20eb249662a25525abbc5706f6"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1218.txt",
+      "size": 15960,
+      "sha256": "66f9127158888f56f53664233679b666e56b2ce1f1efb47693eea032c5ea91dc"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1218.txt",
+      "size": 7384,
+      "sha256": "97f57dccce0c574db6bb211af55699a062139b9de5f3a9611167de36ead157a5"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2674-1224.txt",
+      "size": 34648,
+      "sha256": "0dcbb71e8f9f22265f6c02fcffec2b676f8dd19a5c651cd4701f97597f032721"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1219.txt",
+      "size": 33324,
+      "sha256": "7d1cdea91403aabda024679e21602c3ee6a9e604a1b224ab032bc8af3314f432"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2676-1220.txt",
+      "size": 13192,
+      "sha256": "d3644100abe7b6c9a78a261907ebb594532edaa677776dd2967ee8fcb3bf6e74"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2690-1217.txt",
+      "size": 10788,
+      "sha256": "3b5467f1e1779fbef1f6de345496d4546a1d43979f74759bbcb4aaa2b4041774"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2678-1227.txt",
+      "size": 91484,
+      "sha256": "fc20f978950d87beaceaff3e98c3ce89a15e389c82ec7e007f0d56bc3dff45f9"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1230.txt",
+      "size": 13584,
+      "sha256": "c4e7636cfa2a4b48668d89ddcb6dc9c1ced983ab470f4c53cd8ceab3b81585c5"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1226.txt",
+      "size": 6872,
+      "sha256": "75d78f3c6bf1723ad7a2f3ac00ce3557d44cd52163ea11c186df57793a6d2f2d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2674-1228.txt",
+      "size": 7104,
+      "sha256": "392b039794c900c142b9074052a864f7ae3b3adf05d0fc3263fafdad70ba09e8"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1224.txt",
+      "size": 28880,
+      "sha256": "6607f0fe684a830c39a145068f0343f496c30615962b7a0d7a37a977d3f64016"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1229.txt",
+      "size": 25024,
+      "sha256": "cfbf637803a321c8729dabdc30b6a9284484c48d0461010761cd67689418547a"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2676-1228.txt",
+      "size": 32520,
+      "sha256": "90b780b74adf4f18e83964771cffbd4ffeb3f8390ce0b515c878ebfdd2513d77"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2689-1220.txt",
+      "size": 39988,
+      "sha256": "81214be276f00ca084695516e1923be838d26e8a83ef67a5583349c1b990beb1"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2680-1220.txt",
+      "size": 9988,
+      "sha256": "da2045adcb8f03b193b54a8beb435a3ba9fbbab29063e0ef444ff3eedf350a0c"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2690-1221.txt",
+      "size": 188180,
+      "sha256": "67361dc08775ab212dd3e9cdb04dcf31804cca45a1ca6c98600694708b5a64d3"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2690-1216.txt",
+      "size": 3732,
+      "sha256": "48f0590c74ba9f3e3217b58e580ccff05c8ac80f1054e90e00f3622b2c8ab7f6"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1223.txt",
+      "size": 18000,
+      "sha256": "a930ee5d993f96671768f46d2e7b718309aaac502b030ecec58ebcc6e5700340"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2675-1226.txt",
+      "size": 22592,
+      "sha256": "4562208e8c9e1f1ac6dc991dfa49773fcf14a8f27f96a38226fefaecf0349210"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1228.txt",
+      "size": 117720,
+      "sha256": "41d2fc48216c8ef12e72b248fb0732e60fe355ae58617bba0c2b5ea26df6632d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2680-1217.txt",
+      "size": 3028,
+      "sha256": "64d8a1ec74362acbc2af8fd78022cd3643f26c85df530b61e73c052e7f32f8e3"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2673-1226.txt",
+      "size": 19544,
+      "sha256": "e378963ffa86753ac39a063d93fc5472c6c73388fecc0462e2ae8ecb3f78a87a"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2689-1226.txt",
+      "size": 3568,
+      "sha256": "3b4bbaf8869a0599207cfaa776421d123ab54670d5b29238709db3766147328d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2677-1219.txt",
+      "size": 61976,
+      "sha256": "19c98db89719cb30097b9c60d79fc3ee06d2dab3d44a7458037a783293fd77ad"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2676-1227.txt",
+      "size": 143668,
+      "sha256": "05d2b5a3e0cce77074eb06c91ecd99d458f9ed97ec5a371793d7ccc9e5665cd8"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1221.txt",
+      "size": 337752,
+      "sha256": "d8e66b7b36952d66f26b90e3827cb89bcae704c5ad03ab39fe22786b47a6edf5"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2680-1219.txt",
+      "size": 5304,
+      "sha256": "cf5889d99587995e09f6b64c04a2e138527220c4403d670478b11bd368fb3806"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1221.txt",
+      "size": 604712,
+      "sha256": "82646788a58924af47ea410ec6184c47df18b3404717935987e5de5acf8cf6da"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1227.txt",
+      "size": 231220,
+      "sha256": "4029d65662211a3ba2086528aa14e785d8ee1dbaa0eef8bdef7dfa57cfdf9acc"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1230.txt",
+      "size": 14104,
+      "sha256": "01717daa87833b950c701ae7f694f0ddd1bdbb82a76eaa576eea11144c7f0631"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1215.txt",
+      "size": 312,
+      "sha256": "18203c320e7662904cecab1e5ab944121a8b3c158b50aa1e52bd3f991d738d53"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1225.txt",
+      "size": 14724,
+      "sha256": "20820259b586607ada56aed48939a05e61677893d64f2c291f2551598cf83410"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1220.txt",
+      "size": 20512,
+      "sha256": "d9789eaa4f06243587e013b472fa658c8ff1c57e54a7f7e58469f7c653ec51af"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2679-1229.txt",
+      "size": 4628,
+      "sha256": "7eabb61c05709203d5a1f992053d741191984a886dc6138013960cb9872f1a5e"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2678-1228.txt",
+      "size": 85600,
+      "sha256": "d3d8573cef1c78fbd5d27a9e7fddd4050c8d3e052d17d4313e0748c47dc6eb1f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2677-1220.txt",
+      "size": 79888,
+      "sha256": "fde9eee7edb0be8972066f602601493491d7598e9cc46e6683cfcad675aa8ed2"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2689-1225.txt",
+      "size": 10648,
+      "sha256": "9ae9c65b21225004cd40ff9a282cf2f1d81bdce555fda89450eed6afbf540577"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2678-1220.txt",
+      "size": 2220,
+      "sha256": "31dc354943015e787f4389cd615ad3e195053c5f1dce5f348cf143f11fdb1a43"
+    },
+    {
+      "path": "zug126-work/dachkacheln/_verzeichnis.json",
+      "size": 2869,
+      "sha256": "ae6ac0fe1689e9b31e77fe4086b92a6c8e91412eaf52c2e25f6607569788e48e"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2678-1221.txt",
+      "size": 19616,
+      "sha256": "80f949b169bf94edf0a937a5ec9eaad6587cc8ce1044f4fcf487174716eb7e6f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2690-1224.txt",
+      "size": 58568,
+      "sha256": "64baae8b380c702e0ae77c22e6488dc8420e3e0e5af5027ddbf42adbde733c0f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1228.txt",
+      "size": 219992,
+      "sha256": "39a8becf66a70f71c855fd3bf09f172865477c318f31372c554853f4f0cccc04"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1228.txt",
+      "size": 286952,
+      "sha256": "c840c76c81b0492b775f9d4e839d84d324b471e4595a3c57f3740cf19232d694"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1225.txt",
+      "size": 13908,
+      "sha256": "8a06675ba9aaaff60321d965fc85736e5eb97ef53fb864f6be3db203ec63cc8a"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2674-1221.txt",
+      "size": 88588,
+      "sha256": "8c04fa2aad3189bae167c63c2f39e387d90fc201ac71a9c0ede3aae52cc5b332"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1218.txt",
+      "size": 1144,
+      "sha256": "87cd02336b4c253f38235b9a28c4c0e5f5691f751873670af1eead2c75d768f8"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2677-1218.txt",
+      "size": 6728,
+      "sha256": "a6d23d9dd15390c8184d7986e1014994c05cf12cd21138faae925de6927f2323"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1220.txt",
+      "size": 5880,
+      "sha256": "99c14d3a16fe28d5bcc026358f96637d1767142244575f435f75550f3c69edca"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1221.txt",
+      "size": 5232,
+      "sha256": "cc38e50686a6f8a0933e39f08f56130e9883c75f50faa52becf02a48a8669377"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2679-1228.txt",
+      "size": 215336,
+      "sha256": "ac045d1bcdd49dd5aa570574e8c1d72d033a804d1740a5f40b3972b9ba329ad8"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1225.txt",
+      "size": 44080,
+      "sha256": "abd6731ce96121b9be08e5a365d00f687c0139b3e1f4ef3b74989cfbaeea5cee"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1221.txt",
+      "size": 251304,
+      "sha256": "e42047c2998d536f6ce023e6091c97b9ab9729e2a897dbc474515a0ff5e694bf"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1222.txt",
+      "size": 17436,
+      "sha256": "ac1b32a60c49d16cb31382cd1c350f530db07793d8cea4fedfa2dca5c6d681fa"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2676-1219.txt",
+      "size": 3056,
+      "sha256": "2db7eb1ea9e1ca17289eaad35b5942ed04ac21a3ac8532b96707cdbbab2af106"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1224.txt",
+      "size": 15688,
+      "sha256": "4eed43d605fed58cee7320f2b92739e33446aad1663efd928027b0bf08bd8318"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1217.txt",
+      "size": 19012,
+      "sha256": "94870df1743225a7080acfc20548466820a1a143fb0e283202b1f5e4850184cf"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2692-1222.txt",
+      "size": 808,
+      "sha256": "86e26e4e6e93d71dc6bbbfc40947efb62c3a5da8d5498a5838d3c355000e6347"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1217.txt",
+      "size": 464,
+      "sha256": "4c0cf99f4f821415cd5b5670fa59a8c4616d3e229f15ad86bf096c34d4cc9790"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1216.txt",
+      "size": 808,
+      "sha256": "2283b90f7ec28415198b03d19ca839b6af6b61c5e0d3eb4776ec9ab18d6e3094"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2689-1223.txt",
+      "size": 2368,
+      "sha256": "e5c7aa38e1cf32f3d072ce66de5e1ae19d12c460f977f5aac77f9301fb9ebdcb"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2672-1230.txt",
+      "size": 1140,
+      "sha256": "445a145535756f939ace7caf03f91c659a77d228340e35e7c6a391614c0e56a7"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2674-1220.txt",
+      "size": 89456,
+      "sha256": "840fad2f0a0e7679667d3b571a5d43651c01cdbef40f89087ae33cde6a738b81"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1230.txt",
+      "size": 4060,
+      "sha256": "8e4e8e0b64119ebc459a3a377820da020a6654570114943f426e0dc45ea2050f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2689-1222.txt",
+      "size": 13868,
+      "sha256": "462002bbc738481d87e368d6b321419dff8fc2c180de7672de116b8847c81d9e"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2680-1228.txt",
+      "size": 10152,
+      "sha256": "a34121e485a1ca38f49adee66af78c86b0773b987e7bc3eb3dd59b4411204838"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1226.txt",
+      "size": 15924,
+      "sha256": "1f2c94438cb2ab579766fe9e85c6757744b6cb4be2b2a234b3d6d31fdd718f5c"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2689-1218.txt",
+      "size": 16532,
+      "sha256": "a37c28c95e873f937dfbd832db640e150b081763e7b66925bde809b11980905c"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1216.txt",
+      "size": 272,
+      "sha256": "5feda41c249ab3fab6437469336330ac37ee2577065bb3c32d1921c790f128eb"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1218.txt",
+      "size": 9716,
+      "sha256": "feab4b89d2079fd1a97a78b2963a04e997f890883d48bd7f13133b6c304825b3"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2678-1225.txt",
+      "size": 4800,
+      "sha256": "5d4606369bebecd175a4ea8799f278fc1ac392cca12df8629e69d21bb08878b8"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2680-1218.txt",
+      "size": 52752,
+      "sha256": "d31063e201403bac37868a4a33081aff1f980d119ba7cbb99b9b642eea1d64d0"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1227.txt",
+      "size": 15600,
+      "sha256": "8591bdc43ee3431fafb1f73f9f40bfabc1644471a83c5141744de9b67d9ac9f4"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2677-1225.txt",
+      "size": 148688,
+      "sha256": "eebc947dff08c0c00315d5ccda20c1f8569113fe2f3dfb75ecb66d820cd7334f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1228.txt",
+      "size": 10704,
+      "sha256": "05918130fafff610be39d4351e4f7d50f9caa784900acecd129fe9a7874abce2"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2677-1224.txt",
+      "size": 8656,
+      "sha256": "24ae3987bf9674ffdb45f5aeb203c32a82f141fce2af0ba73e452874b6d4d7b3"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1230.txt",
+      "size": 4592,
+      "sha256": "e55e47fa99b383bf5a59ec5247755e9d289e626d2567dbb189500af739562f36"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2692-1223.txt",
+      "size": 4420,
+      "sha256": "7732fb4042035e3859dadcd9fde9795a9d4a68f1164ef4e61ef158c06b147ebd"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1222.txt",
+      "size": 42456,
+      "sha256": "4c81f45ad930fe8c752cccf70c50c1bb0b671adf1958b38ac4e961064582aef5"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1223.txt",
+      "size": 49528,
+      "sha256": "204f01f64057270a5f7f9d0fac6122e519c8e193cc8a724924406a0b70a0a8a5"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2673-1227.txt",
+      "size": 30392,
+      "sha256": "eb11eae89ef02e451675fe32060bee848d4dd7739b1dc14710d35d3a96a80e9a"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1219.txt",
+      "size": 18512,
+      "sha256": "3f1a14d05272e5869eddd90935bdaaff8dff64acdfeb9c0da450262b642cfcac"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2691-1222.txt",
+      "size": 4688,
+      "sha256": "7bce218fb9b78c4d7b8fe9cd785de3ed436ae7fc4873390bf785a5b41ca5ec2d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2690-1223.txt",
+      "size": 10112,
+      "sha256": "04b97194c3a3cb7c6a631dc2eb0fa57e4f3cc9ddea7d07f9e0c81f49aa9e03c4"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2674-1226.txt",
+      "size": 91580,
+      "sha256": "bf1562d96f8e1fd368972f3e7992f8cf238cfc6bc75c278b94926c8082898e9d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1221.txt",
+      "size": 115344,
+      "sha256": "a0e33bb1ba0cc081945237451d3ef39a03fe58f76ffb0e7ba91cfe475a0020ab"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1222.txt",
+      "size": 21608,
+      "sha256": "31c5ba79a8e19b045749ebd9831ed14396b2d909d2e00a54812e62021ce006b1"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1228.txt",
+      "size": 12220,
+      "sha256": "4915ee8721dd3038639dabfdae1ea5c4283356a00bb089a104ab7860adf8cc5b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2691-1217.txt",
+      "size": 74112,
+      "sha256": "058794f7adb9d0b0f3dacb1fc559e83ef4639acc47b31e107cd978cef652235b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1222.txt",
+      "size": 8280,
+      "sha256": "fb31a7f68ccb7f1b4674d28b7f1ce532fda835faef03cb676c1155a5fc19bc7c"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2676-1229.txt",
+      "size": 39304,
+      "sha256": "326749f4b1f09037ae2b67f4cced4efe1f20314798555b0c1ec68dbcbf98ea3d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1217.txt",
+      "size": 648,
+      "sha256": "671d70cc525d9bdd6bf698e18ac280e54b6ad5c65aa3f8bdee4e244104d3a6f2"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1221.txt",
+      "size": 3684,
+      "sha256": "462e318b7a79083892a2885c2c6a9072210c585ae950828c6ffdc19098bd584b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2691-1220.txt",
+      "size": 26984,
+      "sha256": "fc74a4ac1df05ea952ee80e649d0201de5f9288a8dcc0cb99af9f78d3dce6376"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1222.txt",
+      "size": 17444,
+      "sha256": "a5513d882553c94d80857fd2e235389648c37b0fa49463e5a8ea47cb172311bb"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2680-1229.txt",
+      "size": 6864,
+      "sha256": "a2521d2c576414e72828adcefe1c6d35dd8d0c09a55caa40e6ed76f175b423ff"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2693-1220.txt",
+      "size": 8024,
+      "sha256": "221186f39b04698c3e246cb72bf0805c8188eb89e0582c1dc83d7ab468d03e04"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2677-1222.txt",
+      "size": 13092,
+      "sha256": "279552a19da0cc1cfacd69536f0e4e9415c0dec18d5aca2d6509d9110c04f1a7"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2691-1223.txt",
+      "size": 232,
+      "sha256": "b8933e96dca92a88e4ce35476f41d4f92d1837b87dd2e454cd28edd59e3990b9"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2680-1221.txt",
+      "size": 23064,
+      "sha256": "c0b20aae3995359a024bb66abdca20b975696b0a7dc684908d217b898530da65"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1227.txt",
+      "size": 24804,
+      "sha256": "cc5676d86a8a91c137ba5603f75684ce531c80d09bb687d9315df3f60e625f12"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2674-1229.txt",
+      "size": 15200,
+      "sha256": "0502877c08014c3cfcf050de5e2215b6c88c4d5e485a5001b8470bdc366fc3aa"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2689-1227.txt",
+      "size": 7608,
+      "sha256": "a1c37e4a16f8dd286a6fdd0df2e618b009098a73715dfe4e1289b3a6aaa04499"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1216.txt",
+      "size": 8856,
+      "sha256": "65b091a9d701c6180367a849c79263097e90314a4d687891973bd68a68ea726b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2689-1224.txt",
+      "size": 15304,
+      "sha256": "8524e38bc229b257bd494ab5b029cb3a7f4b121e2789a9796897469e262aa612"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1223.txt",
+      "size": 29068,
+      "sha256": "842eb16115496227c62c82bc3f8204b86eefab60ea265b71c2c4314b23d353ea"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1229.txt",
+      "size": 21796,
+      "sha256": "a30fe232632db4de5d35a97e777e7cc17bb785ed79207c8b638465d77d1fbce1"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1223.txt",
+      "size": 16896,
+      "sha256": "fcee9ec8302edc649ede501de4e29ba2b971d9ab0406965c5ea86a1ee6530cf5"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2692-1218.txt",
+      "size": 5124,
+      "sha256": "20fbc4dcc8b3937df3800471007c5ef3378f3763e4467fe3e6ffc2b4d8414d10"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2680-1225.txt",
+      "size": 145492,
+      "sha256": "e4789fff2cec607dc589af1ad0567d1167f0057a1782b6dee5855f3a3bfd7e98"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2674-1230.txt",
+      "size": 2608,
+      "sha256": "a745cd9a31881fe102ed304268fa739a7797b24c81d6ab7257f646d28a49ad00"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1226.txt",
+      "size": 261232,
+      "sha256": "7904a9ac263da978f2a07125e84b468c77d519a5cae303fe184afb7b18924294"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1217.txt",
+      "size": 263728,
+      "sha256": "1c4734b751be7eedfc90a493fbed610f42f529f72407173e7c4544522399e14e"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2672-1226.txt",
+      "size": 2320,
+      "sha256": "c0135d23a9d7c591d7312c92ee9d62deffd05976d7d34fa6df883588eef79417"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2688-1217.txt",
+      "size": 1704,
+      "sha256": "f6502c39d112a851c8931d6fc5fe00cc4e94245fdb5240cfbcc05a8f29c95f8d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2680-1227.txt",
+      "size": 75696,
+      "sha256": "20313feaaf413f06786f6ec7c145faa8e7b4555beddbc1d3c4ee8b71627d199d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1221.txt",
+      "size": 48152,
+      "sha256": "2278ebf36518128e3c5501cd62aa5398a412ca1f7470abfa63c0a396950a625e"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1223.txt",
+      "size": 5096,
+      "sha256": "886920c7425fcaf6e86b1260a1e69de6526fbe255323fcf6a857131c98ad3019"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1220.txt",
+      "size": 2456,
+      "sha256": "c0fcd7cd26dd4ec5be748c63d5d2378b34bf2d533b38d74f7967b974f4f43791"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2685-1215.txt",
+      "size": 232,
+      "sha256": "48992d22c3c9398b6bc0cd956f86cf8c8901369f92382e2dc213cbd06a405f1d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2690-1219.txt",
+      "size": 4232,
+      "sha256": "4e19a651fcf37f7c99e7b6811680b8e612f6dffc4216d3c52b51375f9ba7d36d"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2681-1220.txt",
+      "size": 7696,
+      "sha256": "e24aadb13267ef514b4e82dce725b656f7033fc272bbf79955f853175b8726ea"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2675-1220.txt",
+      "size": 53840,
+      "sha256": "674463c066ff74d6549bd56522169d5ea117c1087442302f51e079c061576fc6"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2679-1225.txt",
+      "size": 25336,
+      "sha256": "fed86dfb616027e62c33b8ad16c94a9c373ba693a8cb4565b7e710cc2dd4df81"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2684-1216.txt",
+      "size": 500,
+      "sha256": "d7e373cfbf54874c783f0c9aabcd55e7ae0fb2f019d31cd604a1f40fc1452c31"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2683-1228.txt",
+      "size": 139680,
+      "sha256": "a37ed5d89cbcf40d29169e6e09cbd9cc265a2aec056010a5a9dabd962585d83b"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2687-1220.txt",
+      "size": 82880,
+      "sha256": "3375f8e39a7e085a78cb1c8e2270292f526b1351c8325c72a6526f7dce6d7439"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2686-1222.txt",
+      "size": 5232,
+      "sha256": "6f198b1f7b89b6dc174e7110aa3f451caad6347df8a25d64762cfe0e1be0b4db"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2677-1223.txt",
+      "size": 8736,
+      "sha256": "a9570829a1674d9c71f2393534915212c5b3e3b9f3e8e745ff87343cfcd5c605"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2674-1222.txt",
+      "size": 31904,
+      "sha256": "6ec33db8c5053523af7aa1d6b3915090b8c04c05457dc53edec1d80840da8d2f"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1227.txt",
+      "size": 545596,
+      "sha256": "46d9046280249368963b0ced63f877feac091ac860a8cd3d0761c481c8823427"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2694-1223.txt",
+      "size": 84,
+      "sha256": "a04319f9d011f7911873a21f828f4df09281c2ba1aa53784b36db249ff5eb816"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2675-1228.txt",
+      "size": 267880,
+      "sha256": "e3c7c38f77ad303ca0d51bca7c58ef054a369d90b14d1d9f1c2be0a167a3f9a7"
+    },
+    {
+      "path": "zug126-work/dachkacheln/2682-1224.txt",
+      "size": 342160,
+      "sha256": "ecffac252a9ab7c7041ab30154bc1b1ff5495736951b165e39a05a3cc5adbe37"
+    },
+    {
+      "path": "zug126-work/index.html",
+      "size": 8494778,
+      "sha256": "6d090cbcae40fbf8ed12c8b9f36ac243b2142ab41041b9accfe13cad399df18b"
+    },
+    {
+      "path": "zug126-work/gelaende_klein.jpg",
+      "size": 3118405,
+      "sha256": "c80199136cfc36db8facd6ca732ec17db072bfb992062aa61a866b10bc024375"
+    },
+    {
+      "path": "zug126-work/baumhoehen.png",
+      "size": 503379,
+      "sha256": "e0a8b6ff9e555b2ea9f0fde9e4fe7033e44f47e6adfea38b9a81a9a6d6643db3"
+    },
+    {
+      "path": "zug126-work/dachatlas.jpg",
+      "size": 4102471,
+      "sha256": "a5f17bf7c3487d1f333ad6b01c65fbfa206edf9fd7b754e804de9506fb99bb62"
+    }
+  ],
+  "note": "Original archive file hashes; index.html and README.txt in active project have additive NE-001 changes. Original index and README are retained under legacy/V141."
+}
