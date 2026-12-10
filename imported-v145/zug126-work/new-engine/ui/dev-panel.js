@@ -4,7 +4,7 @@
  // image callback completes. That callback may later emit "Wald gebaut".
  // Keep readiness monotonic so diagnostics and release gates cannot regress.
  var initialStep = window.__schritt || 'unknown';
- window.__startupReady = window.__startupReady === true || initialStep === 'fertig';
+ window.__startupReady = window.__startupReady === true || initialStep === 'fertig' || (window.__p && typeof window.__p.aufbauMs === 'function');
  window.__startupSteps = window.__startupSteps || [];
  if (window.__startupReady && !window.__startupReadyAt) {
   window.__startupReadyAt = window.__p && typeof window.__p.aufbauMs === 'function'
