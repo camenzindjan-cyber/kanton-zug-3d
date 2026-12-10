@@ -63,6 +63,19 @@
     .catch(function(e){say('Vollscan fehlgeschlagen: '+String(e&&e.message||e));})
     .finally(function(){scanBusy=false;scan.disabled=false;});
   }
+  function scheduleAutomaticScan(){
+   var scheduled=false;
+   function scheduleIdle(){
+    if(scheduled||root.__ZUG_SKIP_AUTO_AUDIT)return;
+    if(document.hidden){document.addEventListener('visibilitychange',function onVisible(){if(!document.hidden){document.removeEventListener('visibilitychange',onVisible);scheduleIdle();}},{once:true});return;}
+    scheduled=true;
+    var start=function(){if(!document.hidden)runScan();else{scheduled=false;scheduleIdle();}};
+    if(typeof root.requestIdleCallback==='function')root.requestIdleCallback(start,{timeout:15000});
+    else setTimeout(start,3000);
+   }
+   function waitForReady(){if(root.__startupReady===true){scheduleIdle();return;}setTimeout(waitForReady,250);}
+   waitForReady();
+  }
   function getId(){var raw=idInput.value;if(raw.trim()===''){say('Bitte eine Gebäude-ID eingeben.');return null;}var id=Number(raw);if(!Number.isSafeInteger(id)||id<0){say('Gebäude-ID muss eine nichtnegative ganze Zahl sein.');return null;}return id;}
   scan.addEventListener('click',runScan);
   inspect.addEventListener('click',function(){var id=getId();if(id===null)return;try{var r=root.ZUG_NEW_ENGINE.pipeline.inspectBuilding(id);showReport({engine:'NE-003 Einzelprüfung',projectVersion:145,summary:{total:1,valid:r.status==='geometrisch_gueltig'?1:0,invalid:r.status==='geometrisch_ungueltig'?1:0,issues:(r.issues||[]).length,visualChecksCompleted:0},results:[r],safety:{sourceReadOnly:true,sourceMutated:false,automaticRepairApplied:false,sceneIntegration:false}},'Einzelprüfung Gebäude '+id);}catch(e){say('Einzelprüfung fehlgeschlagen: '+e.message);}});
@@ -75,7 +88,7 @@
   issuesBtn.addEventListener('click',function(){if(!last){say('Zuerst eine Prüfung ausführen.');return;}var rows=['Gebäude-ID;Status;Befunde;Visuell'];(last.results||last.issues||[]).forEach(function(x){rows.push([x.buildingId===undefined?x.id:x.buildingId,x.status||'',(x.issues||[]).length,x.visualStatus||'visuell_nicht_geprueft'].join(';'));});download(rows.join('\n'),'Kanton-Zug-3D-V145-Pruefergebnisse.csv','text/csv;charset=utf-8');});
   controls.appendChild(idInput);[inspect,wall,scan,targets,candidates,reportBtn,issuesBtn,htmlBtn,liveBtn].forEach(function(b){controls.appendChild(b);});
   box.appendChild(summary);box.appendChild(desc);box.appendChild(controls);box.appendChild(status);box.appendChild(progress);box.appendChild(stats);box.appendChild(output);document.body.appendChild(box);
-  try{var api=root.ZUG_NEW_ENGINE,meta=api.adapter.getMetadata();if(root.__ZUG_SKIP_AUTO_AUDIT){say('Engine geladen: NE-003 · V141 read-only · '+Number(meta.buildingCount).toLocaleString('de-CH')+' Gebäude. Vollscan wird im primären Chromium-Desktopprofil ausgeführt.');}else{say('Engine geladen: NE-003 · V141 read-only · '+Number(meta.buildingCount).toLocaleString('de-CH')+' Gebäude. Automatischer Vollscan startet …');setTimeout(runScan,1200);}}catch(e){say('Engine nicht startbereit: '+String(e&&e.message||e));}
+  try{var api=root.ZUG_NEW_ENGINE,meta=api.adapter.getMetadata();if(root.__ZUG_SKIP_AUTO_AUDIT){say('Engine geladen: NE-003 · V141 read-only · '+Number(meta.buildingCount).toLocaleString('de-CH')+' Gebäude. Vollscan wird im primären Chromium-Desktopprofil ausgeführt.');}else{say('Engine geladen: NE-003 · V141 read-only · '+Number(meta.buildingCount).toLocaleString('de-CH')+' Gebäude. Vollscan wird nach dem Kartenstart in einer Leerlaufphase gestartet.');scheduleAutomaticScan();}}catch(e){say('Engine nicht startbereit: '+String(e&&e.message||e));}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })(typeof window!=='undefined'?window:globalThis);
