@@ -3,14 +3,14 @@
 Runs against a local HTTP server. Does not alter project data.
 """
 from __future__ import annotations
-import argparse, csv, html as html_lib, io, json, os, socket, subprocess, sys, threading, time, traceback
+import argparse, csv, html as html_lib, io, json, os, socket, subprocess, sys, tempfile, threading, time, traceback
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.request import urlopen
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts" / "browser"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -54,13 +54,26 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         else:
             device = {"viewport": {"width": 1440, "height": 900}, "device_scale_factor": 1}
         if name == "firefox":
-            device["firefox_user_prefs"] = {
-                "webgl.disabled": False,
-                "webgl.force-enabled": True,
-                "webgl.enable-webgl2": True,
-                "gfx.webrender.all": True,
-            }
-        context = browser.new_context(**device)
+            # Firefox preferences are supported by launch_persistent_context,
+            # not Browser.new_context(). Use an isolated temporary profile so
+            # WebGL settings are applied to the actual Firefox process.
+            profile_dir = tempfile.mkdtemp(prefix="zug3d-firefox-")
+            context = browser_type.launch_persistent_context(
+                profile_dir,
+                **launch_options,
+                **device,
+                firefox_user_prefs={
+                    "webgl.disabled": False,
+                    "webgl.force-enabled": True,
+                    "webgl.enable-webgl2": True,
+                    "gfx.webrender.all": True,
+                    "webgl.disable-fail-if-major-performance-caveat": True,
+                },
+            )
+            browser = context.browser
+        else:
+            browser = browser_type.launch(**launch_options)
+            context = browser.new_context(**device)
         page = context.new_page()
         if skip_audit:
             page.add_init_script("window.__ZUG_SKIP_AUTO_AUDIT = true;")
