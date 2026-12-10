@@ -6,6 +6,11 @@ on:
     paths:
       - 'imported-v145/zug126-work/**'
       - '.github/workflows/v146-itch-package.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'imported-v145/zug126-work/**'
+      - '.github/workflows/v146-itch-package.yml'
   workflow_dispatch:
 
 permissions:
