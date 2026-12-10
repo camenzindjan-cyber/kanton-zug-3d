@@ -13,15 +13,14 @@
       return root.ZUG_NEW_ENGINE.wallGenerator.buildCandidate(rec,function(x,z){return root.ZUG_NEW_ENGINE.adapter.getTerrainHeight(x,z);},root.THREE);
     },
     scan:function(ids,onProgress,onDone,batchSize){
-      var list=ids||Array.from({length:root.ZUG_NEW_ENGINE.adapter.getCount()},function(_,i){return i;}), pos=0, results=[], size=Math.max(1,batchSize||150), budgetMs=8, batches=0;
+      var list=ids||Array.from({length:root.ZUG_NEW_ENGINE.adapter.getCount()},function(_,i){return i;}), pos=0, results=[], size=Math.max(1,batchSize||150), budgetMs=8;
       function now(){return root.performance&&typeof root.performance.now==='function'?root.performance.now():Date.now();}
       function next(){
-        var start=now(), end=Math.min(pos+size,list.length);
-        do {
+        var start=now(), startPos=pos, end=Math.min(pos+size,list.length);
+        while(pos<end && (pos===startPos || now()-start<budgetMs)){
           results.push(api.inspectBuilding(list[pos]));
           pos++;
-        } while(pos<end && now()-start<budgetMs);
-        batches++;
+        }
         if(onProgress) onProgress(pos,list.length,results);
         if(pos<list.length) setTimeout(next,0); else if(onDone) onDone(results,api.summarize(results));
       }
