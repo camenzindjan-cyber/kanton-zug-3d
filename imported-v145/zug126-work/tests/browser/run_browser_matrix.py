@@ -47,7 +47,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
             # request Mesa software rendering instead of silently losing WebGL.
             launch_options["env"] = {**os.environ, "LIBGL_ALWAYS_SOFTWARE": "1",
                                      "MOZ_WEBRENDER": "1", "MOZ_WEBRENDER_SOFTWARE": "1"}
-        browser = browser_type.launch(**launch_options)
+        
         if mobile or tablet:
             viewport = {"width": 390, "height": 844} if mobile else {"width": 820, "height": 1180}
             device = {"viewport": viewport, "device_scale_factor": 2, "is_mobile": mobile, "has_touch": True}
