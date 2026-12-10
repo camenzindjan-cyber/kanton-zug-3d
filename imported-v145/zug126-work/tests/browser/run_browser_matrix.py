@@ -75,7 +75,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
             browser = browser_type.launch(**launch_options)
             context = browser.new_context(**device)
         page = context.new_page()
-        page.add_init_script("""() => {
+        page.add_init_script("""(() => {
           window.__zugPerfLongTasks = [];
           try {
             new PerformanceObserver(list => {
@@ -84,7 +84,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
               });
             }).observe({type:'longtask', buffered:true});
           } catch(e) {}
-        }""")
+        })();""")
         if skip_audit:
             page.add_init_script("window.__ZUG_SKIP_AUTO_AUDIT = true;")
         page.on("console", lambda msg: result["consoleErrors"].append(msg.text) if msg.type == "error" else None)
