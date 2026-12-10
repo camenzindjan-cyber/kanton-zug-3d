@@ -47,12 +47,20 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Install Playwright Python dependencies
         run: python -m pip install -r requirements-test.txt
-      - name: Install Chromium, Firefox and WebKit
-        run: python -m playwright install --with-deps chromium firefox webkit
+      - name: Install Chromium, Firefox, WebKit and virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0
+          python -m playwright install --with-deps chromium firefox webkit
       - name: Run core, geometry, regression, stress and syntax tests
         run: npm run test:local:core
       - name: Run Chromium, Firefox, WebKit and mobile/tablet matrix
-        run: npm run test:local:browser
+        env:
+          PLAYWRIGHT_HEADED: "1"
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          MOZ_WEBRENDER: "1"
+          MOZ_WEBRENDER_SOFTWARE: "1"
+        run: xvfb-run -a npm run test:local:browser
       - name: Build and validate itch.io ZIP
         run: bash scripts/package-itch.sh /tmp/zug3d-itch-release
       - name: Upload release ZIP
