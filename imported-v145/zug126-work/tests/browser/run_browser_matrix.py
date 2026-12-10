@@ -75,6 +75,16 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
             browser = browser_type.launch(**launch_options)
             context = browser.new_context(**device)
         page = context.new_page()
+        page.add_init_script("""() => {
+          window.__zugPerfLongTasks = [];
+          try {
+            new PerformanceObserver(list => {
+              for (const e of list.getEntries()) window.__zugPerfLongTasks.push({
+                startTime: Math.round(e.startTime), duration: Math.round(e.duration)
+              });
+            }).observe({type:'longtask', buffered:true});
+          } catch(e) {}
+        }""")
         if skip_audit:
             page.add_init_script("window.__ZUG_SKIP_AUTO_AUDIT = true;")
         page.on("console", lambda msg: result["consoleErrors"].append(msg.text) if msg.type == "error" else None)
@@ -136,6 +146,34 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
             "() => window.__p && typeof window.__p.aufbauMs === 'function' ? window.__p.aufbauMs() : (window.__startupReadyAt || null)"
         )
         result["checks"]["startup_steps"] = page.evaluate("() => window.__startupSteps || []")
+        result["checks"]["startup_performance"] = page.evaluate("""() => {
+          const n=performance.getEntriesByType('navigation')[0];
+          const resources=performance.getEntriesByType('resource');
+          const paints=performance.getEntriesByType('paint');
+          const bytes=resources.reduce((a,r)=>a+(r.transferSize||0),0);
+          return {
+            navigation:n?{
+              responseStartMs:Math.round(n.responseStart),
+              domInteractiveMs:Math.round(n.domInteractive),
+              domContentLoadedMs:Math.round(n.domContentLoadedEventEnd),
+              loadEventMs:Math.round(n.loadEventEnd),
+              transferBytes:n.transferSize||0,
+              encodedBodyBytes:n.encodedBodySize||0,
+              decodedBodyBytes:n.decodedBodySize||0
+            }:null,
+            resourceCount:resources.length,
+            resourceTransferBytes:bytes,
+            largestResources:resources.slice().sort((a,b)=>(b.transferSize||0)-(a.transferSize||0)).slice(0,8).map(r=>({
+              name:r.name.split('/').slice(-2).join('/'),
+              transferBytes:r.transferSize||0,
+              durationMs:Math.round(r.duration)
+            })),
+            paint:Object.fromEntries(paints.map(p=>[p.name,Math.round(p.startTime)])),
+            longTasks:window.__zugPerfLongTasks||[],
+            longTaskCount:(window.__zugPerfLongTasks||[]).length,
+            longestTaskMs:Math.max(0,...(window.__zugPerfLongTasks||[]).map(x=>x.duration))
+          };
+        }""")
         result["checks"]["forest_status"] = page.evaluate("() => ({status:window.__waldStatus || 'unknown', lastBackgroundStep:window.__lastBackgroundStep || null})")
         result["checks"]["paint_timing"] = page.evaluate("""() => {
           const e=performance.getEntriesByType('paint');
