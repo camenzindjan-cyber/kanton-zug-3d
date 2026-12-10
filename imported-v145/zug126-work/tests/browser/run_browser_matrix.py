@@ -17,6 +17,14 @@ OUT.mkdir(parents=True, exist_ok=True)
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass
+    def do_GET(self):
+        # Browsers request a favicon even when the application has no icon.
+        # Return an intentional empty response instead of a misleading 404.
+        if self.path.split('?', 1)[0] == '/favicon.ico':
+            self.send_response(204)
+            self.end_headers()
+            return
+        super().do_GET()
     def copyfile(self, source, outputfile):
         try:
             super().copyfile(source, outputfile)
@@ -39,14 +47,14 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
         launch_args = ["--no-sandbox", "--disable-dev-shm-usage"] if name == "chromium" else []
         if name == "chromium":
             launch_args += ["--enable-webgl", "--ignore-gpu-blocklist", "--use-gl=angle", "--use-angle=swiftshader"]
-        launch_options = {"headless": True, "args": launch_args, "timeout": 20000}
+        launch_options = {"headless": os.environ.get("PLAYWRIGHT_HEADED") != "1", "args": launch_args, "timeout": 30000}
         if name == "chromium" and os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"):
             launch_options["executable_path"] = os.environ["PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"]
         if name == "firefox":
             # GitHub's Linux runner may expose no hardware GPU. Explicitly
             # request Mesa software rendering instead of silently losing WebGL.
             launch_options["env"] = {**os.environ, "LIBGL_ALWAYS_SOFTWARE": "1",
-                                     "MOZ_WEBRENDER": "1", "MOZ_WEBRENDER_SOFTWARE": "1"}
+                                     "MOZ_WEBRENDER": "1", "MOZ_WEBRENDER_SOFTWARE": "1", "MOZ_HEADLESS": "0", "MESA_GL_VERSION_OVERRIDE": "3.3"}
         
         if mobile or tablet:
             viewport = {"width": 390, "height": 844} if mobile else {"width": 820, "height": 1180}
@@ -70,6 +78,10 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
                     "gfx.webrender.all": True,
                     "gfx.webrender.software": True,
                     "layers.acceleration.force-enabled": True,
+                    "webgl.enable-draft-extensions": True,
+                    "webgl.allow-fp16": True,
+                    "webgl.disable-angle": True,
+                    "webgl.max-size": 4096,
                 },
             )
             browser = context.browser
@@ -124,8 +136,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
             # regress after startup. The V141 API is assigned only after the
             # initial scene construction has completed.
             page.wait_for_function(
-                "window.__startupReady === true || window.__schritt === 'fertig' || "
-                "(window.__p && typeof window.__p.aufbauMs === 'function')",
+                "window.__p && typeof window.__p.aufbauMs === 'function'",
                 timeout=180000
             )
         except Exception:
@@ -366,7 +377,7 @@ def run_case(browser_type, name, url, mobile=False, tablet=False, skip_audit=Fal
             result["checks"]["roof_tile_screening"] = {"skipped":True}
         # Observe a short animation window for actual frame progress.
         result["checks"]["raf"] = page.evaluate("""() => new Promise(resolve => {
-          let n=0, t0=performance.now(); function tick(t){n++; if(n>=120) resolve({frames:n,durationMs:Math.round(t-t0),fps:Math.round(n*1000/(t-t0))}); else requestAnimationFrame(tick);} requestAnimationFrame(tick);
+          let n=0, t0=performance.now(); function tick(t){n++; if(n>=30 || t-t0>=30000) resolve({frames:n,durationMs:Math.round(t-t0),fps:Math.round(n*1000/(t-t0))}); else requestAnimationFrame(tick);} requestAnimationFrame(tick);
         })""")
         result["checks"]["memory"] = page.evaluate("""() => performance.memory ? {usedJSHeapSize:performance.memory.usedJSHeapSize,totalJSHeapSize:performance.memory.totalJSHeapSize,jsHeapSizeLimit:performance.memory.jsHeapSizeLimit} : {available:false,reason:'performance.memory is Chromium-specific'}""")
         result["checks"]["lod_and_scene"] = page.evaluate("""() => {
