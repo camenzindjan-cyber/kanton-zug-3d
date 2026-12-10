@@ -40,3 +40,11 @@
 - Zusätzliche Konfigurationstests für Startbereitschaft, Firefox-WebGL und Browserdiagnostik ergänzt.
 - Rückfallbranch backup/auto/pre-startup-mobile-20261210 vor Änderungen erstellt.
 - CI-Nachprüfung dieser Änderungen: ausstehend. Keine Veröffentlichung und kein Merge nach main.
+
+## V146 – itch.io-Releasevorbereitung (10.12.2026)
+- Reproduzierbarer Paketbauer `imported-v145/zug126-work/scripts/package-itch.sh` ergänzt.
+- ZIP-Prüfung stellt sicher, dass `index.html` direkt im Archivstamm liegt (itch.io HTML5-Einstiegspunkt).
+- Startanleitung und Release-Manifest werden in das Paket aufgenommen.
+- GitHub-Actions-Workflow `.github/workflows/v146-itch-package.yml` führt Core-/Geometrie-/Regression-/Syntaxprüfungen und die Chromium-/Firefox-/WebKit-/Mobile-Matrix aus; erst danach wird das ZIP-Artefakt erzeugt.
+- itch.io-Upload ist bewusst nicht automatisiert; Zugangsdaten werden nicht gespeichert. Veröffentlichung bleibt manuell.
+- Workflow-Ausführung für die neuen Commits wurde über die verfügbare GitHub-Actions-Abfrage noch nicht zurückgemeldet. V146 ist deshalb weiterhin NICHT freigegeben.
