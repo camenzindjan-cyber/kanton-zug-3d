@@ -37,9 +37,10 @@ package_type=itch.io HTML5 ZIP
 built_at_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 EOF
 (
-  cd "$STAGE"
-  zip -qr "$OUTPUT_DIR/Kanton-Zug-3D-V$VERSION-itch.zip" "Kanton-Zug-3D-V$VERSION"
+  cd "$STAGE/Kanton-Zug-3D-V$VERSION"
+  zip -qr "$OUTPUT_DIR/Kanton-Zug-3D-V$VERSION-itch.zip" .
 )
 unzip -t "$OUTPUT_DIR/Kanton-Zug-3D-V$VERSION-itch.zip"
-unzip -Z1 "$OUTPUT_DIR/Kanton-Zug-3D-V$VERSION-itch.zip" | grep -Fx "Kanton-Zug-3D-V$VERSION/index.html"
+# itch.io HTML5 expects index.html at the archive root, not one folder below.
+unzip -Z1 "$OUTPUT_DIR/Kanton-Zug-3D-V$VERSION-itch.zip" | grep -Fx "index.html"
 echo "PACKAGE_CREATED=$OUTPUT_DIR/Kanton-Zug-3D-V$VERSION-itch.zip"
