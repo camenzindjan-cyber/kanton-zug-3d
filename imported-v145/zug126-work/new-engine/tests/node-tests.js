@@ -17,6 +17,19 @@ for(const [name,ring,want] of cases)check(name,v.validate(ring).valid===want);
 // Read-only adapter contract: returned arrays must be defensive copies.
 ctx.__ZUG_LEGACY_BRIDGE={sourceVersion:141,getBuildingCount:()=>1,getBuildingRecord:()=>({id:0,ring:[[0,0],[5,0],[5,5],[0,5]],attributes:[100,0,0,0,0,0],roofMeasurementDatasetPresent:true,roofUVDatasetPresent:false}),getTerrainHeight:()=>10,getRoofTileKeys:()=>[],getMetadata:()=>({buildingCount:1})};
 const rec=ctx.ZUG_NEW_ENGINE.adapter.getBuilding(0);rec.footprint[0][0]=999;rec.sourceAttributes[0]=999;check('adapter-defensive-copy',ctx.ZUG_NEW_ENGINE.adapter.getBuilding(0).footprint[0][0]===0&&ctx.ZUG_NEW_ENGINE.adapter.getBuilding(0).sourceAttributes[0]===100);check('adapter-lru-cache-hit',ctx.ZUG_NEW_ENGINE.adapter.cacheStats().hits>=2&&ctx.ZUG_NEW_ENGINE.adapter.cacheStats().entries===1);check('adapter-fresh-read-bypasses-cache',ctx.ZUG_NEW_ENGINE.adapter.getBuildingFresh(0).footprint[0][0]===0);
+// LRU capacity/recency test: a recently used entry must survive eviction.
+ctx.ZUG_NEW_ENGINE.adapter.clearCache();
+ctx.__ZUG_LEGACY_BRIDGE.getBuildingCount=()=>514;
+ctx.__ZUG_LEGACY_BRIDGE.getBuildingRecord=id=>({id,ring:[[0,0],[5,0],[5,5],[0,5]],attributes:[100,0,0,0,0,0]});
+for(let id=0;id<512;id++)ctx.ZUG_NEW_ENGINE.adapter.getBuilding(id);
+ctx.ZUG_NEW_ENGINE.adapter.getBuilding(0); // promote 0 to most-recently-used
+ctx.ZUG_NEW_ENGINE.adapter.getBuilding(512); // evicts 1, not 0
+const beforeEvictedRead=ctx.ZUG_NEW_ENGINE.adapter.cacheStats();
+ctx.ZUG_NEW_ENGINE.adapter.getBuilding(1);
+const afterEvictedRead=ctx.ZUG_NEW_ENGINE.adapter.cacheStats();
+check('adapter-lru-promotes-recent-hit-and-evicts-oldest',beforeEvictedRead.entries===512&&beforeEvictedRead.hits===1&&afterEvictedRead.misses===514&&afterEvictedRead.entries===512&&afterEvictedRead.policy==='LRU-O(1)');
+ctx.ZUG_NEW_ENGINE.adapter.clearCache();
+ctx.__ZUG_LEGACY_BRIDGE.getBuildingCount=()=>1;
 // Minimal Three.js mock tests wall-candidate generation without a renderer.
 class MockGeometry{constructor(){this.attributes={};}setAttribute(k,v){this.attributes[k]=v;}computeVertexNormals(){}computeBoundingBox(){}}
 class MockAttr{constructor(array,itemSize){this.array=array;this.itemSize=itemSize;}}
