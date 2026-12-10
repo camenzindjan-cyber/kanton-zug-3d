@@ -10,7 +10,7 @@ from urllib.request import urlopen
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "artifacts" / "browser"
 OUT.mkdir(parents=True, exist_ok=True)
 
