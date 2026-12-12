@@ -5,6 +5,7 @@ on:
     branches: [work/v146-p4-p6-control-center]
     paths:
       - 'imported-v145/zug126-work/**'
+      - 'platform/**'
       - '.github/workflows/v146-platform-tests.yml'
   pull_request:
     branches: [main, work/v145-github-hardening]
