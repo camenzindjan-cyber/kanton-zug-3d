@@ -5,7 +5,7 @@
 2. Start PostGIS: `docker compose --env-file .env -f docker-compose.yml up -d`.
 3. Install dependencies: `npm ci`.
 4. Apply `database/migrations/001_initial.sql` with a PostgreSQL client.
-5. Start the API: `npm start`. It binds to 127.0.0.1 by default.
+5. Load environment values and start the API: `set -a && . ./.env && set +a && npm start`. It binds to 127.0.0.1 by default.
 
 A GitHub commit does not provision a database. A running PostGIS instance and successful migration are required.
 
