@@ -39,5 +39,8 @@ jobs:
           python-version: '3.12'
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
-      - name: Run core, geometry, regression, provider, task-storage and syntax tests
+      - name: Run NE-003 core, geometry, regression, task-storage and syntax tests
         run: npm run test:local:core
+      - name: Run root platform provider, agent, API, database and NE-003 bridge tests
+        working-directory: .
+        run: node --test platform/tests/*.test.js
