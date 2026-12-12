@@ -5,11 +5,14 @@
 - [Änderungsprotokoll](CHANGELOG.md)
 - [NE-003-Engine-Dokumentation](imported-v145/zug126-work/new-engine/README.md)
 - [Technischer V145-Gesamtbericht](imported-v145/zug126-work/AUDIT-V145-TECHNISCHER-GESAMTBERICHT.md)
+- [V146+ P4/P5/P6-Fortsetzungsbericht](docs/V146-P4-P6-CONTINUATION-2026-12-12.md)
 
 ## Branches
 - `main`: freigegebener Hauptstand – nicht direkt bearbeiten.
 - `import/v145-extracted`: importierter V145-Bestand.
 - `work/v145-github-hardening`: vorherige CI-Härtung.
+- `work/v146-platform-foundation`: additive Agenten-/API-/PostGIS-Plattform.
+- `work/v146-p4-p6-control-center`: aktuelle Fortsetzung mit HUD-Prüferzugriff und Control-Center-Aufgabenverwaltung.
 - `backup/v145-pre-hardening-2026-12-09`: Rückfallpunkt vor dieser Runde.
 - `work/v145-github-hardening`: aktueller Entwicklungsbranch.
 - `backup/v145-pre-hardening-2026-12-09`: früherer Rückfallpunkt.
