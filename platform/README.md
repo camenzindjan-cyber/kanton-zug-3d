@@ -3,7 +3,7 @@
 ## Local PostGIS setup
 1. Copy `.env.example` to `.env` and set unique strong values.
 2. Start PostGIS: `docker compose --env-file .env -f docker-compose.yml up -d`.
-3. Install dependencies: `npm ci`.
+3. Install dependencies: `npm install` (the initial platform scaffold does not yet include a lockfile).
 4. Apply `database/migrations/001_initial.sql` with a PostgreSQL client.
 5. Load environment values and start the API: `set -a && . ./.env && set +a && npm start`. It binds to 127.0.0.1 by default.
 
