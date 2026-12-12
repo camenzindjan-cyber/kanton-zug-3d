@@ -26,7 +26,7 @@ Protected routes require `Authorization: Bearer $ZUG_CONTROL_TOKEN`. The API bin
 ## NE-003
 The bridge accepts only full-scan reports with `engine: NE-003` and `sourceVersion: 141`. It stores audit metadata and findings only. Metadata-only building placeholders satisfy the relational foreign key; source geometry and V141 attributes are not imported. Reports declaring source mutation are rejected.
 
-The existing NE-003 browser panel still exports JSON/CSV/HTML locally. It is not automatically uploading reports to this API. A trusted relay or authenticated same-origin integration is still required before operational use. The audit runner's finding ID now uses the actual source record ID, not its array position.
+The NE-003 browser panel now includes an authenticated full-scan upload control. It only accepts a completed NE-003 full scan for V141 and only sends to the same-origin `/api/ne003/reports` path. Deploy the platform API behind the same-origin reverse proxy before using it; no cross-origin token forwarding is allowed. The audit runner's finding ID now uses the actual source record ID, not its array position.
 
 ## Monitoring
 The browser collector measures navigation startup, JS heap where supported, FPS, tile-load durations/counts and geometry scan duration. Tile and geometry-specific measurements require explicit calls from the application. Metrics are emitted through an injected callback; do not embed the admin token in the browser.
