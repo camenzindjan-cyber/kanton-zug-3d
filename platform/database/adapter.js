@@ -4,6 +4,22 @@ function createDatabaseAdapter(pool){
  if(!pool||typeof pool.query!=='function')throw new TypeError('A PostgreSQL-compatible pool is required');
  return Object.freeze({
   async health(){const r=await pool.query('SELECT PostGIS_Version() AS postgis_version');return {ok:true,postgisVersion:r.rows[0].postgis_version};},
+  async upsertBuildings(records){
+   if(!Array.isArray(records)||!records.length)return 0;
+   const rows=records.map(x=>({building_id:String(x.buildingId),source_version:x.sourceVersion||141,municipality:x.municipality||'Zug'}));
+   const r=await pool.query(`INSERT INTO buildings(building_id,source_version,municipality)
+    SELECT x.building_id,x.source_version,x.municipality FROM jsonb_to_recordset($1::jsonb) AS x(building_id text,source_version integer,municipality text)
+    ON CONFLICT(building_id) DO UPDATE SET municipality=EXCLUDED.municipality,updated_at=now()
+    WHERE buildings.source_version=EXCLUDED.source_version RETURNING building_id`,[JSON.stringify(rows)]);
+   if(r.rowCount!==rows.length)throw new Error('Source-version conflict in batch; refusing overwrite');return r.rowCount;
+  },
+  async recordFindingsBatch(items){
+   if(!Array.isArray(items)||!items.length)return 0;
+   const r=await pool.query(`INSERT INTO geometry_findings(run_id,building_id,severity,finding_code,message,details)
+    SELECT x.run_id,x.building_id,x.severity,x.code,x.message,x.details
+    FROM jsonb_to_recordset($1::jsonb) AS x(run_id uuid,building_id text,severity text,code text,message text,details jsonb)`,[JSON.stringify(items)]);
+   return r.rowCount;
+  },
   async upsertBuilding(x){if(!x||typeof x.buildingId!=='string'||!x.buildingId.trim())throw new TypeError('buildingId must be a non-empty string');
    const r=await pool.query(`INSERT INTO buildings(building_id,source_version,municipality,source_fingerprint,source_attributes,source_flags) VALUES($1,$2,$3,$4,$5::jsonb,$6::jsonb)
     ON CONFLICT(building_id) DO UPDATE SET municipality=EXCLUDED.municipality,source_fingerprint=COALESCE(EXCLUDED.source_fingerprint,buildings.source_fingerprint),
