@@ -59,4 +59,4 @@
 - Aufgaben-Speichertest in `test:node` aufgenommen; vorhandene Provider-/API-/Agententests liegen im Root-Platform-Testpaket.
 - Grenzen: Das Root-Platform-Backend ist implementiert, aber PostGIS wurde nicht gestartet, Migration/Live-Datenbankverbindung nicht ausgeführt und Runtime-Secrets/Deployment nicht eingerichtet. Deshalb wurde kein echter KI-Agentenaufruf durchgeführt. GitHub Secrets müssen durch den Repository-Inhaber eingerichtet und serverseitig an den geschützten Runtime-Dienst übergeben werden.
 - Keine Änderung an `main`, keine Änderung an V141-Originaldaten, keine automatische Reparatur, kein itch.io-Upload und keine Veröffentlichung.
-- Verifikation nach Commit: ausstehend; keine Tests oder Browserläufe als bestanden ausgegeben.
+- GitHub Actions Lauf #12 für den neuen Core-/Control-Center-Workflow endete mit `failure`, bevor ein Jobschritt startete. Der Job enthält 0 Schritte; die Logdatei ist über GitHub nicht verfügbar (`BlobNotFound`). Damit sind keine Tests gelaufen und kein Test bestanden.
