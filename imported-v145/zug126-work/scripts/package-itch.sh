@@ -43,7 +43,7 @@ body.hud-offen #zug-new-engine-panel,
 body.hud-offen #zug128-open { display:block !important; }
 </style>
 """
-html = html.replace("</head>", style + "\\n</head>", 1)
+html = html.replace("</head>", style + "\n</head>", 1)
 if "zug-itch-inspector-visibility" not in html:
     raise SystemExit("Could not install itch inspector visibility rules.")
 if "BROWSER- & RELEASE-TESTSYSTEM" in html or "<title>Kanton Zug 3D · V145" in html:
