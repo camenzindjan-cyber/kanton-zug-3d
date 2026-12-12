@@ -29,3 +29,8 @@ Runner smoke-test run `48924534864` and platform test run `48924539518` both fai
 
 ## Validation status
 Code and tests have been added, but the Actions jobs fail before the first step. No automated test pass/fail result is asserted. Treat this continuation as programmed but not dynamically tested.
+## Itch.io-Prüferanzeige
+- The itch packaging script injects an itch-only visibility rule into the staged release copy.
+- The legacy V141 inspector, the NE-003 development panel and its reopen control are hidden by default and shown only while the existing map HUD menu is open (body.hud-offen).
+- The rule is applied only to the staged ZIP copy; the development source and V141 engine files are not modified.
+- Static source inspection confirms the map menu toggles body.hud-offen and both inspector roots exist. The package build and browser interaction could not be executed because GitHub Actions jobs were assigned no runner and returned no step logs.
