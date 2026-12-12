@@ -1,0 +1,43 @@
+name: V146 platform and Control Center tests
+
+on:
+  push:
+    branches: [work/v146-p4-p6-control-center]
+    paths:
+      - 'imported-v145/zug126-work/**'
+      - '.github/workflows/v146-platform-tests.yml'
+  pull_request:
+    branches: [main, work/v145-github-hardening]
+    paths:
+      - 'imported-v145/zug126-work/**'
+      - '.github/workflows/v146-platform-tests.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v146-platform-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  platform-tests:
+    name: V146 platform, NE-003 and Control Center core tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: imported-v145/zug126-work
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: imported-v145/zug126-work/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+      - name: Run core, geometry, regression, provider, task-storage and syntax tests
+        run: npm run test:local:core
