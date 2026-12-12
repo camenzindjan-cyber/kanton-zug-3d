@@ -1,0 +1,32 @@
+name: V146 platform foundation
+
+on:
+  push:
+    branches: [work/v146-platform-foundation]
+    paths: ['platform/**', 'docs/V146-PLATFORM-AUDIT-2026-12-12.md', '.github/workflows/v146-platform-foundation.yml']
+  pull_request:
+    branches: [main, work/v145-github-hardening]
+    paths: ['platform/**', 'docs/V146-PLATFORM-AUDIT-2026-12-12.md', '.github/workflows/v146-platform-foundation.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v146-platform-foundation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  platform-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: platform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run platform tests
+        run: npm test

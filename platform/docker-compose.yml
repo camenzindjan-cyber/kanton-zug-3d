@@ -1,0 +1,19 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: zug3d
+      POSTGRES_USER: zug3d
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the environment}
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - zug3d_postgis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zug3d -d zug3d"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  zug3d_postgis_data:

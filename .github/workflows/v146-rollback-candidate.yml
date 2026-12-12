@@ -1,0 +1,36 @@
+name: V146 rollback candidate
+on:
+  workflow_dispatch:
+    inputs:
+      target_sha:
+        description: Full commit SHA to use as rollback candidate
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  prepare-candidate:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Validate commit and create isolated rollback branch
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const sha = String(core.getInput('target_sha')).trim();
+            if (!/^[0-9a-f]{40}$/i.test(sha)) {
+              core.setFailed('target_sha must be a full 40-character commit SHA');
+              return;
+            }
+            await github.rest.git.getCommit({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              commit_sha: sha
+            });
+            const branch = `rollback/candidate-${context.runId}`;
+            await github.rest.git.createRef({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              ref: `refs/heads/${branch}`,
+              sha
+            });
+            core.notice(`Created rollback candidate ${branch} at ${sha}; no protected branch was changed.`);

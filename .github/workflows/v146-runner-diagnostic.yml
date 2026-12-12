@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - work/v145-github-hardening
+      - work/v146-platform-foundation
     paths:
       - '.github/workflows/v146-runner-diagnostic.yml'
   workflow_dispatch:

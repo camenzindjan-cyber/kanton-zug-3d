@@ -1,0 +1,26 @@
+name: V146 platform backup snapshots
+on:
+  push:
+    branches: [work/v146-platform-foundation]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: v146-snapshot-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Create immutable backup ref
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const branch = `backup/auto/v146-${context.runId}`;
+            await github.rest.git.createRef({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              ref: `refs/heads/${branch}`,
+              sha: context.sha
+            });
+            core.notice(`Created immutable snapshot ${branch} at ${context.sha}`);

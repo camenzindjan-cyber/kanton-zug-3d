@@ -2,12 +2,12 @@ name: V146 itch.io package and release gate
 
 on:
   push:
-    branches: [work/v145-github-hardening]
+    branches: [work/v145-github-hardening, work/v146-platform-foundation]
     paths:
       - 'imported-v145/zug126-work/**'
       - '.github/workflows/v146-itch-package.yml'
   pull_request:
-    branches: [main]
+    branches: [main, work/v145-github-hardening]
     paths:
       - 'imported-v145/zug126-work/**'
       - '.github/workflows/v146-itch-package.yml'
