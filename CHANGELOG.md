@@ -48,3 +48,15 @@
 - GitHub-Actions-Workflow `.github/workflows/v146-itch-package.yml` führt Core-/Geometrie-/Regression-/Syntaxprüfungen und die Chromium-/Firefox-/WebKit-/Mobile-Matrix aus; erst danach wird das ZIP-Artefakt erzeugt.
 - itch.io-Upload ist bewusst nicht automatisiert; Zugangsdaten werden nicht gespeichert. Veröffentlichung bleibt manuell.
 - Workflow-Ausführung für die neuen Commits wurde über die verfügbare GitHub-Actions-Abfrage noch nicht zurückgemeldet. V146 ist deshalb weiterhin NICHT freigegeben.
+
+
+## V146+ – P4/P5/P6 Control Center und itch.io-Prüferzugriff (12.12.2026)
+- NE-003-Prüfer wird im Kartenfenster nicht mehr als separates Overlay angehängt. Er liegt innerhalb des vorhandenen `hudPanel`; die itch.io-Seite zeigt ihn damit erst nach Öffnen des HUD-Menüs (☰). Die Prüferdetails bleiben zusätzlich einklappbar.
+- Initialisierungsfehler im Prüfer behoben: API-Endpunkt- und Token-Eingabefelder werden erst nach ihrer Erstellung formatiert.
+- Control-Center-Bereich ergänzt: NE-003-/V141-Status, Gebäudeanzahl, Datenbankmodus, lokale Browser-Messwerte und Aufgabenliste.
+- Aufgaben werden in der bestehenden IndexedDB-Datenbank gespeichert; Schema auf Version 2 erweitert und Memory-Fallback beibehalten.
+- Serverseitige KI-Provider-Schnittstelle für OpenAI Responses API vorbereitet. Status gibt keine Schlüsselwerte preis; API-Schlüssel bleiben in Runtime-Umgebungsvariablen.
+- Provider- und Aufgaben-Speichertests ergänzt und in `test:node` aufgenommen.
+- Grenzen: Es ist noch kein Runtime-Backend/Deployment-Host mit GitHub Secrets verbunden. Deshalb ist kein echter KI-Agentenaufruf möglich; der Control-Center-Status zeigt den Provider als nicht verbunden. GitHub Secrets müssen durch den Repository-Inhaber eingerichtet und serverseitig an einen geschützten Runtime-Dienst übergeben werden.
+- Keine Änderung an `main`, keine Änderung an V141-Originaldaten, keine automatische Reparatur, kein itch.io-Upload und keine Veröffentlichung.
+- Verifikation nach Commit: ausstehend; keine Tests oder Browserläufe als bestanden ausgegeben.
