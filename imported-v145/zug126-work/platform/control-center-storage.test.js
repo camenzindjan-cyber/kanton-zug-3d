@@ -13,7 +13,7 @@ async function main() {
   assert.equal((await store.getTasks()).find(task => task.id === id).done, true);
   await store.deleteTask(id);
   assert.equal((await store.getTasks()).some(task => task.id === id), false);
-  process.stdout.write('Control Center task storage: 4 assertions passed.\n');
+  process.stdout.write('Control Center task storage: 3 assertions passed.\n');
 }
 
 main().catch(error => { process.stderr.write(String(error.stack || error) + '\n'); process.exitCode = 1; });
