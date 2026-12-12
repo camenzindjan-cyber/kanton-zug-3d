@@ -20,6 +20,27 @@ function createDatabaseAdapter(pool) {
    if (!r.rowCount) throw new Error('Source-version conflict; refusing overwrite');
    return r.rows[0];
   },
+  async createAuditRun(run) {
+   const r=await pool.query(`INSERT INTO audit_runs (engine,engine_version,source_version,commit_sha,status,started_at,summary)
+    VALUES ($1,$2,$3,$4,'running',$5,$6::jsonb) RETURNING run_id`,
+    [run.engine,run.engineVersion,run.sourceVersion,run.commitSha||null,run.startedAt||new Date().toISOString(),JSON.stringify(run.summary||{})]);
+   return r.rows[0];
+  },
+  async completeAuditRun(runId,status,summary) {
+   if (!['passed','failed','cancelled'].includes(status)) throw new TypeError('Invalid audit status');
+   await pool.query('UPDATE audit_runs SET status=$2,completed_at=now(),summary=$3::jsonb WHERE run_id=$1',
+    [runId,status,JSON.stringify(summary||{})]);
+  },
+  async recordFingerprint(buildingId,sourceVersion,fingerprint) {
+   await pool.query('INSERT INTO source_fingerprints (building_id,source_version,fingerprint) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING',
+    [buildingId,sourceVersion,fingerprint]);
+  },
+  async recordMetric(metric) {
+   await pool.query(`INSERT INTO performance_metrics (build_version,commit_sha,browser,device_profile,metric_name,metric_value,unit,dimensions)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb)`,
+    [metric.buildVersion,metric.commitSha||null,metric.browser||null,metric.deviceProfile||null,
+     metric.name,metric.value,metric.unit,JSON.stringify(metric.dimensions||{})]);
+  },
   async recordFinding(f) {
    const r=await pool.query(`INSERT INTO geometry_findings (run_id,building_id,severity,finding_code,message,details)
     VALUES ($1,$2,$3,$4,$5,$6::jsonb) RETURNING finding_id`,
