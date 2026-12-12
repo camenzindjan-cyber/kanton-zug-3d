@@ -8,14 +8,15 @@ if [[ "$VERSION" != "146.0.0" ]]; then
   echo "Expected release version 146.0.0, got $VERSION" >&2
   exit 1
 fi
-for required in index.html package.json; do
+for required in index.html package.json new-engine/ui/dev-panel.js; do
   [[ -s "$PROJECT_DIR/$required" ]] || { echo "Missing required file: $required" >&2; exit 1; }
 done
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/Kanton-Zug-3D-V$VERSION"
 cp -a "$PROJECT_DIR/." "$STAGE/Kanton-Zug-3D-V$VERSION/"
-# Remove the development-only V145 test banner from the distributable copy.
+# Apply itch-only presentation changes to the staged copy. The development
+# checkout and the V141 source remain unchanged.
 python3 - "$STAGE/Kanton-Zug-3D-V$VERSION/index.html" <<'PY'
 import re, sys
 from pathlib import Path
@@ -29,9 +30,25 @@ html = html.replace(
     "<title>Kanton Zug 3D · V146</title>",
     1,
 )
-p.write_text(html, encoding="utf-8")
+if 'id="k_ebenen"' not in html or 'id="zug128-diagnose"' not in html:
+    raise SystemExit("Expected map menu or legacy inspector was not found; refusing to package.")
+if 'id="zug-itch-inspector-visibility"' in html:
+    raise SystemExit("Itch inspector visibility patch already exists; refusing duplicate injection.")
+style = """
+<style id="zug-itch-inspector-visibility">
+/* itch build: show diagnostics only while the map HUD menu is open */
+#zug128-diagnose, #zug-new-engine-panel, #zug128-open { display:none !important; }
+body.hud-offen #zug128-diagnose,
+body.hud-offen #zug-new-engine-panel,
+body.hud-offen #zug128-open { display:block !important; }
+</style>
+"""
+html = html.replace("</head>", style + "\\n</head>", 1)
+if "zug-itch-inspector-visibility" not in html:
+    raise SystemExit("Could not install itch inspector visibility rules.")
 if "BROWSER- & RELEASE-TESTSYSTEM" in html or "<title>Kanton Zug 3D · V145" in html:
     raise SystemExit("Development branding remains in the distributable page.")
+p.write_text(html, encoding="utf-8")
 PY
 rm -rf "$STAGE/Kanton-Zug-3D-V$VERSION/node_modules" "$STAGE/Kanton-Zug-3D-V$VERSION/.venv" "$STAGE/Kanton-Zug-3D-V$VERSION/__pycache__" "$STAGE/Kanton-Zug-3D-V$VERSION/test-results" "$STAGE/Kanton-Zug-3D-V$VERSION/playwright-report"
 rm -rf "$STAGE/Kanton-Zug-3D-V$VERSION/artifacts/browser" "$STAGE/Kanton-Zug-3D-V$VERSION/artifacts/ci"
@@ -43,6 +60,10 @@ Start:
 2. Öffne index.html über einen lokalen Webserver oder lade das ZIP als HTML-Spiel auf itch.io hoch.
 3. Verwende für lokale Tests z. B. Python: python -m http.server 8000
 4. Rufe http://127.0.0.1:8000/ auf.
+
+Prüfer:
+Die Diagnose- und NE-003-Prüferfenster sind in der itch-Ausgabe standardmässig ausgeblendet.
+Sie erscheinen nur, solange das Kartenmenü (☰) geöffnet ist.
 
 Hinweis:
 Die Browser-/WebGL-Freigabe gilt nur dann als bestanden, wenn der zugehörige GitHub-Actions-Release-Workflow erfolgreich abgeschlossen wurde.
