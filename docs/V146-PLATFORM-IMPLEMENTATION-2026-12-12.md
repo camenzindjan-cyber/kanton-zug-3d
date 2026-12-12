@@ -10,7 +10,7 @@ Changes are on `work/v146-platform-foundation`; PR #6 remains open, draft and un
 - Authenticated API routes for task submission, NE-003 reports and allowlisted metrics. Localhost binding by default, constant-time bearer-token comparison, request-size limits and security headers.
 - Control Center with live DB/provider/task/audit/metric panels and token entered only for the current page session.
 - PostGIS Compose service and credential template; placeholders only.
-- Browser telemetry collector for navigation startup, JS heap where supported, FPS, tile loading and geometry scan duration.
+- Browser telemetry collector loaded by the NE-003 panel for navigation startup, JS heap where supported, FPS and full-scan duration; manual same-origin metric upload is available. Tile-loader metrics still require explicit tile-loader instrumentation.
 - NE-003 bridge validates full-scan shape, engine/version, source-mutation flag and actual building IDs. It persists metadata/findings only.
 - NE-003 audit runner now stores `rec.id` instead of the record array position in issue records.
 - Added provider, API and NE-003 bridge tests.
@@ -23,7 +23,7 @@ Runner smoke-test run `48924534864` and platform test run `48924539518` both fai
 - GitHub Actions secrets cannot be configured through this connection. An administrator must set `ZUG_AI_API_KEY`, `ZUG_AI_MODEL`, `ZUG_CONTROL_TOKEN` and database/deployment credentials in the appropriate secret store.
 - No AI API request has been made; no key was available.
 - NE-003 panel export is not yet automatically wired to the report API; a trusted relay or authenticated same-origin bridge is required.
-- Browser telemetry collector is implemented, but runtime integration and live metric ingestion have not been run.
+- Browser telemetry collector is loaded by the NE-003 panel and has manual authenticated metric upload; live metric ingestion has not been run. Tile-loader metrics still require app-specific instrumentation.
 - No 21,573-building import, full NE-003 scan, browser matrix, release gate, snapshot restore, rollback execution, merge, release or itch.io publication has been performed.
 - Branch protection remains an administrative task unavailable through the current GitHub connection.
 
