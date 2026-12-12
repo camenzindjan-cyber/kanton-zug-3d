@@ -11,6 +11,7 @@ on:
     branches: [main, work/v145-github-hardening]
     paths:
       - 'imported-v145/zug126-work/**'
+      - 'platform/**'
       - '.github/workflows/v146-platform-tests.yml'
 
 permissions:
