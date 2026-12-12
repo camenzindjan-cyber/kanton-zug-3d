@@ -1,17 +1,32 @@
-# ZUG 3D Platform Foundation
+# V146+ platform foundation
 
-Additive V146+ platform layer, isolated from the existing browser application and NE-003 engine.
+## Local PostGIS setup
+1. Copy `.env.example` to `.env` and set unique strong values.
+2. Start PostGIS: `docker compose --env-file .env -f docker-compose.yml up -d`.
+3. Install dependencies: `npm ci`.
+4. Apply `database/migrations/001_initial.sql` with a PostgreSQL client.
+5. Start the API: `npm start`. It binds to 127.0.0.1 by default.
 
-- database/migrations: PostgreSQL/PostGIS schema.
-- database/adapter.js: parameterized adapter using an injected pg Pool.
-- agents/roles.js: constrained agent role registry.
-- agents/coordinator.js: persistent task coordinator with injected executor.
-- api: optional HTTP health and task API.
-- dashboard: static Control Center starter.
-- tests: dependency-free Node tests with mocks.
+A GitHub commit does not provision a database. A running PostGIS instance and successful migration are required.
 
-Run tests with npm test from this directory. Optional database service requires pg installation, a provisioned PostGIS database, migrations and DATABASE_URL. Never commit credentials.
+## AI provider and secrets
+The provider adapter runs server-side only. Set `ZUG_AI_PROVIDER=openai`, `ZUG_AI_MODEL`, and `ZUG_AI_API_KEY` in a secret manager or local environment. Never place keys in HTML, browser storage, task input, logs, or source control. Without a key and model, agent task submission returns 503. The executor has no shell, repository-write, deployment, or geometry-repair tools. Model output is advisory JSON and requires human review.
 
-AI execution status: the coordinator requires an explicitly injected executor. No model vendor, API key or external runtime is configured. Without that adapter, tasks cannot be executed by an AI model. Agent roles are policy metadata, not proof of autonomous AI operation.
+A repository administrator must configure Actions/deployment secrets separately. The connected GitHub integration cannot read or write repository secrets.
 
-Safety: no write access to main or V141; no arbitrary shell execution; repair candidates remain proposals; human review remains required for merges and releases.
+## API
+- `GET /api/health`: PostGIS and provider configuration.
+- `GET /api/overview`: sanitized task, audit and metric summaries.
+- `POST /api/tasks`: authenticated agent task submission.
+- `POST /api/ne003/reports`: authenticated NE-003 report persistence.
+- `POST /api/metrics`: authenticated allowlisted telemetry ingestion.
+
+Protected routes require `Authorization: Bearer $ZUG_CONTROL_TOKEN`. The API binds to localhost by default and has no CORS. Use an authenticated reverse proxy before remote access.
+
+## NE-003
+The bridge accepts only full-scan reports with `engine: NE-003` and `sourceVersion: 141`. It stores audit metadata and findings only. Metadata-only building placeholders satisfy the relational foreign key; source geometry and V141 attributes are not imported. Reports declaring source mutation are rejected.
+
+The existing NE-003 browser panel still exports JSON/CSV/HTML locally. It is not automatically uploading reports to this API. A trusted relay or authenticated same-origin integration is still required before operational use. The audit runner's finding ID now uses the actual source record ID, not its array position.
+
+## Monitoring
+The browser collector measures navigation startup, JS heap where supported, FPS, tile-load durations/counts and geometry scan duration. Tile and geometry-specific measurements require explicit calls from the application. Metrics are emitted through an injected callback; do not embed the admin token in the browser.
