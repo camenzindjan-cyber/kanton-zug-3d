@@ -55,8 +55,8 @@
 - Initialisierungsfehler im Prüfer behoben: API-Endpunkt- und Token-Eingabefelder werden erst nach ihrer Erstellung formatiert.
 - Control-Center-Bereich ergänzt: NE-003-/V141-Status, Gebäudeanzahl, Datenbankmodus, lokale Browser-Messwerte und Aufgabenliste.
 - Aufgaben werden in der bestehenden IndexedDB-Datenbank gespeichert; Schema auf Version 2 erweitert und Memory-Fallback beibehalten.
-- Serverseitige KI-Provider-Schnittstelle für OpenAI Responses API vorbereitet. Status gibt keine Schlüsselwerte preis; API-Schlüssel bleiben in Runtime-Umgebungsvariablen.
-- Provider- und Aufgaben-Speichertests ergänzt und in `test:node` aufgenommen.
-- Grenzen: Es ist noch kein Runtime-Backend/Deployment-Host mit GitHub Secrets verbunden. Deshalb ist kein echter KI-Agentenaufruf möglich; der Control-Center-Status zeigt den Provider als nicht verbunden. GitHub Secrets müssen durch den Repository-Inhaber eingerichtet und serverseitig an einen geschützten Runtime-Dienst übergeben werden.
+- Vorhandene serverseitige V146-Provider-/Agentenplattform unter Repository-Root `platform/` weiterverwendet (OpenAI-Adapter, Rollen/Capabilities, Coordinator, geschützte API, PostGIS-Adapter und separates Control Center). Keine zweite Provider-Implementierung im itch-Paket belassen.
+- Aufgaben-Speichertest in `test:node` aufgenommen; vorhandene Provider-/API-/Agententests liegen im Root-Platform-Testpaket.
+- Grenzen: Das Root-Platform-Backend ist implementiert, aber PostGIS wurde nicht gestartet, Migration/Live-Datenbankverbindung nicht ausgeführt und Runtime-Secrets/Deployment nicht eingerichtet. Deshalb wurde kein echter KI-Agentenaufruf durchgeführt. GitHub Secrets müssen durch den Repository-Inhaber eingerichtet und serverseitig an den geschützten Runtime-Dienst übergeben werden.
 - Keine Änderung an `main`, keine Änderung an V141-Originaldaten, keine automatische Reparatur, kein itch.io-Upload und keine Veröffentlichung.
 - Verifikation nach Commit: ausstehend; keine Tests oder Browserläufe als bestanden ausgegeben.
