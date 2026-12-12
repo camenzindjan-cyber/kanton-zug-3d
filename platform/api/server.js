@@ -14,7 +14,7 @@ function createServer({db,coordinator,dashboardDir=path.join(__dirname,'..','das
    if(req.method==='GET'&&req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(path.join(dashboardDir,'index.html')));}
    if(req.method==='POST'&&['/api/tasks','/api/ne003/reports','/api/metrics'].includes(req.url)){
     if(!controlToken)throw Object.assign(new Error('ZUG_CONTROL_TOKEN is not configured'),{statusCode:503});if(!auth(req))throw Object.assign(new Error('Unauthorized'),{statusCode:401});
-    const body=await readJson(req,req.url==='/api/tasks'?16384:(req.url==='/api/ne003/reports'?25*1024*1024:65536));
+    const body=await readJson(req,req.url==='/api/tasks'?16384:(req.url==='/api/ne003/reports'?25*1024*1024:512*1024));
     if(req.url==='/api/tasks'){if(!coordinator)throw Object.assign(new Error('Agent provider is not configured'),{statusCode:503});const task=await coordinator.submit(body);res.writeHead(202,{'Content-Type':'application/json'});return res.end(JSON.stringify({accepted:true,task}));}
     if(req.url==='/api/ne003/reports'){const result=await persistNe003Report(db,body,req.headers['x-zug-commit-sha']||null);res.writeHead(201,{'Content-Type':'application/json'});return res.end(JSON.stringify({accepted:true,...result}));}
     const items=Array.isArray(body.metrics)?body.metrics:[body];if(items.length>500)throw Object.assign(new Error('Too many metrics'),{statusCode:413});for(const m of items)await recordMetric(db,{...m,buildVersion:m.buildVersion||buildVersion});res.writeHead(202,{'Content-Type':'application/json'});return res.end(JSON.stringify({accepted:true,count:items.length}));
