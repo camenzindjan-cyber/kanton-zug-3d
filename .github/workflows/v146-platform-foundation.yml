@@ -5,7 +5,7 @@ on:
     branches: [work/v146-platform-foundation]
     paths: ['platform/**', 'docs/V146-PLATFORM-AUDIT-2026-12-12.md', '.github/workflows/v146-platform-foundation.yml']
   pull_request:
-    branches: [main]
+    branches: [main, work/v145-github-hardening]
     paths: ['platform/**', 'docs/V146-PLATFORM-AUDIT-2026-12-12.md', '.github/workflows/v146-platform-foundation.yml']
   workflow_dispatch:
 
