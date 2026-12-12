@@ -22,7 +22,7 @@ async function main() {
   assert.equal(request.options.headers.authorization, 'Bearer test-secret');
   assert.equal(result.text, 'ready');
   assert.equal(result.model, 'test-model');
-  process.stdout.write('AI provider adapter: 7 assertions passed.\n');
+  process.stdout.write('AI provider adapter: 9 assertions passed.\n');
 }
 
 main().catch(error => { process.stderr.write(String(error.stack || error) + '\n'); process.exitCode = 1; });
