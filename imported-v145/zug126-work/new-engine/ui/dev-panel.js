@@ -35,8 +35,10 @@
  function download(data,name,type){var blob=new Blob([data],{type:type}),url=URL.createObjectURL(blob),a=el('a',{href:url,download:name});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1500);}
  function init(){
   if(!document.body||document.getElementById('zug-new-engine-panel'))return;
-  var box=el('details',{id:'zug-new-engine-panel'}),summary=el('summary',{},'NE-003 · Gebäude-Engine & Diagnosewerkzeuge');
-  box.style.cssText='position:fixed;z-index:30000;right:12px;top:52px;width:min(460px,calc(100vw - 24px));max-height:68vh;overflow:auto;background:rgba(18,24,32,.98);color:#f5f7fa;border:1px solid #607080;border-radius:10px;padding:10px;font:12px/1.45 system-ui;box-shadow:0 4px 24px #0006';
+  var box=el('details',{id:'zug-new-engine-panel'}),summary=el('summary',{},'Prüfer öffnen · NE-003');
+  // The itch.io build keeps diagnostics inside the existing HUD menu. The
+  // entire section is therefore hidden until the user opens ☰.
+  box.style.cssText='position:relative;z-index:auto;right:auto;top:auto;width:100%;max-width:100%;max-height:none;overflow:visible;box-sizing:border-box;background:rgba(18,24,32,.98);color:#f5f7fa;border:1px solid #607080;border-radius:10px;padding:10px;font:12px/1.45 system-ui;box-shadow:0 4px 18px #0004';
   if(!root.ZUG_PLATFORM_TELEMETRY){var telemetryScript=document.createElement('script');telemetryScript.src='new-engine/monitoring/browser-telemetry.js';telemetryScript.onload=function(){root.__ZUG_PLATFORM_METRICS=root.__ZUG_PLATFORM_METRICS||[];root.__ZUG_PLATFORM_TELEMETRY_COLLECTOR=root.ZUG_PLATFORM_TELEMETRY.createBrowserTelemetry({onMetric:function(m){if(root.__ZUG_PLATFORM_METRICS.length<500)root.__ZUG_PLATFORM_METRICS.push(m);}});root.__ZUG_PLATFORM_TELEMETRY_COLLECTOR.start();};document.head.appendChild(telemetryScript);}
   var desc=el('p',{},'NE-003 läuft parallel zur V141-Bestandsengine. Alle Prüfungen lesen Originaldaten nur über defensive Kopien. Kandidaten werden weder übernommen noch in die Hauptszene eingefügt.');
   var status=el('p',{'aria-live':'polite'},'Initialisiere Diagnosewerkzeuge …');
@@ -45,11 +47,34 @@
   var output=el('pre',{});output.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;background:#0b1118;padding:8px;border-radius:6px';
   var controls=el('div',{});controls.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center';
   var idInput=el('input',{type:'number',min:'0',step:'1',inputmode:'numeric','aria-label':'Gebäude-ID',placeholder:'Gebäude-ID'});
-  idInput.style.cssText='width:125px;min-height:32px;background:#111b25;color:#fff;border:1px solid #71869a;border-radius:6px;padding:5px;font:inherit';apiInput.style.cssText='width:170px;min-height:32px;background:#111b25;color:#fff;border:1px solid #71869a;border-radius:6px;padding:5px;font:inherit';apiInput.value='/api/ne003/reports';tokenInput.autocomplete='off';tokenInput.style.cssText='width:140px;min-height:32px;background:#111b25;color:#fff;border:1px solid #71869a;border-radius:6px;padding:5px;font:inherit';
   var scan=el('button',{},'Vollscan starten'),inspect=el('button',{},'Gebäude prüfen'),wall=el('button',{},'Fassaden-Kandidat prüfen'),targets=el('button',{},'14 NE-002-Ziele'),candidates=el('button',{},'Reparaturkandidaten'),reportBtn=el('button',{},'JSON exportieren'),issuesBtn=el('button',{},'CSV exportieren'),htmlBtn=el('button',{},'HTML exportieren'),liveBtn=el('button',{},'Live-Mesh/Dach prüfen'),uploadBtn=el('button',{},'Vollscan sicher übertragen'),metricsBtn=el('button',{},'Browser-Messwerte übertragen'),apiInput=el('input',{type:'text','aria-label':'Plattform-Endpunkt',placeholder:'/api/ne003/reports'}),tokenInput=el('input',{type:'password','aria-label':'Plattform-Control-Token',placeholder:'Control Token'});
+  idInput.style.cssText='width:125px;min-height:32px;background:#111b25;color:#fff;border:1px solid #71869a;border-radius:6px;padding:5px;font:inherit';
+  apiInput.style.cssText='width:170px;min-height:32px;background:#111b25;color:#fff;border:1px solid #71869a;border-radius:6px;padding:5px;font:inherit';apiInput.value='/api/ne003/reports';
+  tokenInput.autocomplete='off';tokenInput.style.cssText='width:140px;min-height:32px;background:#111b25;color:#fff;border:1px solid #71869a;border-radius:6px;padding:5px;font:inherit';
+  var controlCenter=el('section',{});controlCenter.style.cssText='display:grid;gap:6px;margin:8px 0;padding:8px;background:#202c38;border-radius:7px';
+  var controlTitle=el('strong',{},'Control Center');
+  var agentStatus=el('div',{},'KI-Agenten: Provider-Schnittstelle vorbereitet · Backend nicht verbunden');
+  var engineStatus=el('div',{},'NE-003: wird initialisiert …');
+  var databaseStatus=el('div',{},'Datenbank: wird geprüft …');
+  var monitoringStatus=el('div',{},'Monitoring: keine Messwerte');
+  var taskTitle=el('strong',{},'Aufgabenverwaltung');
+  var taskInput=el('input',{type:'text',placeholder:'Neue Aufgabe …','aria-label':'Neue Control-Center-Aufgabe'});taskInput.style.cssText='width:100%;box-sizing:border-box;min-height:34px;background:#111b25;color:#fff;border:1px solid #71869a;border-radius:6px;padding:6px;font:inherit';
+  var taskAdd=el('button',{},'Aufgabe speichern');taskAdd.type='button';taskAdd.style.cssText='background:#263849;color:white;border:1px solid #71869a;border-radius:6px;padding:7px 9px;font:inherit;cursor:pointer';
+  var taskList=el('div',{});taskList.style.cssText='display:grid;gap:5px;max-height:150px;overflow:auto';
+  controlCenter.appendChild(controlTitle);[agentStatus,engineStatus,databaseStatus,monitoringStatus].forEach(function(n){n.style.cssText='overflow-wrap:anywhere';controlCenter.appendChild(n);});controlCenter.appendChild(taskTitle);controlCenter.appendChild(taskInput);controlCenter.appendChild(taskAdd);controlCenter.appendChild(taskList);
   [scan,inspect,wall,targets,candidates,reportBtn,issuesBtn,htmlBtn,liveBtn,uploadBtn,metricsBtn].forEach(function(b){b.type='button';b.style.cssText='background:#263849;color:white;border:1px solid #71869a;border-radius:6px;padding:7px 9px;font:inherit;cursor:pointer'});
   var last=null,scanBusy=false;
   function say(s){status.textContent=s;}
+  function updateControlCenter(){
+   var api=root.ZUG_NEW_ENGINE||{},meta=null;try{meta=api.adapter&&api.adapter.getMetadata?api.adapter.getMetadata():null;}catch(e){}
+   engineStatus.textContent='NE-003: '+(meta?'bereit · '+Number(meta.buildingCount||0).toLocaleString('de-CH')+' Gebäude · V141 read-only':'nicht verfügbar');
+   databaseStatus.textContent='Datenbank: '+(api.auditStore?api.auditStore.storageMode():'nicht verfügbar');
+   var queue=root.__ZUG_PLATFORM_METRICS||[];monitoringStatus.textContent='Monitoring: '+queue.length+' lokale Browser-Messwerte';
+   var provider=root.ZUG_AGENT_PROVIDER_STATUS;agentStatus.textContent=provider&&provider.configured===true?'KI-Agenten: '+String(provider.provider||'Provider')+' konfiguriert (serverseitig)':'KI-Agenten: Schnittstelle vorbereitet · Runtime-Backend/Secret nicht verbunden';
+  }
+  function refreshTasks(){var store=root.ZUG_NEW_ENGINE&&root.ZUG_NEW_ENGINE.auditStore;if(!store||!store.getTasks)return;store.getTasks().then(function(tasks){taskList.textContent='';if(!tasks.length){taskList.appendChild(el('div',{},'Noch keine Aufgaben gespeichert.'));return;}tasks.sort(function(a,b){return String(b.createdAt||'').localeCompare(String(a.createdAt||''));}).forEach(function(task){var row=el('div',{});row.style.cssText='display:flex;gap:6px;align-items:center;padding:5px;background:#111b25;border-radius:5px';var toggle=el('button',{},task.done?'Erledigt':'Offen');toggle.type='button';toggle.style.cssText='background:#263849;color:white;border:1px solid #71869a;border-radius:5px;padding:4px 6px;font:inherit';toggle.addEventListener('click',function(){store.saveTask(Object.assign({},task,{done:!task.done,updatedAt:new Date().toISOString()})).then(refreshTasks);});var label=el('span',{},task.title);label.style.cssText='flex:1;overflow-wrap:anywhere;'+(task.done?'text-decoration:line-through;opacity:.65':'');var remove=el('button',{},'×');remove.type='button';remove.setAttribute('aria-label','Aufgabe löschen');remove.style.cssText='background:transparent;color:#fff;border:0;font:inherit;font-size:18px';remove.addEventListener('click',function(){store.deleteTask(task.id).then(refreshTasks);});row.appendChild(toggle);row.appendChild(label);row.appendChild(remove);taskList.appendChild(row);});}).catch(function(){taskList.textContent='Aufgaben konnten nicht geladen werden.';});}
+  taskAdd.addEventListener('click',function(){var title=taskInput.value.trim(),store=root.ZUG_NEW_ENGINE&&root.ZUG_NEW_ENGINE.auditStore;if(!title||!store)return;store.saveTask({id:'task-'+Date.now()+'-'+Math.floor(Math.random()*100000),title:title,done:false,createdAt:new Date().toISOString()}).then(function(){taskInput.value='';refreshTasks();updateControlCenter();});});
+  taskInput.addEventListener('keydown',function(e){if(e.key==='Enter')taskAdd.click();});
   function showStats(items){stats.textContent='';items.forEach(function(x){var c=el('div',{});c.style.cssText='padding:6px;background:#26313d;border-radius:5px;overflow-wrap:anywhere';c.textContent=x[0]+': '+String(x[1]);stats.appendChild(c);});}
   function showReport(r,label){
    last=r;var s=r.summary||{};
@@ -99,8 +124,9 @@
    finally{tokenInput.value='';uploadBtn.disabled=false;}
   });
   controls.appendChild(idInput);controls.appendChild(apiInput);controls.appendChild(tokenInput);[inspect,wall,scan,targets,candidates,reportBtn,issuesBtn,htmlBtn,liveBtn,uploadBtn,metricsBtn].forEach(function(b){controls.appendChild(b);});
-  box.appendChild(summary);box.appendChild(desc);box.appendChild(controls);box.appendChild(status);box.appendChild(progress);box.appendChild(stats);box.appendChild(output);document.body.appendChild(box);
-  try{var api=root.ZUG_NEW_ENGINE,meta=api.adapter.getMetadata();if(root.__ZUG_SKIP_AUTO_AUDIT){say('Engine geladen: NE-003 · V141 read-only · '+Number(meta.buildingCount).toLocaleString('de-CH')+' Gebäude. Vollscan wird im primären Chromium-Desktopprofil ausgeführt.');}else{say('Engine geladen: NE-003 · V141 read-only · '+Number(meta.buildingCount).toLocaleString('de-CH')+' Gebäude. Vollscan wird nach dem Kartenstart in einer Leerlaufphase gestartet.');scheduleAutomaticScan();}}catch(e){say('Engine nicht startbereit: '+String(e&&e.message||e));}
+  box.appendChild(summary);box.appendChild(desc);box.appendChild(controlCenter);box.appendChild(controls);box.appendChild(status);box.appendChild(progress);box.appendChild(stats);box.appendChild(output);
+  var host=document.getElementById('hudPanel')||document.body;host.appendChild(box);
+  try{var api=root.ZUG_NEW_ENGINE,meta=api.adapter.getMetadata();updateControlCenter();refreshTasks();if(root.__ZUG_SKIP_AUTO_AUDIT){say('Engine geladen: NE-003 · V141 read-only · '+Number(meta.buildingCount).toLocaleString('de-CH')+' Gebäude. Vollscan wird im primären Chromium-Desktopprofil ausgeführt.');}else{say('Engine geladen: NE-003 · V141 read-only · '+Number(meta.buildingCount).toLocaleString('de-CH')+' Gebäude. Vollscan wird nach dem Kartenstart in einer Leerlaufphase gestartet.');scheduleAutomaticScan();}}catch(e){say('Engine nicht startbereit: '+String(e&&e.message||e));}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })(typeof window!=='undefined'?window:globalThis);
