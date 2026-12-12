@@ -2,8 +2,8 @@ name: V146 platform foundation
 
 on:
   push:
-    branches: [work/v146-platform-foundation]
-    paths: ['platform/**', 'docs/V146-PLATFORM-AUDIT-2026-12-12.md', '.github/workflows/v146-platform-foundation.yml']
+    branches: [work/v146-platform-foundation, work/v146-p4-p6-control-center]
+    paths: ['platform/**', 'imported-v145/zug126-work/**', 'docs/V146-PLATFORM-AUDIT-2026-12-12.md', '.github/workflows/v146-platform-foundation.yml']
   pull_request:
     branches: [main, work/v145-github-hardening]
     paths: ['platform/**', 'docs/V146-PLATFORM-AUDIT-2026-12-12.md', '.github/workflows/v146-platform-foundation.yml']
