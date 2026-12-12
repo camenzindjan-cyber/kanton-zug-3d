@@ -30,7 +30,7 @@ The existing manual authenticated upload to `/api/ne003/reports` is retained. Th
 ## Tests and verification
 - Added a Node test for local task storage and included it in the NE-003 core test command.
 - Added a platform test workflow covering NE-003 core/syntax checks and root platform provider, agent, API, database-adapter and NE-003 bridge tests.
-- The GitHub Actions query for the latest continuation commit returned no workflow runs; the combined commit status contained no checks. Therefore no automated test pass is claimed.
+- GitHub Actions run #12 for the new core/Control Center workflow ended with `failure` before any job step started. The job reports zero steps and its log artifact is unavailable (`BlobNotFound`). No tests ran; no automated pass is claimed.
 - No browser test, PostGIS migration, live DB connection, AI API request, real 21,573-building scan, ZIP build or physical-device test was executed.
 
 ## External setup still required
