@@ -144,6 +144,7 @@
           if (viewer && !viewer.isDestroyed()) {
             viewer.destroy();
             viewer = null;
+            interactionEventsAttached = false;
           }
 
           viewer = new Cesium.Viewer("cesiumContainer", {
@@ -214,6 +215,7 @@
           if (viewer && !viewer.isDestroyed()) {
             viewer.destroy();
             viewer = null;
+            interactionEventsAttached = false;
           }
           stopOrbitTimer();
         } finally {
