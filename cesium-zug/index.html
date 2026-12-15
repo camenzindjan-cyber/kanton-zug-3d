@@ -108,8 +108,7 @@
           const center = Cesium.Cartesian3.fromDegrees(CENTER.longitude, CENTER.latitude, CENTER.height);
           const enu = Cesium.Transforms.eastNorthUpToFixedFrame(center);
           const up = Cesium.Matrix4.getColumn(enu, 2, new Cesium.Cartesian3());
-          const orbitTransform = Cesium.Matrix4.fromTranslation(center);
-          viewer.camera.rotate(up, ORBIT_RADIANS_PER_TICK, orbitTransform);
+          viewer.camera.rotate(up, ORBIT_RADIANS_PER_TICK);
           viewer.scene.requestRender();
         }, RENDER_INTERVAL_MS);
       }
@@ -197,7 +196,6 @@
           const pitch = Cesium.Math.toRadians(-32);
           const range = 4200;
           viewer.camera.lookAt(center, new Cesium.HeadingPitchRange(heading, pitch, range));
-          viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
 
           const goldenHour = new Date();
           goldenHour.setHours(17, 45, 0, 0);
