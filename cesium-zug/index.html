@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <title>Kanton Zug 3D – Cesium Photorealistic Preview</title>
+  <link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.148.1/Build/Cesium/Widgets/widgets.css">
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    html, body, #cesiumContainer { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { background: #101820; }
+    #cesiumContainer { position: fixed; inset: 0; }
+    .panel {
+      position: fixed; z-index: 5; top: max(12px, env(safe-area-inset-top)); left: 12px;
+      width: min(360px, calc(100vw - 24px)); padding: 14px; border: 1px solid #ffffff24;
+      border-radius: 14px; background: #101820e8; color: #f4f7f9; backdrop-filter: blur(12px);
+      box-shadow: 0 10px 35px #0006;
+    }
+    h1 { margin: 0 0 5px; font-size: 16px; font-weight: 650; }
+    .sub { margin: 0 0 12px; color: #b9c6ce; font-size: 12px; line-height: 1.4; }
+    label { display: block; margin-bottom: 6px; color: #d7e0e5; font-size: 12px; }
+    input {
+      width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #60717d;
+      border-radius: 8px; background: #0a1117; color: white; font-size: 13px;
+    }
+    button {
+      width: 100%; min-height: 42px; margin-top: 9px; border: 0; border-radius: 8px;
+      background: #d99b54; color: #15191c; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    button:disabled { opacity: .55; cursor: wait; }
+    #status { margin-top: 9px; color: #c9d5dc; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+    #status.error { color: #ffb4a9; }
+    .hint { margin-top: 8px; color: #93a4ae; font-size: 11px; line-height: 1.4; }
+    .cesium-viewer-bottom { display: none; }
+    @media (max-width: 600px) {
+      .panel { top: max(8px, env(safe-area-inset-top)); left: 8px; width: min(330px, calc(100vw - 16px)); padding: 11px; }
+      h1 { font-size: 14px; } .sub { margin-bottom: 8px; }
+      input, button { min-height: 40px; }
+    }
+  </style>
+  <script>
+    window.CESIUM_BASE_URL = "https://cesium.com/downloads/cesiumjs/releases/1.148.1/Build/Cesium/";
+  </script>
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.148.1/Build/Cesium/Cesium.js"></script>
+</head>
+<body>
+  <div id="cesiumContainer" aria-label="Interaktive 3D-Karte des Kantons Zug"></div>
+  <section class="panel" aria-label="Kartensteuerung">
+    <h1>Kanton Zug – Photorealistic 3D</h1>
+    <p class="sub">CesiumJS 1.148.1 · Google Photorealistic 3D Tiles · Smartphone-optimiert</p>
+    <label for="ionToken">Cesium-Ion-Token</label>
+    <input id="ionToken" type="password" autocomplete="off" spellcheck="false" placeholder="HIER_API_KEY_EINFUEGEN">
+    <button id="startButton" type="button">3D-Welt laden</button>
+    <div id="status" role="status" aria-live="polite">Token eingeben und „3D-Welt laden“ wählen. Der Token wird nicht gespeichert.</div>
+    <div class="hint">Berühren oder Maus bewegen: Kreisflug pausiert. Nach 5 Sekunden ohne Eingabe wird er fortgesetzt. Zoom und Drehung bleiben frei steuerbar.</div>
+  </section>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const CENTER = { longitude: 8.5155, latitude: 47.1662, height: 0 };
+      const GOOGLE_PHOTOREALISTIC_ASSET_ID = 2275207;
+      const RENDER_INTERVAL_MS = 33;
+      const ORBIT_RADIANS_PER_TICK = 0.00042;
+      const RESOLUTION_SCALE = 0.85;
+
+      const statusElement = document.getElementById("status");
+      const tokenInput = document.getElementById("ionToken");
+      const startButton = document.getElementById("startButton");
+      let viewer = null;
+      let orbitTimer = null;
+      let resumeTimer = null;
+      let orbitPaused = false;
+      let tileset = null;
+      let interactionEventsAttached = false;
+
+      function setStatus(message, isError = false) {
+        statusElement.textContent = message;
+        statusElement.classList.toggle("error", isError);
+      }
+
+      function stopOrbitTimer() {
+        if (orbitTimer !== null) {
+          window.clearInterval(orbitTimer);
+          orbitTimer = null;
+        }
+      }
+
+      function pauseOrbit() {
+        if (!viewer) return;
+        orbitPaused = true;
+        stopOrbitTimer();
+        if (resumeTimer !== null) window.clearTimeout(resumeTimer);
+        resumeTimer = window.setTimeout(() => {
+          orbitPaused = false;
+          startOrbitTimer();
+          setStatus("Kreisflug läuft wieder. Die Karte bleibt jederzeit manuell steuerbar.");
+        }, 5000);
+      }
+
+      function startOrbitTimer() {
+        if (!viewer || orbitTimer !== null || orbitPaused) return;
+        orbitTimer = window.setInterval(() => {
+          if (!viewer || viewer.isDestroyed() || orbitPaused) return;
+          const center = Cesium.Cartesian3.fromDegrees(CENTER.longitude, CENTER.latitude, CENTER.height);
+          const enu = Cesium.Transforms.eastNorthUpToFixedFrame(center);
+          const up = Cesium.Matrix4.getColumn(enu, 2, new Cesium.Cartesian3());
+          viewer.camera.rotate(up, ORBIT_RADIANS_PER_TICK);
+          viewer.scene.requestRender();
+        }, RENDER_INTERVAL_MS);
+      }
+
+      function attachInteractionEvents() {
+        if (interactionEventsAttached) return;
+        interactionEventsAttached = true;
+        const canvas = viewer.canvas;
+        ["pointerdown", "pointermove", "wheel", "touchstart", "keydown"].forEach((eventName) => {
+          canvas.addEventListener(eventName, pauseOrbit, { passive: true });
+        });
+        canvas.addEventListener("pointerup", pauseOrbit, { passive: true });
+      }
+
+      async function startWorld() {
+        const token = tokenInput.value.trim();
+        if (!token || token === "HIER_API_KEY_EINFUEGEN") {
+          setStatus("Bitte zuerst einen gültigen Cesium-Ion-Token eingeben.", true);
+          tokenInput.focus();
+          return;
+        }
+        if (!window.Cesium) {
+          setStatus("CesiumJS konnte nicht geladen werden. CDN-Verbindung prüfen.", true);
+          return;
+        }
+
+        startButton.disabled = true;
+        setStatus("CesiumJS wird initialisiert …");
+
+        try {
+          Cesium.Ion.defaultAccessToken = token;
+
+          if (viewer && !viewer.isDestroyed()) {
+            viewer.destroy();
+            viewer = null;
+            interactionEventsAttached = false;
+          }
+
+          viewer = new Cesium.Viewer("cesiumContainer", {
+            animation: false,
+            baseLayerPicker: false,
+            fullscreenButton: false,
+            geocoder: false,
+            homeButton: false,
+            infoBox: false,
+            navigationHelpButton: false,
+            sceneModePicker: false,
+            selectionIndicator: false,
+            timeline: false,
+            vrButton: false,
+            baseLayer: false,
+            terrain: Cesium.Terrain.fromWorldTerrain(),
+            requestRenderMode: true,
+            maximumRenderTimeChange: Infinity,
+            scene3DOnly: true,
+            shouldAnimate: false,
+            contextOptions: {
+              webgl: {
+                alpha: false,
+                antialias: false,
+                powerPreference: "high-performance"
+              }
+            }
+          });
+
+          viewer.resolutionScale = RESOLUTION_SCALE;
+          viewer.scene.globe.enableLighting = true;
+          viewer.scene.globe.showGroundAtmosphere = true;
+          viewer.scene.skyAtmosphere.show = true;
+          viewer.scene.skyAtmosphere.hueShift = -0.025;
+          viewer.scene.skyAtmosphere.saturationShift = -0.08;
+          viewer.scene.skyAtmosphere.brightnessShift = -0.12;
+          viewer.scene.fog.enabled = true;
+          viewer.scene.fog.density = 0.00012;
+          viewer.shadows = false;
+          viewer.scene.requestRender();
+
+          setStatus("Google Photorealistic 3D Tiles werden geladen …");
+          tileset = await Cesium.Cesium3DTileset.fromIonAssetId(GOOGLE_PHOTOREALISTIC_ASSET_ID);
+          viewer.scene.primitives.add(tileset);
+
+          const center = Cesium.Cartesian3.fromDegrees(CENTER.longitude, CENTER.latitude, 0);
+          const enu = Cesium.Transforms.eastNorthUpToFixedFrame(center);
+          const up = Cesium.Matrix4.getColumn(enu, 2, new Cesium.Cartesian3());
+          const heading = Cesium.Math.toRadians(0);
+          const pitch = Cesium.Math.toRadians(-32);
+          const range = 4200;
+          viewer.camera.lookAt(center, new Cesium.HeadingPitchRange(heading, pitch, range));
+
+          const goldenHour = new Date();
+          goldenHour.setHours(17, 45, 0, 0);
+          viewer.clock.currentTime = Cesium.JulianDate.fromDate(goldenHour);
+          viewer.clock.shouldAnimate = false;
+
+          viewer.scene.requestRender();
+          attachInteractionEvents();
+          orbitPaused = false;
+          startOrbitTimer();
+          setStatus("3D-Welt geladen. Startansicht: Zug und Zugersee. Golden-Hour-Licht aktiv.");
+        } catch (error) {
+          console.error("Cesium initialization failed:", error);
+          const detail = error && error.message ? error.message : String(error);
+          setStatus("Laden fehlgeschlagen: " + detail + " – Token-Berechtigung, Cesium-Ion-Zugriff und Netzwerk prüfen.", true);
+          if (viewer && !viewer.isDestroyed()) {
+            viewer.destroy();
+            viewer = null;
+            interactionEventsAttached = false;
+          }
+          stopOrbitTimer();
+        } finally {
+          startButton.disabled = false;
+        }
+      }
+
+      startButton.addEventListener("click", startWorld);
+      window.addEventListener("beforeunload", () => {
+        stopOrbitTimer();
+        if (resumeTimer !== null) window.clearTimeout(resumeTimer);
+        if (viewer && !viewer.isDestroyed()) viewer.destroy();
+      });
+    })();
+  </script>
+</body>
+</html>

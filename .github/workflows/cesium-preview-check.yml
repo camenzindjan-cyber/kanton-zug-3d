@@ -1,0 +1,35 @@
+name: Cesium Zug preview checks
+
+on:
+  push:
+    branches: [feature/cesium-zug-photorealistic]
+    paths:
+      - 'cesium-zug/**'
+      - '.github/workflows/cesium-preview-check.yml'
+  pull_request:
+    branches: [work/v145-github-hardening]
+    paths:
+      - 'cesium-zug/**'
+      - '.github/workflows/cesium-preview-check.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cesium-preview-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-validation:
+    name: HTML and JavaScript static validation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate inline JavaScript and security markers
+        run: python cesium-zug/tests/validate_preview.py
