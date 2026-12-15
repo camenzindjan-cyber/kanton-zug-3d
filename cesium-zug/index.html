@@ -108,7 +108,8 @@
           const center = Cesium.Cartesian3.fromDegrees(CENTER.longitude, CENTER.latitude, CENTER.height);
           const enu = Cesium.Transforms.eastNorthUpToFixedFrame(center);
           const up = Cesium.Matrix4.getColumn(enu, 2, new Cesium.Cartesian3());
-          viewer.camera.rotateAroundPoint(center, up, ORBIT_RADIANS_PER_TICK);
+          const orbitTransform = Cesium.Matrix4.fromTranslation(center);
+          viewer.camera.rotate(up, ORBIT_RADIANS_PER_TICK, orbitTransform);
           viewer.scene.requestRender();
         }, RENDER_INTERVAL_MS);
       }
