@@ -7,7 +7,7 @@ import tempfile
 
 html_path = Path("cesium-zug/index.html")
 source = html_path.read_text(encoding="utf-8")
-scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", source, flags=re.DOTALL | re.IGNORECASE)
+scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", source, flags=re.DOTALL | re.IGNORECASE)
 inline_scripts = [part for part in scripts if part.strip()]
 if not inline_scripts:
     raise SystemExit("FAIL: no inline application script found")
@@ -35,7 +35,7 @@ for item in required:
     if item not in source:
         raise SystemExit(f"FAIL: required implementation marker missing: {item}")
 
-if re.search(r"(?:eyJ[A-Za-z0-9_-]{20,}\\.|CESIUM_ION_TOKEN\\s*[:=]\\s*['\"][^'\"]+)", source):
+if re.search(r"(?:eyJ[A-Za-z0-9_-]{20,}\.|CESIUM_ION_TOKEN\s*[:=]\s*['\"][^'\"]+)", source):
     raise SystemExit("FAIL: possible hard-coded Cesium token detected")
 
 print(f"PASS: {len(inline_scripts)} inline script(s) parse with Node.js")
