@@ -36,3 +36,22 @@
 - Statisch getestet: JSON und JavaScript-Syntax bestanden.
 - Browser-getestet: nein.
 - Veröffentlicht: nein.
+
+## Ergänzung – Datenmanifestprüfung Version 7.4.0 (2026-12-21)
+
+- Eingebettetes JSON-Manifest direkt geprüft; Gebäudequelle explizit: swissBUILDINGS3D 3.0 Beta, Layer `Building_solid`, EPSG:2056.
+- Zusätzliche Blöcke für Gelände, Wasser, Wald, Strassen, Bahn, Brücken, Stege, Schwellen, Schienen, Damm, Platten, Beton und Umriss besitzen im Manifest keine eindeutige Quellen-/Layerzuordnung.
+- Keine Zuordnung zu swissTLM3D/swissALTI3D aus Namen oder Geometriestruktur abgeleitet.
+- Audit: `docs/quality/V7.4.0-DATENMANIFEST-PRUEFUNG.md`.
+- Quellenregister entsprechend ergänzt.
+- Keine HTML-, Messgeometrie- oder Repository-Datendatei geändert.
+- Integrationsfreigabe und Herkunftsnachweise der Zusatzblöcke bleiben offen.
+
+## Aktueller Arbeitsstatus
+
+- Geplant: Herkunftsnachweise/Original-Exportdateien für die Zusatzblöcke suchen und den Integrationsweg für die 19,78-MB-HTML-Datei prüfen.
+- Implementiert: Audit- und Quellenregister-Dokumentation auf `work/zug3d` ergänzt.
+- Statisch getestet: JSON-Manifest erfolgreich geparst; Strukturinventar der Datenblöcke erstellt.
+- Browser-getestet: nein.
+- Veröffentlicht: nein.
+
