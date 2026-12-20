@@ -55,3 +55,14 @@
 - Browser-getestet: nein.
 - Veröffentlicht: nein.
 
+
+## Ergänzung – Vergleich mit Version 6.4.0 (2026-12-21)
+
+- Die lokal vorhandene Datei `kanton-zug-diorama-6.4.0.html` wurde strukturell mit 7.4.0 verglichen; beide eingebetteten JSON-Blöcke liessen sich parsen.
+- Gebäudestatistik und Grundbereiche sind in beiden Manifesten gleich benannt.
+- In 7.4.0 zusätzlich: `schwellen`, `schienen`, `damm`, `platten`, `beton`.
+- Auch diese fünf zusätzlichen Bereiche haben keine eigenständigen Quellen-/Layer-Metadaten im JSON.
+- Audit ergänzt: `docs/quality/V7.4.0-DATENMANIFEST-PRUEFUNG.md`.
+- Die lokal verfügbaren Dateien enthalten keine ursprünglichen GDB-/GeoPackage-/Shapefile-/Raster-Exportpakete, mit denen sich die fehlenden Quellenbezüge direkt nachweisen liessen. Dies ist nur eine Aussage zum aktuellen lokalen Dateibestand, keine Aussage über andere Ablagen oder Repository-Inhalte.
+- Keine Geometrie-Payloads räumlich verglichen; keine Mesh-Validierung durchgeführt.
+
