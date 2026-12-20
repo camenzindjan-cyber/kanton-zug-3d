@@ -103,3 +103,28 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
 - Begründung: Der erneute Live-Compare nach dem Protokoll-Commit ergab 14 ahead, 0 behind.
 - Übertragungsgrenzen: Die Connector- und API-Maximalgrenzen wurden nicht verbindlich ermittelt. Der Base64-Test bestätigt nur den kleinen UTF-8-Testpayload. 512 KiB bis 1 MiB Rohdaten je Chunk sind ein konservativer Testvorschlag, kein bestätigtes Limit.
 - Verifikation: Protokolldatei nach Commit erneut abrufbar; Blob-Roundtrip erfolgreich. Keine grosse Datei übertragen.
+
+### 2026-12-21 – Mehrteiliger Base64-Payloadtest
+- Branch: `work/zug3d`
+- Commit: siehe Folgecommit dieses Protokolleintrags
+- Version: 7.4.0 – Transferweg, Testdaten בלבד
+- Umfang / betroffene Dateien: `docs/quality/V7.4.0-INTEGRATIONSPLAN.md`; dieses Arbeitsprotokoll.
+- Ausgeführt:
+  - Drei getrennte Test-Blobs mit je 524'288 Rohbytes (512 KiB) als Base64 an GitHub Git Data API gesendet und über Blob-SHA zurückgelesen.
+  - Einen zusätzlichen Test-Blob mit 1'048'576 Rohbytes (1 MiB) gesendet und zurückgelesen.
+  - Jeden Rückleseinhalt exakt mit dem jeweiligen Testinhalt verglichen.
+- Ergebnis:
+  - 3/3 512-KiB-Blobs exakt; 1/1 1-MiB-Blob exakt.
+  - Base64-Eingabelänge: 699'052 Zeichen je 512-KiB-Chunk; 1'398'104 Zeichen für 1 MiB.
+  - Test-SHAs:
+    - 512 KiB: `1e789aee1811968b0d30a0e2aa562cf212f1ab01`
+    - 512 KiB: `db0421ee17693f277e42a8d517feafe5299cbb17`
+    - 512 KiB: `5bab6a93f44490c367a83e75a8659c95c6d1216f`
+    - 1 MiB: `2d1b1a251853e4e2988f55c1b764eb5d83df8f35`
+- Tests (Umgebung, Umfang, Ergebnis):
+  - GitHub Connector / Git Data API; vier Test-Blobs, jeweils erfolgreiches Create-/Fetch-Roundtrip und exakter Stringvergleich.
+- Nicht ausgeführt / Einschränkungen:
+  - Keine maximale Payloadgrenze ermittelt; grössere Payloads nicht getestet.
+  - Keine gemischte Chunk-Wiederzusammensetzung und kein SHA-256-Test über zusammengesetzte Daten.
+  - Keine Originaldatei übertragen; keine Branch-Tree-/Commit-Änderung für Test-Blobs; keine Geometrie geändert.
+- Nachweise: Test-Blob-SHAs oben; Integrationsplan Abschnitt 7.
