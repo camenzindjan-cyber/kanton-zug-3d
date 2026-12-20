@@ -24,3 +24,39 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
 - Tests: lokales Runtime-Dateisystem; Python JSON-Parser und Node.js-Syntaxprüfung; bestanden.
 - Nicht ausgeführt: Browser-/WebGL-/Touch-/Performance-/Mesh-Prüfung; Herkunft weiterer Layer nicht vollständig dokumentiert; HTML nicht verändert und nicht integriert.
 - Nachweis: docs/quality/V7.4.0-IST-ANALYSE.md
+
+### 2026-12-21 – Datenmanifestvergleich und Integrationsweg 7.4.0
+- Branch: `work/zug3d`
+- Commits:
+  - `1fed06bc6e5f342833bc66acac28ad64bae2f8ef` – Audit um Vergleich 6.4.0/7.4.0 ergänzt.
+  - `5dc92d2bf76d323fe1f8e660bfcd670b83bc4400` – Übergabe um Versionsvergleich ergänzt.
+  - `65f17fde3c5f0a6a62d4376bdaeb1652f099c254` – Integrationsplan angelegt.
+- Version: Referenz 7.4.0; Vergleich mit lokal verfügbarer 6.4.0.
+- Umfang / betroffene Dateien:
+  - `docs/quality/V7.4.0-DATENMANIFEST-PRUEFUNG.md`
+  - `docs/handover/LETZTER-STAND.md`
+  - `docs/quality/V7.4.0-INTEGRATIONSPLAN.md`
+- Ausgeführt:
+  - JSON-Manifeste 6.4.0 und 7.4.0 strukturell verglichen.
+  - Zusätzliche JSON-Schlüssel in 7.4.0 dokumentiert.
+  - Repository-Root und bestehende Part-Dateien eingesehen.
+  - Git-LFS-Verfügbarkeit in der lokalen Laufzeit geprüft; nicht installiert.
+  - Integrationsweg über Git Data API als Kandidat dokumentiert.
+- Ergebnis:
+  - 7.4.0 enthält zusätzlich `schwellen`, `schienen`, `damm`, `platten`, `beton`; Herkunft im Manifest nicht ausgewiesen.
+  - Keine Originaldatei übertragen und keine Messgeometrie verändert.
+  - Integrationsplan im Repository gespeichert.
+- Tests (Umgebung, Umfang, Ergebnis):
+  - Lokale Runtime: beide JSON-Manifeste parsebar; Strukturvergleich durchgeführt.
+  - GitHub Connector: Root-Inhaltsliste und zwei bestehende Part-Dateien gelesen.
+  - Branchvergleich: 13 Commits ahead, 0 behind gegenüber `main`.
+  - Kein Binärtransfer-Test, kein Browser-Test.
+- Nicht ausgeführt / Einschränkungen:
+  - Kein Test-Blob angelegt.
+  - Keine Git-Blob-/Tree-/Commit-Operation für die HTML-Referenzdatei.
+  - Keine LFS-Konfiguration.
+  - Keine Browser-, Mesh- oder Performance-Prüfung.
+- Nachweise:
+  - `docs/quality/V7.4.0-DATENMANIFEST-PRUEFUNG.md`
+  - `docs/quality/V7.4.0-INTEGRATIONSPLAN.md`
+  - `docs/handover/LETZTER-STAND.md`
