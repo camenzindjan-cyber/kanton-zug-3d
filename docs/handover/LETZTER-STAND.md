@@ -66,3 +66,9 @@
 - Die lokal verfügbaren Dateien enthalten keine ursprünglichen GDB-/GeoPackage-/Shapefile-/Raster-Exportpakete, mit denen sich die fehlenden Quellenbezüge direkt nachweisen liessen. Dies ist nur eine Aussage zum aktuellen lokalen Dateibestand, keine Aussage über andere Ablagen oder Repository-Inhalte.
 - Keine Geometrie-Payloads räumlich verglichen; keine Mesh-Validierung durchgeführt.
 
+
+## Ergänzung – Transferprüfung (2026-12-21)
+- Erfolgreich: vier Payload-Roundtrips (3 × 512 KiB, 1 × 1 MiB) und gemischter 3-Teil-Roundtrip (1'572'856 Bytes) mit exaktem Inhaltsvergleich.
+- Gemischte Testteile wurden in Reihenfolge zurückgelesen und zusammengesetzt; Referenz-SHA-256: `72a51512ef45a7940fa5f808d628ac0da2664b30f4654170ec9076b858cfdfb8` (auf deterministischem Referenzinhalt berechnet).
+- Grenzen: keine maximale Payloadgrösse ermittelt; keine nicht-ASCII-/beliebigen Binärbytes getestet; SHA-256 noch nicht direkt auf einem aus GitHub exportierten Artefakt verifiziert.
+- Version 7.4.0 bleibt lokal und unverändert; kein Transfer/Release.
