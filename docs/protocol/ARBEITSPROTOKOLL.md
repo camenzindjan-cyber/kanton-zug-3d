@@ -212,3 +212,11 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
 - CI des geprüften Ausgangscommits `b32566f95fec3f750a512664195bfd1deb5abbce`: Documentation Guard (50695607951) und Runner Diagnostics (50695607980) erfolgreich; keine Browser-/Mesh-Freigabe.
 - Keine Originalgeometrie oder HTML geändert; keine Originaldatei übertragen oder veröffentlicht. Nächster Schritt: Originalexport-/Aufbereitungsnachweise beschaffen, dann den geprüften Integrationsweg nutzen.
 - Nachweise: Datenquellenregister, Datenmanifestprüfung Abschnitt 8, Fehlerregister.
+
+
+### 2026-12-21 – Nutzerfreigabe zur Regelentwicklung
+- Branch: `work/zug3d`; Ausgangscommit: `dbb1568a56d3f78271c1088c2ec465d5b1bac1a7`.
+- R-006, Sitzungsstart und Regelregister konsistent angepasst: selbstständige Regelergänzungen nur bei dokumentiertem konkretem Fehler, nachvollziehbarer Prävention und Überschneidungsprüfung; sonst ausdrückliche Freigabe.
+- Anlass: Modellvorschlag wurde irrtümlich als verbindlicher Arbeitsablauf interpretiert. Keine verbindliche Modellwahl eingeführt.
+- Nur Dokumentation; keine Geometrie-, HTML- oder Releaseänderung. Browser- und Mesh-Tests nicht ausgeführt.
+- Nächster fachlicher Schritt unverändert: Layer-Herkunftsnachweise vervollständigen.

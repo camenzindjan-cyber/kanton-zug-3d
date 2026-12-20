@@ -27,7 +27,7 @@ Regeln, Befunde und generierter Status sind getrennt zu halten. Ein maschineller
 - Tatsächlich ausgeführte Prüfungen und deren Ergebnisse dokumentieren.
 - Nicht ausgeführte Prüfungen ausdrücklich als nicht ausgeführt markieren.
 - Offene Punkte und Übergabe aktualisieren.
-- Neue Regelideen zunächst in `docs/quality/RULE-PROPOSALS.md` erfassen.
+- Neue Regeln gemäss R-006 in `docs/quality/RULE-PROPOSALS.md` dokumentieren; nur nachgewiesen fehlerbezogene Regeln dürfen selbstständig übernommen werden.
 - Log-Marker nur verwenden, wenn der zugehörige Eintrag tatsächlich geschrieben wurde.
 
 ## Projektbasis

@@ -30,3 +30,11 @@ Chronologische Liste der tatsächlichen Repository-Änderungen. Nur abgeschlosse
 - Änderung: ausdrückliche Freigabe, Produktdokumentation, offene Herkunft, 26 Blattkennungen und Wasserhöhenbefund protokolliert.
 - Rückrollweg: diesen Dokumentationscommit gezielt revertieren (Ausgangscommit `b32566f95fec3f750a512664195bfd1deb5abbce`); keine Geometrie betroffen.
 - Verifikation: statische Prüfung des Original-HTML und Repository-Inventar; Herkunft der Zusatzlayer weiterhin nicht nachgewiesen.
+
+
+### 2026-12-21 – Nutzerfreigabe zur Regelentwicklung
+- Branch: `work/zug3d`; Ausgangscommit: `dbb1568a56d3f78271c1088c2ec465d5b1bac1a7`.
+- R-006, Sitzungsstart und Regelregister konsistent angepasst: selbstständige Regelergänzungen nur bei dokumentiertem konkretem Fehler, nachvollziehbarer Prävention und Überschneidungsprüfung; sonst ausdrückliche Freigabe.
+- Anlass: Modellvorschlag wurde irrtümlich als verbindlicher Arbeitsablauf interpretiert. Keine verbindliche Modellwahl eingeführt.
+- Nur Dokumentation; keine Geometrie-, HTML- oder Releaseänderung. Browser- und Mesh-Tests nicht ausgeführt.
+- Nächster fachlicher Schritt unverändert: Layer-Herkunftsnachweise vervollständigen.

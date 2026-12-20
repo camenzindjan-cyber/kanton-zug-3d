@@ -1,7 +1,7 @@
 # ZUG3D – Allgemeine Regeln
 
 **Status:** verbindliche Projektregeln  
-**Stand:** 2026-12-20
+**Stand:** 2026-12-21
 
 ## R-001 – Ist-Zustand vor Änderungen
 - **Regel:** ALWAYS den aktuellen Branch, Commit, Dateistand und betroffene Abhängigkeiten prüfen, bevor Änderungen vorgenommen werden.
@@ -33,11 +33,11 @@
 - **Prüfung:** Dokumentationsreview und Guard-Script.
 - **Fehlerreaktion:** Inhalte in die passende Datei verschieben.
 
-## R-006 – Neue Regeln benötigen Freigabe
-- **Regel:** NEVER einen Regelvorschlag ohne ausdrückliche Nutzerfreigabe in das verbindliche Regelwerk übernehmen.
-- **Anlass:** Nutzer bleibt Produktentscheider.
-- **Prüfung:** Statusfeld in RULE-PROPOSALS.md und Review.
-- **Fehlerreaktion:** Vorschlag bleibt unverbindlich.
+## R-006 – Fehlerbezogene Regelentwicklung
+- **Regel:** NEVER eigenständig neue Projektregeln ohne tatsächlich aufgetretenen, dokumentierten Projektfehler einführen. Eine selbstständig ergänzte Regel muss diesen konkreten Fehler nachvollziehbar hätte verhindern können, gezielt formuliert sein und auf Überschneidungen geprüft werden. Andere Regeländerungen benötigen ausdrückliche Nutzerfreigabe.
+- **Anlass:** Nutzerentscheidung vom 2026-12-21 nach eigenmächtiger Interpretation eines Modellvorschlags als verbindlicher Arbeitsablauf.
+- **Prüfung:** Fehlernachweis, Präventionsbegründung und Abgleich bestehender Regeln im Regelregister dokumentieren; Ausnahme nur im Rahmen dieser Nutzerfreigabe.
+- **Fehlerreaktion:** Unbegründete Regel nicht übernehmen; eigenmächtige Festlegung korrigieren.
 
 ## R-007 – Nachweise müssen rückverfolgbar sein
 - **Regel:** ALWAYS Quelle, Zeitpunkt, Branch/Commit, Prüfumfang und Prüfer-Version für relevante Befunde und Tests dokumentieren.
