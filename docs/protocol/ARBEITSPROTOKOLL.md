@@ -151,3 +151,26 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
   - Maximale Payloadgrenze unbekannt.
   - Originaldatei 7.4.0 nicht übertragen; kein Branch-Tree/Commit für Test-Blobs angelegt; keine Geometrie geändert.
 - Nachweise: Integrationsplan Abschnitt 8; Blob-SHAs oben.
+
+
+### 2026-12-21 – ZIP-Binärtest und Rücklesegrenze
+- Branch: `work/zug3d`
+- Version: Transferwegtest für Referenz 7.4.0; keine Änderung an der Referenzdatei.
+- Umfang: lokales ZIP-Testarchiv mit Textdateien und Nicht-Text-Binärpayload; GitHub Git Data API.
+- Ausgeführt:
+  - ZIP-Archiv mit drei Einträgen erstellt, darunter 512 Bytes Nicht-Textdaten und UTF-8-Sonderzeichen.
+  - Lokale ZIP-Integrität mit Python `zipfile.testzip()` geprüft.
+  - Archiv als Base64-Git-Blob an GitHub übertragen.
+  - Blob-Rücklesen mit `fetch_blob` versucht.
+- Ergebnis:
+  - Lokale ZIP-Prüfung bestanden; 899 Bytes; SHA-256 `d4d3bb4c895e79a62da3c3ec0288537d96d7ffe7ac003f19d425b6e5ba475c51`.
+  - Blob-Erstellung erfolgreich; SHA `b172da30e94b2cc64f03137e5659b651d86c03b6`.
+  - Rücklesen fehlgeschlagen, da der Connector Binärdaten als UTF-8-Text dekodieren will (HTTP 400). Allgemeiner GitHub-Fetch lehnt nicht-UTF-8-Antworten ebenfalls ab.
+- Tests (Umgebung, Umfang, Ergebnis):
+  - Lokal: ZIP-Integrität bestanden.
+  - GitHub Connector: Blob-Schreiben bestanden; Binär-Rücklesen nicht bestanden/nicht unterstützt.
+- Nicht ausgeführt / Einschränkungen:
+  - Kein vollständiger ZIP-Roundtrip, kein Rücklese-SHA-Vergleich.
+  - Test-Blob nicht in Branch-Tree/Commit aufgenommen; Branch-Ref unverändert.
+  - Keine Übertragung der Originaldatei 7.4.0.
+- Nachweis: Blob-SHA oben; lokaler Archivhash oben.
