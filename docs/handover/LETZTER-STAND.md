@@ -72,3 +72,13 @@
 - Gemischte Testteile wurden in Reihenfolge zurückgelesen und zusammengesetzt; Referenz-SHA-256: `72a51512ef45a7940fa5f808d628ac0da2664b30f4654170ec9076b858cfdfb8` (auf deterministischem Referenzinhalt berechnet).
 - Grenzen: keine maximale Payloadgrösse ermittelt; keine nicht-ASCII-/beliebigen Binärbytes getestet; SHA-256 noch nicht direkt auf einem aus GitHub exportierten Artefakt verifiziert.
 - Version 7.4.0 bleibt lokal und unverändert; kein Transfer/Release.
+
+
+## Ergänzung – ZIP-Binär-Roundtrip erfolgreich (2026-12-21)
+- Testfixture auf `work/zug3d`: `docs/quality/fixtures/zug3d-binary-roundtrip-test.zip`, Commit `d6b866208c66f816920a920d0011af58727de24e`.
+- Binär-Blob erfolgreich erstellt und anschliessend über `fetch_file(encoding=base64)` zurückgelesen.
+- Rücklese-Blob-SHA entspricht Schreib-Blob-SHA: `b172da30e94b2cc64f03137e5659b651d86c03b6`.
+- ZIP mit drei Einträgen, darunter 512 Bytes Nicht-Textdaten und UTF-8-Sonderzeichen: Integritätsprüfung bestanden; Binärpayload exakt.
+- Original und Rücklesedatei: je 899 Bytes; SHA-256 identisch: `d4d3bb4c895e79a62da3c3ec0288537d96d7ffe7ac003f19d425b6e5ba475c51`.
+- Korrektur zur vorherigen Ergänzung: Der erste Rückleseversuch via `fetch_blob` scheiterte, aber der alternative Contents-API-Weg mit Base64 funktioniert. Der Binärtransferweg ist damit für diesen Testfall vollständig verifiziert.
+- 7.4.0 bleibt lokal, unverändert und nicht integriert. Nächster Schritt: Übertragungsweg mit mehreren Chunks und der echten 7.4.0-Datei vorbereiten; erst nach bytegenauem SHA-256-Abgleich Integration als bestanden werten.
