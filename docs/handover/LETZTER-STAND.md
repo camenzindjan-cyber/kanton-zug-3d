@@ -74,6 +74,15 @@
 - Version 7.4.0 bleibt lokal und unverändert; kein Transfer/Release.
 
 
+## Ergänzung – ZIP-Binärtest (2026-12-21)
+- Lokales 899-Byte-Testarchiv mit drei Einträgen (Text, 512 Byte Nicht-Textdaten, UTF-8-Sonderzeichen) erstellt und mit `zipfile.testzip()` erfolgreich geprüft.
+- Lokaler SHA-256: `d4d3bb4c895e79a62da3c3ec0288537d96d7ffe7ac003f19d425b6e5ba475c51`.
+- GitHub-Blob-Erstellung erfolgreich (SHA `b172da30e94b2cc64f03137e5659b651d86c03b6`).
+- Binär-Rücklesen über Connector fehlgeschlagen: `fetch_blob` kann den Inhalt nicht als UTF-8 dekodieren; allgemeiner Fetch akzeptiert nur UTF-8-Antworten.
+- Kein ZIP-Roundtrip und kein Rücklese-SHA-Abgleich. Test-Blob nicht committet; Branch-Ref unverändert.
+- 7.4.0 bleibt lokal, unverändert und nicht integriert.
+- Nächster technischer Schritt: binärfähigen Download-/Rückleseweg bereitstellen oder Connector-Funktionalität dafür klären; Originaltransfer bis dahin blockiert.
+
 ## Ergänzung – ZIP-Binär-Roundtrip erfolgreich (2026-12-21)
 - Testfixture auf `work/zug3d`: `docs/quality/fixtures/zug3d-binary-roundtrip-test.zip`, Commit `d6b866208c66f816920a920d0011af58727de24e`.
 - Binär-Blob erfolgreich erstellt und anschliessend über `fetch_file(encoding=base64)` zurückgelesen.
@@ -82,3 +91,13 @@
 - Original und Rücklesedatei: je 899 Bytes; SHA-256 identisch: `d4d3bb4c895e79a62da3c3ec0288537d96d7ffe7ac003f19d425b6e5ba475c51`.
 - Korrektur zur vorherigen Ergänzung: Der erste Rückleseversuch via `fetch_blob` scheiterte, aber der alternative Contents-API-Weg mit Base64 funktioniert. Der Binärtransferweg ist damit für diesen Testfall vollständig verifiziert.
 - 7.4.0 bleibt lokal, unverändert und nicht integriert. Nächster Schritt: Übertragungsweg mit mehreren Chunks und der echten 7.4.0-Datei vorbereiten; erst nach bytegenauem SHA-256-Abgleich Integration als bestanden werten.
+
+## Ergänzung – Mehrteiliger ZIP-Binär-Roundtrip (2026-12-21)
+- Testcommit: `c0d626128e816071581e57c59ee227370929a44b`; Branch: `work/zug3d`; Basis: `ef0c33afdfd64c0302f8badebc495067c223ba1c`.
+- Synthetisches ZIP (keine Geodaten), 1'200'264 Bytes, drei Teile: 524'288, 524'288, 151'688 Bytes. Manifest: `docs/quality/fixtures/multipart-v1/manifest.json`.
+- GitHub Git Data API: Base64-Blob-Erstellung, Tree und Commit, anschliessend Rücklesen jedes Teils am exakten Testcommit via `fetch_file(encoding=base64)`.
+- Lokale Python 3.12.16 / SHA-256-Prüfung: 3/3 Teilgrössen, Teilhashes und Blob-SHAs stimmen; dekodierte Rückleseteile zusammengesetzt. Original und Rücklese-ZIP exakt bytegleich; SHA-256 beider: `828258b1d1d230b2cefcff447591a4841e5c22c2e6555e23dc7198828f1f6002`. ZIP-Integrität und Hash des 1'200'000-Byte-Binärpayloads bestanden.
+- Vor Ref-Update rekursiven Tree verglichen: genau vier neue Fixture-/Manifestdateien, keine bestehende Datei verändert/entfernt.
+- Lokale 7.4.0-Originaldatei weiterhin 19'784'113 Bytes, SHA-256 `e5446241f2419e2b1f6c31df2c76e25e8ab16a2de81a3b68d94daf1b389cb6c1`. Ein temporäres lokales ZIP (14'255'919 Bytes, SHA-256 `6b2c33c45cfad0b5a92521fa0888cccb5c99335a07154bffaeeb121542dec07c`) wurde erstellt und vollständig entpackt/bytegleich verifiziert. Bei 512 KiB wären 28 Teile erforderlich. Das Archiv wurde nicht hochgeladen.
+- Status: Transferfixture implementiert und statisch getestet; keine maximale Connector-Grenze, keine Originalintegration, keine Mesh-/Browser-/Performanceprüfung und keine Veröffentlichung.
+- Nächster Schritt: explizite Quellenfreigabe und Layer-Herkunft klären; erst danach unveränderte Referenzdatei mit Manifest kontrolliert übertragen und vollständig rückprüfen.

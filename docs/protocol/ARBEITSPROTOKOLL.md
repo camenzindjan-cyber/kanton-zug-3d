@@ -153,6 +153,28 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
 - Nachweise: Integrationsplan Abschnitt 8; Blob-SHAs oben.
 
 
+### 2026-12-21 – ZIP-Binärtest und Rücklesegrenze
+- Branch: `work/zug3d`
+- Version: Transferwegtest für Referenz 7.4.0; keine Änderung an der Referenzdatei.
+- Umfang: lokales ZIP-Testarchiv mit Textdateien und Nicht-Text-Binärpayload; GitHub Git Data API.
+- Ausgeführt:
+  - ZIP-Archiv mit drei Einträgen erstellt, darunter 512 Bytes Nicht-Textdaten und UTF-8-Sonderzeichen.
+  - Lokale ZIP-Integrität mit Python `zipfile.testzip()` geprüft.
+  - Archiv als Base64-Git-Blob an GitHub übertragen.
+  - Blob-Rücklesen mit `fetch_blob` versucht.
+- Ergebnis:
+  - Lokale ZIP-Prüfung bestanden; 899 Bytes; SHA-256 `d4d3bb4c895e79a62da3c3ec0288537d96d7ffe7ac003f19d425b6e5ba475c51`.
+  - Blob-Erstellung erfolgreich; SHA `b172da30e94b2cc64f03137e5659b651d86c03b6`.
+  - Rücklesen fehlgeschlagen, da der Connector Binärdaten als UTF-8-Text dekodieren will (HTTP 400). Allgemeiner GitHub-Fetch lehnt nicht-UTF-8-Antworten ebenfalls ab.
+- Tests (Umgebung, Umfang, Ergebnis):
+  - Lokal: ZIP-Integrität bestanden.
+  - GitHub Connector: Blob-Schreiben bestanden; Binär-Rücklesen nicht bestanden/nicht unterstützt.
+- Nicht ausgeführt / Einschränkungen:
+  - Kein vollständiger ZIP-Roundtrip, kein Rücklese-SHA-Vergleich.
+  - Test-Blob nicht in Branch-Tree/Commit aufgenommen; Branch-Ref unverändert.
+  - Keine Übertragung der Originaldatei 7.4.0.
+- Nachweis: Blob-SHA oben; lokaler Archivhash oben.
+
 ### 2026-12-21 – ZIP-Binär-Roundtrip über Base64-Contents erfolgreich
 - Branch: `work/zug3d`
 - Commit mit Testfixture: `d6b866208c66f816920a920d0011af58727de24e`
@@ -168,3 +190,14 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
   - Vollständiger Binär-Roundtrip über Blob-Upload und Contents-Base64-Download bestanden.
 - Einschränkung: `fetch_blob` kann Binärdaten weiterhin nicht als UTF-8 dekodieren; der erfolgreiche Rückleseweg ist `fetch_file` mit `encoding=base64`.
 - Nicht ausgeführt: Transfer der 7.4.0-Originaldatei; kein Browser-Test.
+
+### 2026-12-21 – Mehrteiliger ZIP-Binär-Roundtrip und lokale ZIP-Vorbereitung 7.4.0
+- Testcommit: `c0d626128e816071581e57c59ee227370929a44b`; Branch: `work/zug3d`; Basis: `ef0c33afdfd64c0302f8badebc495067c223ba1c`.
+- Synthetisches ZIP (keine Geodaten), 1'200'264 Bytes, drei Teile: 524'288, 524'288, 151'688 Bytes. Manifest: `docs/quality/fixtures/multipart-v1/manifest.json`.
+- GitHub Git Data API: Base64-Blob-Erstellung, Tree und Commit, anschliessend Rücklesen jedes Teils am exakten Testcommit via `fetch_file(encoding=base64)`.
+- Lokale Python 3.12.16 / SHA-256-Prüfung: 3/3 Teilgrössen, Teilhashes und Blob-SHAs stimmen; dekodierte Rückleseteile zusammengesetzt. Original und Rücklese-ZIP exakt bytegleich; SHA-256 beider: `828258b1d1d230b2cefcff447591a4841e5c22c2e6555e23dc7198828f1f6002`. ZIP-Integrität und Hash des 1'200'000-Byte-Binärpayloads bestanden.
+- Vor Ref-Update rekursiven Tree verglichen: genau vier neue Fixture-/Manifestdateien, keine bestehende Datei verändert/entfernt.
+- Lokale 7.4.0-Originaldatei weiterhin 19'784'113 Bytes, SHA-256 `e5446241f2419e2b1f6c31df2c76e25e8ab16a2de81a3b68d94daf1b389cb6c1`. Ein temporäres lokales ZIP (14'255'919 Bytes, SHA-256 `6b2c33c45cfad0b5a92521fa0888cccb5c99335a07154bffaeeb121542dec07c`) wurde erstellt und vollständig entpackt/bytegleich verifiziert. Bei 512 KiB wären 28 Teile erforderlich. Das Archiv wurde nicht hochgeladen.
+- Status: Transferfixture implementiert und statisch getestet; keine maximale Connector-Grenze, keine Originalintegration, keine Mesh-/Browser-/Performanceprüfung und keine Veröffentlichung.
+- Nächster Schritt: explizite Quellenfreigabe und Layer-Herkunft klären; erst danach unveränderte Referenzdatei mit Manifest kontrolliert übertragen und vollständig rückprüfen.
+- Dokumentationskorrektur: die im Commit `d6b866208c66f816920a920d0011af58727de24e` versehentlich entfernten historischen Erstversuche in drei Dateien wiederhergestellt (aus dessen Lösch-Diff); spätere Erfolgseinträge unverändert erhalten. Kein History-Rewrite.
