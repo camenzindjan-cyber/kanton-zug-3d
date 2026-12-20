@@ -93,3 +93,13 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
 - Nachweise:
   - Blob SHA: `34a20f3edfc9689b31516d6b69bfd746c46e1ec6`.
   - Repository-Branchvergleich am 2026-12-21.
+
+### 2026-12-21 – Korrektur Branchvergleich und Übertragungsgrenzen
+- Branch: `work/zug3d`
+- Commit: `15e57ace4576b82a9f26ee1c65463ecdc20e14ec`
+- Version: 7.4.0
+- Dateien: `docs/protocol/ARBEITSPROTOKOLL.md`
+- Änderung: Frühere Angabe von 13 Commits ahead im Integrations-/Vergleichseintrag ist durch den aktuellen Stand 14 ahead, 0 behind zu ersetzen; der neue Testeintrag hält den aktuellen Wert fest.
+- Begründung: Der erneute Live-Compare nach dem Protokoll-Commit ergab 14 ahead, 0 behind.
+- Übertragungsgrenzen: Die Connector- und API-Maximalgrenzen wurden nicht verbindlich ermittelt. Der Base64-Test bestätigt nur den kleinen UTF-8-Testpayload. 512 KiB bis 1 MiB Rohdaten je Chunk sind ein konservativer Testvorschlag, kein bestätigtes Limit.
+- Verifikation: Protokolldatei nach Commit erneut abrufbar; Blob-Roundtrip erfolgreich. Keine grosse Datei übertragen.
