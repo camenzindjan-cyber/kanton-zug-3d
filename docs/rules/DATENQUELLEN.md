@@ -28,6 +28,17 @@ Zusätzliche historische Angabe: Das Gebäudeattribut `GELAENDEPUNKT` wurde als 
 - Zuordnung, welche Layer tatsächlich in Version 7.4.0 eingebettet sind.
 - Explizite Freigabeentscheidung, wie die Ein-Quellen-Regel auf die genannten Layer angewendet wird.
 
+
+## Prüfung der eingebetteten Version 7.4.0 – 2026-12-21
+
+Der Audit `docs/quality/V7.4.0-DATENMANIFEST-PRUEFUNG.md` hat das eingebettete JSON-Manifest und die sichtbare Quellenangabe geprüft.
+
+- **Gebäude:** HTML/JSON nennen explizit swissBUILDINGS3D 3.0 Beta, Layer `Building_solid`, EPSG:2056.
+- **Gelände, Wasser, Wald, Strassen, Bahn, Brücken, Stege, Schwellen, Schienen, Damm, Platten, Beton und Umriss:** Im eingebetteten Manifest existieren entsprechende Datenblöcke, aber keine eindeutige Quellen-/Layer-Angabe.
+- Eine Zuordnung dieser Blöcke zu swissTLM3D oder swissALTI3D ist aus der HTML-Datei allein nicht belegt.
+- Keine zusätzliche Quelle wird durch diesen Befund freigegeben. G-001 bleibt verbindlich.
+- Der Unterschied zwischen 36 Kacheln in der Fusszeile und 26 Gebäudeblöcken im JSON ist offen; diese Werte werden nicht als dieselbe Einheit interpretiert.
+
 ## Quellenmanifest – Einträge
 
 | Datensatz-ID | Quelle | Datenstand | CRS | Layer | Freigabestatus |
