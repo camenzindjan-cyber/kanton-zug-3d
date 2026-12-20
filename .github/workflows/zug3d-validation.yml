@@ -1,0 +1,36 @@
+name: ZUG3D Documentation Guard
+
+on:
+  push:
+    branches: [work/zug3d, 'work/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation-guard:
+    name: Documentation and rule structure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run ZUG3D guard
+        run: node tools/zug3d-guard.js
+      - name: Generate commit-pinned status snapshot
+        run: node tools/zug3d-status.js artifacts/zug3d-status.json
+      - name: Upload status snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: zug3d-status-${{ github.sha }}
+          path: artifacts/zug3d-status.json
+          if-no-files-found: error
+          retention-days: 30
