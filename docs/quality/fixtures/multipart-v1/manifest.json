@@ -1,0 +1,26 @@
+{
+  "bytes": 1200264,
+  "sha256": "828258b1d1d230b2cefcff447591a4841e5c22c2e6555e23dc7198828f1f6002",
+  "payload_sha256": "72d680ef5580afca8eb714d33dab1f52bde22b85e8e7989e9f26ded6788ad518",
+  "parts": [
+    {
+      "name": "fixture.part00",
+      "bytes": 524288,
+      "sha256": "d4ec842ec9d8023b9ec989714005d0bee40a054ad57f1053d50137da6fe40b9c",
+      "blob": "9e17e63d797686717630beab0f89916d4b6f9a84"
+    },
+    {
+      "name": "fixture.part01",
+      "bytes": 524288,
+      "sha256": "54913633f00874fa78971448b98c863c4852d64d57eee1c24fafb15d9a7eabed",
+      "blob": "f5f5f6e3d574b55bbb5ef5139fa01da2574aa0f6"
+    },
+    {
+      "name": "fixture.part02",
+      "bytes": 151688,
+      "sha256": "c27c1ee9964d9fdf45a07a4181fcf4752bff6c93f3d34746a0ef7c9fc55a8cc3",
+      "blob": "d989943eb0065b997dec0b3c8cca3dfbd4cab731"
+    }
+  ],
+  "description": "Synthetic ZIP_STORED binary transfer fixture; no geodata. Reassemble parts in listed order."
+}
