@@ -52,3 +52,13 @@ Befunde sind zeitgebunden und keine dauerhaften Regeln. Jeder Befund benötigt e
 - Ursache: nicht untersucht.
 - Gegenmassnahme: Herkunft aus Originalaufbereitung belegen; keine zusätzliche Quelle ohne Zustimmung integrieren.
 - Verifikation: offen; keine Quelle durch diesen Befund freigegeben.
+
+### Ergänzung BUG-2026-003 (2026-12-21)
+- Die vorgesehenen drei Quellen sind je Bereich ausdrücklich durch den Nutzer freigegeben. Herkunft der vorhandenen Zusatzlayer bleibt offen; kein neuer Datenbestand integriert. Siehe Datenmanifestprüfung Abschnitt 8.
+
+### BUG-2026-004 – Wasserflächen gegenüber gespeicherter Höhe angehoben
+- Status: offen, statisch bestätigt.
+- Version: 7.4.0; geprüft am 2026-12-21 in unveränderter Original-HTML (SHA-256 `e5446241f2419e2b1f6c31df2c76e25e8ab16a2de81a3b68d94daf1b389cb6c1`).
+- Beobachtung: `n.position.y = w.y + 0.25` erhöht die Darstellung gegenüber dem gespeicherten Wasserwert. 15 Wasser-Einträge vorhanden.
+- Nachweis: statischer Codeabgleich, früherer Prüfbericht F-740-002; keine unabhängige Messhöhe oder Browsermessung bestätigt.
+- Gegenmassnahme: Textur-/Tiefenkonflikte ohne geometrischen Höhenversatz behandeln und gezielt auf Regressionen testen; erst nach Integrationsprüfung.

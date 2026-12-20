@@ -201,3 +201,14 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
 - Status: Transferfixture implementiert und statisch getestet; keine maximale Connector-Grenze, keine Originalintegration, keine Mesh-/Browser-/Performanceprüfung und keine Veröffentlichung.
 - Nächster Schritt: explizite Quellenfreigabe und Layer-Herkunft klären; erst danach unveränderte Referenzdatei mit Manifest kontrolliert übertragen und vollständig rückprüfen.
 - Dokumentationskorrektur: die im Commit `d6b866208c66f816920a920d0011af58727de24e` versehentlich entfernten historischen Erstversuche in drei Dateien wiederhergestellt (aus dessen Lösch-Diff); spätere Erfolgseinträge unverändert erhalten. Kein History-Rewrite.
+
+### 2026-12-21 – Messquellenfreigabe und Herkunftsprüfung V7.4.0
+- Branch: `work/zug3d`
+- Ausgangscommit: `b32566f95fec3f750a512664195bfd1deb5abbce`
+- Prüfumgebung: Python 3.12, GitHub Connector, Library-Titelsuche, offizielle swisstopo-Produktseiten.
+- Produktfreigabe am 2026-12-21 ausdrücklich erteilt und im Datenquellenregister festgehalten; je Bereich genau eine der benannten Quellen.
+- Erneute statische Prüfung: 26 eindeutige Blattkennungen aus dem Gebäudemanifest; für Zusatzlayer weiterhin keine eindeutigen Herkunftsmetadaten. Originalexporte in der aktuellen Dateiliste/gezielten Library-Suche nicht gefunden; ältere V145-Archive nicht entpackt. Offizielle Produktseiten und OGD-Attribution referenziert, kein Nachweis der verwendeten Edition.
+- Historischer Prüfbericht: abweichendes Hash-Ende; aktuell berechneter Referenzhash unverändert `e5446241f2419e2b1f6c31df2c76e25e8ab16a2de81a3b68d94daf1b389cb6c1`. Wasserhöhenversatz im Originalcode `w.y + 0.25` bestätigt, als offener Fehler erfasst.
+- CI des geprüften Ausgangscommits `b32566f95fec3f750a512664195bfd1deb5abbce`: Documentation Guard (50695607951) und Runner Diagnostics (50695607980) erfolgreich; keine Browser-/Mesh-Freigabe.
+- Keine Originalgeometrie oder HTML geändert; keine Originaldatei übertragen oder veröffentlicht. Nächster Schritt: Originalexport-/Aufbereitungsnachweise beschaffen, dann den geprüften Integrationsweg nutzen.
+- Nachweise: Datenquellenregister, Datenmanifestprüfung Abschnitt 8, Fehlerregister.

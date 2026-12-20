@@ -101,3 +101,10 @@
 - Lokale 7.4.0-Originaldatei weiterhin 19'784'113 Bytes, SHA-256 `e5446241f2419e2b1f6c31df2c76e25e8ab16a2de81a3b68d94daf1b389cb6c1`. Ein temporäres lokales ZIP (14'255'919 Bytes, SHA-256 `6b2c33c45cfad0b5a92521fa0888cccb5c99335a07154bffaeeb121542dec07c`) wurde erstellt und vollständig entpackt/bytegleich verifiziert. Bei 512 KiB wären 28 Teile erforderlich. Das Archiv wurde nicht hochgeladen.
 - Status: Transferfixture implementiert und statisch getestet; keine maximale Connector-Grenze, keine Originalintegration, keine Mesh-/Browser-/Performanceprüfung und keine Veröffentlichung.
 - Nächster Schritt: explizite Quellenfreigabe und Layer-Herkunft klären; erst danach unveränderte Referenzdatei mit Manifest kontrolliert übertragen und vollständig rückprüfen.
+
+## Ergänzung – Messquellenfreigabe und Herkunftsprüfung (2026-12-21)
+- Produktfreigabe am 2026-12-21 ausdrücklich erteilt und im Datenquellenregister festgehalten; je Bereich genau eine der benannten Quellen.
+- Erneute statische Prüfung: 26 eindeutige Blattkennungen aus dem Gebäudemanifest; für Zusatzlayer weiterhin keine eindeutigen Herkunftsmetadaten. Originalexporte in der aktuellen Dateiliste/gezielten Library-Suche nicht gefunden; ältere V145-Archive nicht entpackt. Offizielle Produktseiten und OGD-Attribution referenziert, kein Nachweis der verwendeten Edition.
+- Historischer Prüfbericht: abweichendes Hash-Ende; aktuell berechneter Referenzhash unverändert `e5446241f2419e2b1f6c31df2c76e25e8ab16a2de81a3b68d94daf1b389cb6c1`. Wasserhöhenversatz im Originalcode `w.y + 0.25` bestätigt, als offener Fehler erfasst.
+- CI des geprüften Ausgangscommits `b32566f95fec3f750a512664195bfd1deb5abbce`: Documentation Guard (50695607951) und Runner Diagnostics (50695607980) erfolgreich; keine Browser-/Mesh-Freigabe.
+- Keine Originalgeometrie oder HTML geändert; keine Originaldatei übertragen oder veröffentlicht. Nächster Schritt: Originalexport-/Aufbereitungsnachweise beschaffen, dann den geprüften Integrationsweg nutzen.
