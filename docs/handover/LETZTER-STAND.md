@@ -72,3 +72,13 @@
 - Gemischte Testteile wurden in Reihenfolge zurückgelesen und zusammengesetzt; Referenz-SHA-256: `72a51512ef45a7940fa5f808d628ac0da2664b30f4654170ec9076b858cfdfb8` (auf deterministischem Referenzinhalt berechnet).
 - Grenzen: keine maximale Payloadgrösse ermittelt; keine nicht-ASCII-/beliebigen Binärbytes getestet; SHA-256 noch nicht direkt auf einem aus GitHub exportierten Artefakt verifiziert.
 - Version 7.4.0 bleibt lokal und unverändert; kein Transfer/Release.
+
+
+## Ergänzung – ZIP-Binärtest (2026-12-21)
+- Lokales 899-Byte-Testarchiv mit drei Einträgen (Text, 512 Byte Nicht-Textdaten, UTF-8-Sonderzeichen) erstellt und mit `zipfile.testzip()` erfolgreich geprüft.
+- Lokaler SHA-256: `d4d3bb4c895e79a62da3c3ec0288537d96d7ffe7ac003f19d425b6e5ba475c51`.
+- GitHub-Blob-Erstellung erfolgreich (SHA `b172da30e94b2cc64f03137e5659b651d86c03b6`).
+- Binär-Rücklesen über Connector fehlgeschlagen: `fetch_blob` kann den Inhalt nicht als UTF-8 dekodieren; allgemeiner Fetch akzeptiert nur UTF-8-Antworten.
+- Kein ZIP-Roundtrip und kein Rücklese-SHA-Abgleich. Test-Blob nicht committet; Branch-Ref unverändert.
+- 7.4.0 bleibt lokal, unverändert und nicht integriert.
+- Nächster technischer Schritt: binärfähigen Download-/Rückleseweg bereitstellen oder Connector-Funktionalität dafür klären; Originaltransfer bis dahin blockiert.
