@@ -1,0 +1,102 @@
+name: ZUG3D Runner Diagnostics
+
+on:
+  push:
+    branches: [work/zug3d, 'work/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zug3d-runner-diagnostics-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  runner-preflight:
+    name: Runner preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Report runner environment
+        shell: bash
+        run: |
+          set -eu
+          echo "Runner preflight started."
+          echo "OS: ${RUNNER_OS}"
+          echo "Architecture: ${RUNNER_ARCH}"
+          echo "Event: ${GITHUB_EVENT_NAME}"
+          echo "Ref: ${GITHUB_REF}"
+          echo "SHA: ${GITHUB_SHA}"
+          echo "Workspace: ${GITHUB_WORKSPACE}"
+          uname -a
+          df -h "${GITHUB_WORKSPACE}"
+          echo "Runner preflight completed."
+
+  repository-checkout:
+    name: Private repository checkout
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: runner-preflight
+    steps:
+      - name: Checkout exact triggering commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Verify checkout and required files
+        shell: bash
+        run: |
+          set -eu
+          echo "Checked out commit:"
+          git rev-parse HEAD
+          echo "Workspace root:"
+          pwd
+          test -f ZUG3D-START.md
+          test -f tools/zug3d-guard.js
+          test -f tools/zug3d-status.js
+          echo "Required checkout files are present."
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Report Node.js runtime
+        shell: bash
+        run: |
+          set -eu
+          node --version
+          npm --version
+
+      - name: Run documentation guard
+        id: guard
+        continue-on-error: true
+        shell: bash
+        run: node tools/zug3d-guard.js
+
+      - name: Generate status snapshot
+        if: always()
+        shell: bash
+        run: |
+          set -eu
+          node tools/zug3d-status.js artifacts/zug3d-status.json
+          test -s artifacts/zug3d-status.json
+
+      - name: Upload diagnostic snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zug3d-runner-diagnostics-${{ github.sha }}
+          path: artifacts/zug3d-status.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Enforce guard result
+        if: steps.guard.outcome == 'failure'
+        shell: bash
+        run: |
+          echo "The runner and checkout completed, but the documentation guard failed."
+          exit 1
