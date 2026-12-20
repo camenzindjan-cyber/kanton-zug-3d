@@ -151,3 +151,20 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
   - Maximale Payloadgrenze unbekannt.
   - Originaldatei 7.4.0 nicht übertragen; kein Branch-Tree/Commit für Test-Blobs angelegt; keine Geometrie geändert.
 - Nachweise: Integrationsplan Abschnitt 8; Blob-SHAs oben.
+
+
+### 2026-12-21 – ZIP-Binär-Roundtrip über Base64-Contents erfolgreich
+- Branch: `work/zug3d`
+- Commit mit Testfixture: `d6b866208c66f816920a920d0011af58727de24e`
+- Umfang: `docs/quality/fixtures/zug3d-binary-roundtrip-test.zip` (899 Bytes).
+- Ausgeführt:
+  - Den zuvor erstellten Binär-Blob in einen Git-Tree und Commit auf dem Arbeitsbranch aufgenommen.
+  - Datei mit `fetch_file(encoding=base64)` zurückgelesen und lokal Base64-dekodiert.
+  - Rücklesedatei mit ZIP-Integritätsprüfung, Eintragsliste, Binärpayloadvergleich und SHA-256 geprüft.
+- Ergebnis:
+  - Rücklese-Blob-SHA stimmt mit Schreib-Blob-SHA überein: `b172da30e94b2cc64f03137e5659b651d86c03b6`.
+  - Original/Rücklese: 899 Bytes; SHA-256 auf beiden Seiten `d4d3bb4c895e79a62da3c3ec0288537d96d7ffe7ac003f19d425b6e5ba475c51`.
+  - ZIP-Integrität bestanden; drei Einträge vorhanden; 512-Byte-Binärpayload exakt.
+  - Vollständiger Binär-Roundtrip über Blob-Upload und Contents-Base64-Download bestanden.
+- Einschränkung: `fetch_blob` kann Binärdaten weiterhin nicht als UTF-8 dekodieren; der erfolgreiche Rückleseweg ist `fetch_file` mit `encoding=base64`.
+- Nicht ausgeführt: Transfer der 7.4.0-Originaldatei; kein Browser-Test.
