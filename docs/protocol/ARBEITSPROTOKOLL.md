@@ -128,3 +128,26 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
   - Keine gemischte Chunk-Wiederzusammensetzung und kein SHA-256-Test über zusammengesetzte Daten.
   - Keine Originaldatei übertragen; keine Branch-Tree-/Commit-Änderung für Test-Blobs; keine Geometrie geändert.
 - Nachweise: Test-Blob-SHAs oben; Integrationsplan Abschnitt 7.
+
+### 2026-12-21 – Gemischter Mehrteil-Roundtrip
+- Branch: `work/zug3d`
+- Version: Transferweg für Referenz 7.4.0; Testdaten בלבד
+- Umfang / betroffene Dateien: `docs/quality/V7.4.0-INTEGRATIONSPLAN.md`, `docs/handover/LETZTER-STAND.md`, dieses Arbeitsprotokoll.
+- Ausgeführt:
+  - Drei unterschiedliche Testteile (524'288, 524'288 und 524'280 Bytes) separat als Base64-Blobs erstellt.
+  - Alle drei anhand Blob-SHA zurückgelesen und in ursprünglicher Reihenfolge zusammengesetzt.
+  - Gesamtlänge und vollständigen zusammengesetzten Inhalt exakt mit dem erzeugten Referenzinhalt verglichen.
+  - SHA-256 des deterministischen Referenzinhalts lokal berechnet.
+- Ergebnis:
+  - 3/3 Teile erfolgreich; 1'572'856 Bytes zusammengesetzt; exakter Zeichen-/Byteinhaltvergleich bestanden.
+  - SHA-256 Referenzfolge: `72a51512ef45a7940fa5f808d628ac0da2664b30f4654170ec9076b858cfdfb8`.
+  - Blob-SHAs: `1e789aee1811968b0d30a0e2aa562cf212f1ab01`, `f6f21d22ec30582032413f7857e5c97da0db33cd`, `42d1fa899b708eda4510bb873ae640bf9ff07643`.
+- Tests (Umgebung, Umfang, Ergebnis):
+  - GitHub Git Data API: 3 Create-/Fetch-Roundtrips; zusammengesetzter Inhalt exakt.
+  - Lokale Python-SHA-256-Berechnung auf deterministischem Referenzinhalt; erfolgreich.
+- Nicht ausgeführt / Einschränkungen:
+  - SHA-256 nicht direkt auf einem exportierten GitHub-Binärartefakt berechnet.
+  - Keine beliebigen Binärbytes getestet; nur ASCII-Testdaten.
+  - Maximale Payloadgrenze unbekannt.
+  - Originaldatei 7.4.0 nicht übertragen; kein Branch-Tree/Commit für Test-Blobs angelegt; keine Geometrie geändert.
+- Nachweise: Integrationsplan Abschnitt 8; Blob-SHAs oben.
