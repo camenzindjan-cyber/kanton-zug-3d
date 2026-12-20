@@ -60,3 +60,36 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
   - `docs/quality/V7.4.0-DATENMANIFEST-PRUEFUNG.md`
   - `docs/quality/V7.4.0-INTEGRATIONSPLAN.md`
   - `docs/handover/LETZTER-STAND.md`
+
+### 2026-12-21 – Erneute Absicherung und GitHub-Binärtransfer-Test
+- Branch: `work/zug3d`
+- Commit: folgt in diesem Protokoll-Commit
+- Version: Referenzdatei 7.4.0 (19'784'113 Bytes)
+- Umfang / betroffene Dateien: Repository-Metadaten, Branchvergleich, Projektregeln, Arbeits-/Änderungsprotokoll, Handover, Integrationsplan; dieses Arbeitsprotokoll.
+- Ausgeführt:
+  - Repository-Zugriff, Sichtbarkeit, Default-Branch und Berechtigungen kontrolliert.
+  - `main` gegen `work/zug3d` verglichen.
+  - Startanweisung, drei Regeldateien, beide Protokolle, Handover und Integrationsplan erneut gelesen.
+  - Einen kleinen, ungefährlichen Test-Blob über GitHub Git Data API mit Base64-Encoding erstellt und direkt über Blob-SHA zurückgelesen.
+- Ergebnis:
+  - Repository öffentlich; Default-Branch `main`; Schreibberechtigung vorhanden.
+  - Branch `work/zug3d`: 14 Commits ahead, 0 behind; `main` bleibt unverändert.
+  - Test-Blob SHA: `34a20f3edfc9689b31516d6b69bfd746c46e1ec6`.
+  - Gesendete Bytes entsprechen UTF-8-Text `ZUG3D-BLOB-TEST\n`; Rückleseinhalt stimmt zeichen- und bytegleich mit dem erwarteten UTF-8-Inhalt überein.
+  - Die Fetch-Antwort liefert dekodierten Text statt Base64. Der Test belegt den Base64-Schreib-/Rückleseweg für diesen kleinen UTF-8-Testinhalt, nicht für beliebige Binärdaten.
+- Tests (Umgebung, Umfang, Ergebnis):
+  - GitHub Connector / Git Data API: ein kleiner Base64-Blob angelegt und anhand SHA zurückgelesen; erfolgreich.
+  - Branchvergleich: 14 ahead / 0 behind.
+  - Keine Änderung an Branch-Referenzen oder Dateien der Messgeometrie.
+- Nicht ausgeführt / Einschränkungen:
+  - Maximale Connector-Payloadgrösse und API-Requestgrenze nicht empirisch bestimmt.
+  - Kein grosser Payloadtest; keine Originaldatei übertragen.
+  - Kein Test mit nicht-UTF-8-Binärdaten.
+  - Kein Browser-Test.
+- Übertragungsplanung:
+  - Die 19'784'113-Byte-HTML-Datei würde bei Base64-Kodierung rund 26,38 MB Inhalt ergeben, noch ohne JSON-/Transport-Overhead.
+  - Als konservativer nächster Versuch sind 512-KiB- bis 1-MiB-Rohdaten-Chunks vorgesehen; dies ist eine Planung, keine bestätigte Connector-Grenze.
+  - Vor dem Originaltransfer müssen Chunk-Reihenfolge, Wiederzusammensetzung und SHA-256 an einem kleinen Mehrteil-Test verifiziert werden.
+- Nachweise:
+  - Blob SHA: `34a20f3edfc9689b31516d6b69bfd746c46e1ec6`.
+  - Repository-Branchvergleich am 2026-12-21.
