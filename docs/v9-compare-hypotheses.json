@@ -1,0 +1,301 @@
+{
+  "source_zip_sha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+  "hypotheses_sha256": "17932be0419812be47532c22f3b19432e44637a704c3efc6b5312d7537c0a9a6",
+  "mesh_sha256": "2356266f94f38a51c86de801676d438bf840ce58977b8b9511fa47d5f6020aa2",
+  "loci_sha256": "d323b39a9e7930e5b781bab1a4b92cb5d1e1af04ca14c4ed8781a9cbec28142b",
+  "selftests": 12,
+  "comparison_pairs": 48,
+  "images": 96,
+  "features": [
+    {
+      "fid": 129,
+      "views": [
+        {
+          "angle": "N",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 8.092788884067225
+        },
+        {
+          "angle": "NE",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 8.092788884067225
+        },
+        {
+          "angle": "E",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 8.092788884067225
+        },
+        {
+          "angle": "SE",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 8.092788884067225
+        },
+        {
+          "angle": "S",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 8.092788884067225
+        },
+        {
+          "angle": "SW",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 8.092788884067225
+        },
+        {
+          "angle": "W",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 8.092788884067225
+        },
+        {
+          "angle": "NW",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 8.092788884067225
+        },
+        {
+          "angle": "Oben",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 8.092788884067225
+        },
+        {
+          "angle": "Unten",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 8.092788884067225
+        }
+      ],
+      "detail_pairs": 2,
+      "source_faces": 136,
+      "hypothesis_faces": 134,
+      "removed_unique_source_faces": [
+        135
+      ],
+      "hypothesis_sha256": "b29bfbf829882d22326d4f26fa47caa2fb1001bc89d9ed9e4af215afd8303ce8"
+    },
+    {
+      "fid": 1871,
+      "views": [
+        {
+          "angle": "N",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 2,
+          "pixels_per_meter": 14.38090003150332
+        },
+        {
+          "angle": "NE",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 14.38090003150332
+        },
+        {
+          "angle": "E",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 14.38090003150332
+        },
+        {
+          "angle": "SE",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 14.38090003150332
+        },
+        {
+          "angle": "S",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 14.38090003150332
+        },
+        {
+          "angle": "SW",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 14.38090003150332
+        },
+        {
+          "angle": "W",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 14.38090003150332
+        },
+        {
+          "angle": "NW",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 14.38090003150332
+        },
+        {
+          "angle": "Oben",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 14.38090003150332
+        },
+        {
+          "angle": "Unten",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 14.38090003150332
+        }
+      ],
+      "detail_pairs": 2,
+      "source_faces": 47,
+      "hypothesis_faces": 44,
+      "removed_unique_source_faces": [
+        45
+      ],
+      "hypothesis_sha256": "f53a0da827efe4f8e4e208c4dd5b6381aa30583d0eb3a6e61a4ec771ffa4a772"
+    },
+    {
+      "fid": 2741,
+      "views": [
+        {
+          "angle": "N",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 15.76971091465969
+        },
+        {
+          "angle": "NE",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 15.76971091465969
+        },
+        {
+          "angle": "E",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 15.76971091465969
+        },
+        {
+          "angle": "SE",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 15.76971091465969
+        },
+        {
+          "angle": "S",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 15.76971091465969
+        },
+        {
+          "angle": "SW",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 15.76971091465969
+        },
+        {
+          "angle": "W",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 15.76971091465969
+        },
+        {
+          "angle": "NW",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 15.76971091465969
+        },
+        {
+          "angle": "Oben",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 15.76971091465969
+        },
+        {
+          "angle": "Unten",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 15.76971091465969
+        }
+      ],
+      "detail_pairs": 2,
+      "source_faces": 79,
+      "hypothesis_faces": 76,
+      "removed_unique_source_faces": [
+        76
+      ],
+      "hypothesis_sha256": "3e0f95f6731c9f9039d6d220d2f456aec6e5894a37f0954e5ac0777bf7188caf"
+    },
+    {
+      "fid": 3124,
+      "views": [
+        {
+          "angle": "N",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 13.103307565537287
+        },
+        {
+          "angle": "NE",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 13.103307565537287
+        },
+        {
+          "angle": "E",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 13.103307565537287
+        },
+        {
+          "angle": "SE",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 13.103307565537287
+        },
+        {
+          "angle": "S",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 13.103307565537287
+        },
+        {
+          "angle": "SW",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 13.103307565537287
+        },
+        {
+          "angle": "W",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 13.103307565537287
+        },
+        {
+          "angle": "NW",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 13.103307565537287
+        },
+        {
+          "angle": "Oben",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 13.103307565537287
+        },
+        {
+          "angle": "Unten",
+          "silhouette_changed_pixels": 0,
+          "rgb_changed_pixels": 0,
+          "pixels_per_meter": 13.103307565537287
+        }
+      ],
+      "detail_pairs": 2,
+      "source_faces": 153,
+      "hypothesis_faces": 150,
+      "removed_unique_source_faces": [
+        152
+      ],
+      "hypothesis_sha256": "3165ee35dc9ff2d97aa5dae564aad046ff393ce80ff59e4cb8f25a1f81e0cc1f"
+    }
+  ],
+  "adopted": 0,
+  "limitation": "CPU raster comparison, not physical measurement; detail scale differs from overview; no exterior normal or semantic approval"
+}
