@@ -1,0 +1,81 @@
+name: ZUG3D Pilot Geometry Extraction
+on:
+  push:
+    branches: [work/zug3d]
+    paths: [.github/workflows/zug3d-pilot-extraction.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extract:
+    if: github.ref == 'refs/heads/work/zug3d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50699193495
+          name: zug3d-pilot-source-d7a9c6267fcae66776fe95ad7a69804e28eda4df
+          path: input
+      - run: sudo apt-get update && sudo apt-get install -y python3-gdal
+      - name: Extract lossless OGR geometry records
+        run: |
+          mkdir -p artifacts/extraction
+          /usr/bin/python3 - <<'PY'
+          import hashlib, json, zipfile, gzip, os, math
+          from pathlib import Path
+          from osgeo import ogr, gdal
+          p = Path('input/source.zip')
+          with p.open('rb') as f:
+              assert hashlib.file_digest(f,'sha256').hexdigest() == '5a4b3bf464d42bfb05da633315be3159b22c5b6c2f57a74a332b7d2851310b3c'
+          with zipfile.ZipFile(p) as z:
+              assert sum(i.file_size for i in z.infolist()) <= 1073741824
+              assert all(not Path(i.filename).is_absolute() and '..' not in Path(i.filename).parts for i in z.infolist())
+              z.extractall('input/extracted')
+          paths = list(Path('input/extracted').rglob('*.gdb'))
+          assert len(paths) == 1
+          ds = ogr.Open(str(paths[0]),0)
+          assert ds is not None
+          layer = ds.GetLayerByName('Building_solid')
+          assert layer is not None and layer.GetSpatialRef().GetAuthorityCode(None) == '2056'
+          count, triangles, issues = 0, 0, []
+          def inspect(g):
+              if g.GetGeometryName() == 'TRIANGLE':
+                  ring = g.GetGeometryRef(0)
+                  if ring is None or ring.GetPointCount() != 4:
+                      raise ValueError('Unexpected triangle ring')
+                  pts = [ring.GetPoint(i) for i in range(4)]
+                  if pts[0] != pts[-1] or not all(math.isfinite(v) for p in pts for v in p):
+                      raise ValueError('Invalid triangle coordinates')
+                  return 1
+              if g.GetGeometryName() != 'TIN':
+                  raise ValueError('Unexpected geometry: '+g.GetGeometryName())
+              return sum(inspect(g.GetGeometryRef(i)) for i in range(g.GetGeometryCount()))
+          with gzip.open('artifacts/extraction/buildings.jsonl.gz','wt',encoding='utf-8') as out:
+              for f in layer:
+                  g = f.GetGeometryRef()
+                  try:
+                      assert g is not None and not g.IsEmpty() and g.Is3D()
+                      wkb = bytes(g.ExportToIsoWkb())
+                      clone = ogr.CreateGeometryFromWkb(wkb)
+                      assert bytes(clone.ExportToIsoWkb()) == wkb
+                      n = inspect(g)
+                      assert n > 0
+                      out.write(json.dumps(dict(fid=f.GetFID(),wkb_hex=wkb.hex(),triangles=n))+'\n')
+                      count += 1
+                      triangles += n
+                  except Exception as e:
+                      issues.append(dict(fid=f.GetFID(),error=str(e)))
+          report = dict(commit=os.environ['GITHUB_SHA'],gdal=gdal.VersionInfo(),source_sha256='5a4b3bf464d42bfb05da633315be3159b22c5b6c2f57a74a332b7d2851310b3c',layer='Building_solid',crs='EPSG:2056',expected=layer.GetFeatureCount(),extracted=count,triangles=triangles,issues=issues,format='gzip JSONL ISO WKB hex; no coordinate transform')
+          Path('artifacts/extraction/report.json').write_text(json.dumps(report,indent=2))
+          assert count == layer.GetFeatureCount() == 3459 and not issues
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zug3d-pilot-extraction-${{ github.sha }}
+          path: artifacts/extraction/
+          retention-days: 7
+          if-no-files-found: error
