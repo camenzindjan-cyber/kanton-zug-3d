@@ -4,12 +4,12 @@ from pathlib import Path
 root,out=map(Path,sys.argv[1:3])
 manifest=Path(sys.argv[3]) if len(sys.argv)>3 else Path(__file__).resolve().parents[1]/'docs/v9.8-diagnosis-files.json'
 expected=json.loads(manifest.read_text())
-expected.update({'index.html':'5db23a126ac71a826f44f5915f91a74285a6ad84406707b5ecef24af6bedb9fd','map-touch.mjs':'0250ad10fda15ecbff04b4ac74823100b180ef08ce7616ce61f60e60f3228b67','v8-streaming.mjs':'eb4d556b73b501ea0600c5ed92c231ea245d5c48683e82e5a600716b4ab1336a','terrain/overview-centers.bin':'cc1246616fb4d0f0ce2e14fbbdf0f902ec0b38d2c0918671feb71e9311d6d415','v9-building-overlay.mjs':'321eafda59e23750b5d3a717aad76d2237714e97fa44c8ddabde86154f0f48cd'})
+expected.update({'index.html':'5e76241afb1e480bae5073a092dcb9af9e51343636865b1c3ca495ef11550580','map-touch.mjs':'0250ad10fda15ecbff04b4ac74823100b180ef08ce7616ce61f60e60f3228b67','v8-streaming.mjs':'eb4d556b73b501ea0600c5ed92c231ea245d5c48683e82e5a600716b4ab1336a','terrain/overview-centers.bin':'cc1246616fb4d0f0ce2e14fbbdf0f902ec0b38d2c0918671feb71e9311d6d415','v9-building-overlay.mjs':'321eafda59e23750b5d3a717aad76d2237714e97fa44c8ddabde86154f0f48cd'})
 def sha(b):return hashlib.sha256(b).hexdigest()
 actual={p.relative_to(root).as_posix():sha(p.read_bytes()) for p in root.rglob('*') if p.is_file()}
 assert actual==expected
 changelog=b"""ZUG3D V9.11-PROFIL | 2026-12-21
-Test build, not a production release. Original geometry remains active on every start.
+Corrected startup status initialization; fatal startup diagnostics. Test build, not a production release. Original geometry remains active on every start.
 Five exact-support repair variants (FID 1135, 1179, 1519, 1830, 3135) can be activated together or separately and reset.
 Six FIDs (129, 1727, 1871, 2741, 3124, 3313) cannot be activated in this profile.
 Original measurement files unchanged. 2500 native center points refine unsplit overview cells; fine-grid cells unchanged. Missing or corrupt center data falls back to old terrain. Physical Android test deferred.

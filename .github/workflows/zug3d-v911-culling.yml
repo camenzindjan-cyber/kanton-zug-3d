@@ -2,7 +2,7 @@ name: ZUG3D V9.11 Spatial Building Culling QA
 on:
   push:
     branches: [work/zug3d-v9]
-    paths: ['tools/build-v911.py', 'tools/test-v911-profile.mjs', 'tools/test-v911-culling.cjs', 'tools/package-v911.py', 'tools/v911-culling-study.mjs', '.github/workflows/zug3d-v911-culling.yml']
+    paths: ['tools/build-v911.py', 'tools/test-v911-profile.mjs', 'tools/test-v911-startup.cjs', 'tools/test-v911-culling.cjs', 'tools/package-v911.py', 'tools/v911-culling-study.mjs', '.github/workflows/zug3d-v911-culling.yml']
 permissions:
   contents: read
   actions: read
@@ -32,6 +32,7 @@ jobs:
           node tools/v911-culling-study.mjs baseline-extracted v911-culling-study.json
           node tools/test-v910-fans.mjs mobile-extracted
           node tools/test-v911-profile.mjs mobile-extracted
+          node tools/test-v911-startup.cjs mobile-extracted
           node --check mobile-extracted/map-touch.mjs
           node --check mobile-extracted/v8-streaming.mjs
           node --check mobile-extracted/v9-building-overlay.mjs
@@ -59,6 +60,7 @@ jobs:
             sleep 1
           done
           set -o pipefail
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v911-startup.cjs mobile-extracted --browser | tee startup-browser.log
           NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v910-browser.cjs | tee profile-browser.log
           NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v911-culling.cjs | tee culling-browser.log
           NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v9102-sharp.cjs | tee motion-browser.log
@@ -77,6 +79,7 @@ jobs:
           path: |
             v910-profile-report.json
             profile-browser.log
+            startup-browser.log
             v9101-camera-stream-report.json
             v9102-sharp-report.json
             v911-culling-report.json
