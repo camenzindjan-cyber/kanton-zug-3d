@@ -1,0 +1,44 @@
+name: ZUG3D V8 Isolated Mesh Repair Candidates
+on:
+  push:
+    branches: [work/zug3d-v8]
+    paths: ['.github/workflows/zug3d-v8-repair-candidates.yml', 'tools/v8-mesh-repair-candidates.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Download pinned source and proven audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for pair in '17395422963 pilot.zip' '17402818189 audit.zip'; do
+            read -r id file <<< "$pair"
+            curl --fail --silent --show-error --location --retry 2 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/$id/zip" -o "$file"
+          done
+          echo '8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29  pilot.zip' | sha256sum -c -
+          echo 'bb4d82fa13a1fe66871b78217900f8bdf097d413e0d19567b6212f03597be380  audit.zip' | sha256sum -c -
+          unzip -p audit.zip result.json > audit.json
+          echo '8447e0282eb64e1dce7aaa3077c628e788d35136908ffb652e7308ef45f1dfc6  audit.json' | sha256sum -c -
+      - name: Reproduce isolated candidates
+        run: |
+          python tools/v8-mesh-repair-candidates.py pilot.zip audit.json repair-report
+          echo '9aefb717e388f9ce5c5496b8b2b9fb219caaed355f8149fd265a7e4ecd992b80  repair-report/result.json' | sha256sum -c -
+          echo '0deb565cec2524b5849d43399f8f7fb5ab622ca148c303bdbd52dd47c6e4ba52  repair-report/candidate-meshes.json' | sha256sum -c -
+          echo '8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29  pilot.zip' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v8-isolated-repair-candidates
+          path: repair-report/
+          retention-days: 30

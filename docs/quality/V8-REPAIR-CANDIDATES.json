@@ -1,0 +1,1181 @@
+{
+  "source_zip_sha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+  "audit_sha256": "8447e0282eb64e1dce7aaa3077c628e788d35136908ffb652e7308ef45f1dfc6",
+  "selftests": 3,
+  "scope": "isolated diagnosis only; no approval, no release; vertex IDs are first-appearance order of original WKB triangles",
+  "candidate_policy": "no new vertices, no coordinate shifts; exact duplicate and zero-area omission; only complete existing edge-chain subdivision; no orientation guesses",
+  "summary": {
+    "investigated": 11,
+    "trials": 24,
+    "passing_candidates": [
+      1135,
+      1179,
+      1519,
+      1830,
+      3135
+    ],
+    "blocked": [
+      129,
+      1727,
+      1871,
+      2741,
+      3124,
+      3313
+    ]
+  },
+  "features": [
+    {
+      "fid": 129,
+      "before": {
+        "faces": 136,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 1,
+          "orientation_conflicts": 2
+        },
+        "vertex_links": 2,
+        "pairs": 1,
+        "pair_types": {
+          "duplicate": 1
+        }
+      },
+      "duplicate_groups": [
+        [
+          43,
+          135
+        ]
+      ],
+      "trials": [
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            43
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            135
+          ],
+          "splits": [],
+          "after": {
+            "faces": 135,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "6291eabb1234784dc54b933117dee447c918fbef4b04901ecfb1a2e2f9bc5eee"
+        },
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            135
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            43
+          ],
+          "splits": [],
+          "after": {
+            "faces": 135,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "553ef3850708cb1f9689698a055cd646ea4ef6a0e28537ad616ab96fb885fcd9"
+        }
+      ],
+      "status": "blocked_no_surface_preserving_candidate",
+      "selected_trial": null,
+      "source_wkb_sha256": "890ea86d8902674acffe58974356bec9d2baf596c08d85541dcc00b42012a7d5",
+      "original_mesh_sha256": "27fb385755a2200fbd24ebc39514dca64a47fbd93449b492bbf4ed4a1b028fac"
+    },
+    {
+      "fid": 1135,
+      "before": {
+        "faces": 40,
+        "degenerate": 2,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "duplicate_groups": [],
+      "trials": [
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [],
+          "removed_degenerate_face_ids": [
+            15,
+            29
+          ],
+          "removed_duplicate_face_ids": [],
+          "splits": [],
+          "after": {
+            "faces": 38,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": true,
+          "candidate_mesh_sha256": "d170b770e5866a4d6e7af3f1c5d70bc9519db35ff717e890e9901c141b06c69f"
+        }
+      ],
+      "status": "candidate_passes_listed_checks",
+      "selected_trial": {
+        "method": "drop_zero_area_and_duplicates",
+        "kept_duplicate_face_ids": [],
+        "removed_degenerate_face_ids": [
+          15,
+          29
+        ],
+        "removed_duplicate_face_ids": [],
+        "splits": [],
+        "after": {
+          "faces": 38,
+          "degenerate": 0,
+          "edges": {
+            "open": 0,
+            "overfull": 0,
+            "orientation_conflicts": 0
+          },
+          "vertex_links": 0,
+          "pairs": 0,
+          "pair_types": {}
+        },
+        "passes": true,
+        "candidate_mesh_sha256": "d170b770e5866a4d6e7af3f1c5d70bc9519db35ff717e890e9901c141b06c69f"
+      },
+      "source_wkb_sha256": "d902479f6350868c3d216288e4b18ad8c9b6a5742363d7c0946b1ec9ac4ce944",
+      "original_mesh_sha256": "5510a6977b4586a1cd0a0c7d9f81b6dc423726ebfb223e449aa4093990dc1821"
+    },
+    {
+      "fid": 1179,
+      "before": {
+        "faces": 84,
+        "degenerate": 9,
+        "edges": {
+          "open": 3,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 3,
+        "pair_types": {
+          "unshared_point": 1,
+          "noncoplanar_edge_contact": 2
+        }
+      },
+      "duplicate_groups": [],
+      "trials": [
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [],
+          "removed_degenerate_face_ids": [
+            11,
+            12,
+            20,
+            21,
+            22,
+            45,
+            46,
+            48,
+            78
+          ],
+          "removed_duplicate_face_ids": [],
+          "splits": [],
+          "after": {
+            "faces": 75,
+            "degenerate": 0,
+            "edges": {
+              "open": 3,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 3,
+            "pair_types": {
+              "unshared_point": 1,
+              "noncoplanar_edge_contact": 2
+            }
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "121e050ce596d3ffeabcfe912a65661d1807720b3fd5f749face099dcf547012"
+        },
+        {
+          "method": "exact_edge_partition",
+          "kept_duplicate_face_ids": [],
+          "removed_degenerate_face_ids": [
+            11,
+            12,
+            20,
+            21,
+            22,
+            45,
+            46,
+            48,
+            78
+          ],
+          "removed_duplicate_face_ids": [],
+          "splits": [
+            {
+              "original_face": 18,
+              "edge_chain_vertex_ids": [
+                7,
+                19,
+                18
+              ],
+              "children_vertex_ids": [
+                [
+                  7,
+                  19,
+                  13
+                ],
+                [
+                  19,
+                  18,
+                  13
+                ]
+              ]
+            }
+          ],
+          "after": {
+            "faces": 76,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": true,
+          "candidate_mesh_sha256": "a00ab365d1085969e9a0258796ff361c5fceb591d8ac96685b46849fbf625eae"
+        }
+      ],
+      "status": "candidate_passes_listed_checks",
+      "selected_trial": {
+        "method": "exact_edge_partition",
+        "kept_duplicate_face_ids": [],
+        "removed_degenerate_face_ids": [
+          11,
+          12,
+          20,
+          21,
+          22,
+          45,
+          46,
+          48,
+          78
+        ],
+        "removed_duplicate_face_ids": [],
+        "splits": [
+          {
+            "original_face": 18,
+            "edge_chain_vertex_ids": [
+              7,
+              19,
+              18
+            ],
+            "children_vertex_ids": [
+              [
+                7,
+                19,
+                13
+              ],
+              [
+                19,
+                18,
+                13
+              ]
+            ]
+          }
+        ],
+        "after": {
+          "faces": 76,
+          "degenerate": 0,
+          "edges": {
+            "open": 0,
+            "overfull": 0,
+            "orientation_conflicts": 0
+          },
+          "vertex_links": 0,
+          "pairs": 0,
+          "pair_types": {}
+        },
+        "passes": true,
+        "candidate_mesh_sha256": "a00ab365d1085969e9a0258796ff361c5fceb591d8ac96685b46849fbf625eae"
+      },
+      "source_wkb_sha256": "5e549c5de908ddfd5945af1ec0ac2c3400c6ac502c0355bf6b8ceaa3c4955643",
+      "original_mesh_sha256": "9a90dcff2f346ca06f0281cec1c9700fc1b4c0b1673fbf977a006a3db33a079f"
+    },
+    {
+      "fid": 1519,
+      "before": {
+        "faces": 84,
+        "degenerate": 8,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "duplicate_groups": [],
+      "trials": [
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [],
+          "removed_degenerate_face_ids": [
+            31,
+            32,
+            48,
+            49,
+            59,
+            60,
+            62,
+            82
+          ],
+          "removed_duplicate_face_ids": [],
+          "splits": [],
+          "after": {
+            "faces": 76,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": true,
+          "candidate_mesh_sha256": "a4d86495ee81f804c2ef092ff28f5be70ce8f635a1f46bb79a97e61c20ce860c"
+        }
+      ],
+      "status": "candidate_passes_listed_checks",
+      "selected_trial": {
+        "method": "drop_zero_area_and_duplicates",
+        "kept_duplicate_face_ids": [],
+        "removed_degenerate_face_ids": [
+          31,
+          32,
+          48,
+          49,
+          59,
+          60,
+          62,
+          82
+        ],
+        "removed_duplicate_face_ids": [],
+        "splits": [],
+        "after": {
+          "faces": 76,
+          "degenerate": 0,
+          "edges": {
+            "open": 0,
+            "overfull": 0,
+            "orientation_conflicts": 0
+          },
+          "vertex_links": 0,
+          "pairs": 0,
+          "pair_types": {}
+        },
+        "passes": true,
+        "candidate_mesh_sha256": "a4d86495ee81f804c2ef092ff28f5be70ce8f635a1f46bb79a97e61c20ce860c"
+      },
+      "source_wkb_sha256": "eb046cc144e3f9625acf6c40333746ddfe911a8f1f5c8cef6b70055b1b90ff52",
+      "original_mesh_sha256": "21cdb361548c2b2429d915606340b51b021112d108f5f63202d3fd2b9cc75bde"
+    },
+    {
+      "fid": 1727,
+      "before": {
+        "faces": 480,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 4,
+        "pair_types": {
+          "noncoplanar_crossing": 4
+        }
+      },
+      "duplicate_groups": [],
+      "trials": [
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [],
+          "splits": [],
+          "after": {
+            "faces": 480,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 4,
+            "pair_types": {
+              "noncoplanar_crossing": 4
+            }
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "5b455e15716a0ef184d65c6caf6a52518e526421d4cbd41f470bbaa47331df73"
+        }
+      ],
+      "status": "blocked_no_surface_preserving_candidate",
+      "selected_trial": null,
+      "source_wkb_sha256": "2cc5c3e881f40269495af3dfd0bb20bd8d7e52d48d474151ed511c886363ea9b",
+      "original_mesh_sha256": "5b455e15716a0ef184d65c6caf6a52518e526421d4cbd41f470bbaa47331df73"
+    },
+    {
+      "fid": 1830,
+      "before": {
+        "faces": 350,
+        "degenerate": 1,
+        "edges": {
+          "open": 3,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 3,
+        "pair_types": {
+          "noncoplanar_edge_contact": 2,
+          "unshared_point": 1
+        }
+      },
+      "duplicate_groups": [],
+      "trials": [
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [],
+          "removed_degenerate_face_ids": [
+            243
+          ],
+          "removed_duplicate_face_ids": [],
+          "splits": [],
+          "after": {
+            "faces": 349,
+            "degenerate": 0,
+            "edges": {
+              "open": 3,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 3,
+            "pair_types": {
+              "noncoplanar_edge_contact": 2,
+              "unshared_point": 1
+            }
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "8e81ef396dbe1f7ad4267ffeda8c2adc99603d796ba9c3a7178059d4f8031f61"
+        },
+        {
+          "method": "exact_edge_partition",
+          "kept_duplicate_face_ids": [],
+          "removed_degenerate_face_ids": [
+            243
+          ],
+          "removed_duplicate_face_ids": [],
+          "splits": [
+            {
+              "original_face": 242,
+              "edge_chain_vertex_ids": [
+                167,
+                169,
+                15
+              ],
+              "children_vertex_ids": [
+                [
+                  167,
+                  169,
+                  168
+                ],
+                [
+                  169,
+                  15,
+                  168
+                ]
+              ]
+            }
+          ],
+          "after": {
+            "faces": 350,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": true,
+          "candidate_mesh_sha256": "bac42ac23d391fb6015412fa3df7f008e95b9e2ad1eb8fccb0cacfe11e7d0f9b"
+        }
+      ],
+      "status": "candidate_passes_listed_checks",
+      "selected_trial": {
+        "method": "exact_edge_partition",
+        "kept_duplicate_face_ids": [],
+        "removed_degenerate_face_ids": [
+          243
+        ],
+        "removed_duplicate_face_ids": [],
+        "splits": [
+          {
+            "original_face": 242,
+            "edge_chain_vertex_ids": [
+              167,
+              169,
+              15
+            ],
+            "children_vertex_ids": [
+              [
+                167,
+                169,
+                168
+              ],
+              [
+                169,
+                15,
+                168
+              ]
+            ]
+          }
+        ],
+        "after": {
+          "faces": 350,
+          "degenerate": 0,
+          "edges": {
+            "open": 0,
+            "overfull": 0,
+            "orientation_conflicts": 0
+          },
+          "vertex_links": 0,
+          "pairs": 0,
+          "pair_types": {}
+        },
+        "passes": true,
+        "candidate_mesh_sha256": "bac42ac23d391fb6015412fa3df7f008e95b9e2ad1eb8fccb0cacfe11e7d0f9b"
+      },
+      "source_wkb_sha256": "bf16a76235ad5821a5f983084c19e7d7619af160d726bd71e5e5f46bc5fccc76",
+      "original_mesh_sha256": "fb1f20acc3037ca3997eefbc4ae62c6a43878f17d9c37b61698c9c7502dfc4ae"
+    },
+    {
+      "fid": 1871,
+      "before": {
+        "faces": 47,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 3,
+          "orientation_conflicts": 2
+        },
+        "vertex_links": 3,
+        "pairs": 2,
+        "pair_types": {
+          "duplicate": 2
+        }
+      },
+      "duplicate_groups": [
+        [
+          15,
+          45
+        ],
+        [
+          22,
+          46
+        ]
+      ],
+      "trials": [
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            15,
+            22
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            45,
+            46
+          ],
+          "splits": [],
+          "after": {
+            "faces": 45,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "60659d05a7ae0608910a804ae5577464b7ad8bd6d49a6874dcded0ea5adac851"
+        },
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            15,
+            46
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            22,
+            45
+          ],
+          "splits": [],
+          "after": {
+            "faces": 45,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "d83e907770bd1d0733ea0798f704c5ebb2b94adc039d006e40e2be8ce0952b89"
+        },
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            45,
+            22
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            15,
+            46
+          ],
+          "splits": [],
+          "after": {
+            "faces": 45,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "188d3f4590db21d626e6e24bf2a3a84bb4da8cf17bc64e5332324c3407040074"
+        },
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            45,
+            46
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            15,
+            22
+          ],
+          "splits": [],
+          "after": {
+            "faces": 45,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "3d7cd61ce8d53b013ea7fcfb63a22bbb0d5228063e090d7362529f5ff8788782"
+        }
+      ],
+      "status": "blocked_no_surface_preserving_candidate",
+      "selected_trial": null,
+      "source_wkb_sha256": "e5ae5f2cba3c5a083e1f1821e59deeeca7572e9aba6ee17c87769d52842e507d",
+      "original_mesh_sha256": "189e012f1c14fe964dba508a8104a505d4e70d9f40fb46c1e097d5e00038c189"
+    },
+    {
+      "fid": 2741,
+      "before": {
+        "faces": 79,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 4,
+          "orientation_conflicts": 5
+        },
+        "vertex_links": 4,
+        "pairs": 2,
+        "pair_types": {
+          "duplicate": 2
+        }
+      },
+      "duplicate_groups": [
+        [
+          20,
+          76
+        ],
+        [
+          75,
+          77
+        ]
+      ],
+      "trials": [
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            20,
+            75
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            76,
+            77
+          ],
+          "splits": [],
+          "after": {
+            "faces": 77,
+            "degenerate": 0,
+            "edges": {
+              "open": 1,
+              "overfull": 2,
+              "orientation_conflicts": 5
+            },
+            "vertex_links": 3,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "55cbfe144f038d10ef163a70b44da393e025ae599a634b80298761ff9c87a73a"
+        },
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            20,
+            77
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            75,
+            76
+          ],
+          "splits": [],
+          "after": {
+            "faces": 77,
+            "degenerate": 0,
+            "edges": {
+              "open": 1,
+              "overfull": 2,
+              "orientation_conflicts": 5
+            },
+            "vertex_links": 3,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "7d1ffe59da1a5d9637c251442067eb34be8c513fc2ef986d535e9919e89c979a"
+        },
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            76,
+            75
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            20,
+            77
+          ],
+          "splits": [],
+          "after": {
+            "faces": 77,
+            "degenerate": 0,
+            "edges": {
+              "open": 1,
+              "overfull": 2,
+              "orientation_conflicts": 5
+            },
+            "vertex_links": 3,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "fdd03b40da0635a175ecc05555cf10a86970646b314d29a577dea124d8dc57c2"
+        },
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            76,
+            77
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            20,
+            75
+          ],
+          "splits": [],
+          "after": {
+            "faces": 77,
+            "degenerate": 0,
+            "edges": {
+              "open": 1,
+              "overfull": 2,
+              "orientation_conflicts": 5
+            },
+            "vertex_links": 3,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "f604cb28229ffa920ed58acc6d4388151d000561db1476b638541479fee92e31"
+        }
+      ],
+      "status": "blocked_no_surface_preserving_candidate",
+      "selected_trial": null,
+      "source_wkb_sha256": "4167d2baf3de334daa8c202da36c57b92f3c63eea6c2268ad3c4ce606cc27d0a",
+      "original_mesh_sha256": "346be97c9ba6ab4a57b66dcd7ac9593008cd8fd8518985d18c3b12d363d7786a"
+    },
+    {
+      "fid": 3124,
+      "before": {
+        "faces": 153,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 3,
+          "orientation_conflicts": 2
+        },
+        "vertex_links": 3,
+        "pairs": 2,
+        "pair_types": {
+          "duplicate": 2
+        }
+      },
+      "duplicate_groups": [
+        [
+          110,
+          152
+        ],
+        [
+          148,
+          151
+        ]
+      ],
+      "trials": [
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            110,
+            148
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            151,
+            152
+          ],
+          "splits": [],
+          "after": {
+            "faces": 151,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "dccd8fe7455c55ab013a2269c00ecc9cb67eb8777fae673fab66e251e446d27f"
+        },
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            110,
+            151
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            148,
+            152
+          ],
+          "splits": [],
+          "after": {
+            "faces": 151,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "b0a4a6c853e32a890b9198b6090c9c60411ecba543e30cb80932eb0b6a134981"
+        },
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            152,
+            148
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            110,
+            151
+          ],
+          "splits": [],
+          "after": {
+            "faces": 151,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "7913a3085084a446062a18860e6efb1e1474ed1eab5e50d3729d7605328cf9ea"
+        },
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            152,
+            151
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            110,
+            148
+          ],
+          "splits": [],
+          "after": {
+            "faces": 151,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "6078eb5d541c53a7326dae1be8a6a43afa506740d46db97a7944ee4ca0eab036"
+        }
+      ],
+      "status": "blocked_no_surface_preserving_candidate",
+      "selected_trial": null,
+      "source_wkb_sha256": "9d41b6aaf8608597a46bc49f03963580a74309bfbc428dfbd6cfd6b86aa3f43e",
+      "original_mesh_sha256": "0b70f35c9b07b860e69a34a8f78c4a3af644bf23f4b94440596e27aa57045a9e"
+    },
+    {
+      "fid": 3135,
+      "before": {
+        "faces": 91,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 3,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 3,
+        "pairs": 1,
+        "pair_types": {
+          "duplicate": 1
+        }
+      },
+      "duplicate_groups": [
+        [
+          87,
+          90
+        ]
+      ],
+      "trials": [
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            87
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            90
+          ],
+          "splits": [],
+          "after": {
+            "faces": 90,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": true,
+          "candidate_mesh_sha256": "fad8548ae4c03a0e672e08b27793ec8f44b0a31fc24a2fd4f3356823fa1869dd"
+        },
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [
+            90
+          ],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [
+            87
+          ],
+          "splits": [],
+          "after": {
+            "faces": 90,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "passes": true,
+          "candidate_mesh_sha256": "77f30e05805e9f07051276a58b60e665b21b920139e483f8529155c03c142904"
+        }
+      ],
+      "status": "candidate_passes_listed_checks",
+      "selected_trial": {
+        "method": "drop_zero_area_and_duplicates",
+        "kept_duplicate_face_ids": [
+          87
+        ],
+        "removed_degenerate_face_ids": [],
+        "removed_duplicate_face_ids": [
+          90
+        ],
+        "splits": [],
+        "after": {
+          "faces": 90,
+          "degenerate": 0,
+          "edges": {
+            "open": 0,
+            "overfull": 0,
+            "orientation_conflicts": 0
+          },
+          "vertex_links": 0,
+          "pairs": 0,
+          "pair_types": {}
+        },
+        "passes": true,
+        "candidate_mesh_sha256": "fad8548ae4c03a0e672e08b27793ec8f44b0a31fc24a2fd4f3356823fa1869dd"
+      },
+      "source_wkb_sha256": "91bb19da6ea7550abe10d67f69f96a17b41d879cd9514ee0f71583b8d235b40e",
+      "original_mesh_sha256": "7708d54e77d8116b2a79b66608782f483f981e683a17482adc329a924bcc3887"
+    },
+    {
+      "fid": 3313,
+      "before": {
+        "faces": 70,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 5,
+        "pair_types": {
+          "noncoplanar_edge_contact": 2,
+          "noncoplanar_crossing": 2,
+          "coplanar_area": 1
+        }
+      },
+      "duplicate_groups": [],
+      "trials": [
+        {
+          "method": "drop_zero_area_and_duplicates",
+          "kept_duplicate_face_ids": [],
+          "removed_degenerate_face_ids": [],
+          "removed_duplicate_face_ids": [],
+          "splits": [],
+          "after": {
+            "faces": 70,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 5,
+            "pair_types": {
+              "noncoplanar_edge_contact": 2,
+              "noncoplanar_crossing": 2,
+              "coplanar_area": 1
+            }
+          },
+          "passes": false,
+          "candidate_mesh_sha256": "199c3a2a9de58444170d6c45a9b5d65f652ae75adecf9f96aa99c86cca68a1f8"
+        }
+      ],
+      "status": "blocked_no_surface_preserving_candidate",
+      "selected_trial": null,
+      "source_wkb_sha256": "093d2ccd538e4b0679b8b310d8e71dca688183534e564bdaeccf3ce8a9dc0330",
+      "original_mesh_sha256": "199c3a2a9de58444170d6c45a9b5d65f652ae75adecf9f96aa99c86cca68a1f8"
+    }
+  ]
+}
