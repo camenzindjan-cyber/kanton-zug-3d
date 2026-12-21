@@ -1,0 +1,43 @@
+name: ZUG3D V9.7.1 Mobile Regression
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths: ['mobile/**', 'docs/v9-mobile-files.json', 'tools/v9-rebuild-mobile.py', 'tools/v9-test-extracted-package.cjs', '.github/workflows/zug3d-v9-mobile.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct verified mobile package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/17456525396/zip" -o base.zip
+          python tools/v9-rebuild-mobile.py base.zip mobile-extracted
+          node --check mobile-extracted/map-touch.mjs
+          node --check mobile-extracted/v8-streaming.mjs
+          node --check mobile-extracted/v9-building-overlay.mjs
+      - name: Browser tests with mobile profiles
+        run: |
+          npm install --prefix /tmp/v9-mobile playwright@1.56.1
+          /tmp/v9-mobile/node_modules/.bin/playwright install --with-deps chromium webkit
+          python -m http.server 8770 --bind 127.0.0.1 --directory mobile-extracted >/tmp/v9-mobile-http.log 2>&1 &
+          for i in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8770/index.html -o /dev/null; then break; fi
+            sleep 1
+          done
+          set -o pipefail
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/v9-test-extracted-package.cjs | tee mobile-browser.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v9-mobile-browser-log
+          path: |
+            mobile-browser.log
+            /tmp/v9-mobile-http.log
