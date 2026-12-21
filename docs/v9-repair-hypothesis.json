@@ -1,0 +1,526 @@
+{
+  "scope": "bounded fault-face omission and winding repair hypotheses only; no source changes or adoption; not a global search",
+  "source_zip_sha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+  "diagnosis_sha256": "c09bc5cb108045a8dd319382b24b152a53a60318569dd309143680bbee51bc5d",
+  "selftests": 40,
+  "subsets_tested": 32912,
+  "strict_hypothesis_buildings": 4,
+  "adopted": 0,
+  "features": [
+    {
+      "fid": 129,
+      "source_faces": 136,
+      "affected_search_faces": [
+        42,
+        43,
+        115,
+        135
+      ],
+      "original_edge_components": [
+        136
+      ],
+      "original_intersections": [
+        {
+          "source_faces": [
+            43,
+            135
+          ],
+          "type": "duplicate",
+          "within_same_edge_component": true
+        }
+      ],
+      "bounded_subsets_tested": 16,
+      "strict_hypotheses": [
+        {
+          "source_duplicate_face_omissions": [
+            43
+          ],
+          "additional_source_face_omissions": [
+            135
+          ],
+          "unique_source_face_omissions": [
+            135
+          ],
+          "source_face_winding_flips": [],
+          "unique_source_triangle_area_removed_m2": 0.005334996481658412,
+          "unique_triangle_area_removed_percent": 0.0003556967342419216,
+          "support_distance_bound": {
+            "method": "maximum point-to-shared-retained-segment distance at triangle vertices; convex-distance upper bound on original-to-candidate Hausdorff distance; candidate-to-original is zero",
+            "per_removed_face": [
+              {
+                "shared_retained_edge_lv95": [
+                  [
+                    2681400.4679999985,
+                    1225020.9160000011,
+                    411.7020000000048
+                  ],
+                  [
+                    2681401.6939999983,
+                    1225022.6640000008,
+                    411.70209999999497
+                  ]
+                ],
+                "squared_upper_bound_m2_exact": "38740722065602616181597603217757029/1551204395037220851856985570511645835264",
+                "upper_bound_m_approx": 0.004997460178891022
+              }
+            ],
+            "maximum_upper_bound_m_approx": 0.004997460178891022
+          },
+          "new_vertices": 0,
+          "unused_original_vertices": 1,
+          "remaining_components": [
+            {
+              "faces": 134,
+              "signed_volume_m3": -2802.1427136976845,
+              "signed_volume_exact": "-83253231865875684431881128262895/29710560942849126597578981376"
+            }
+          ],
+          "strict_metrics": {
+            "faces": 134,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 0,
+            "intersection_counts": {}
+          },
+          "mesh_sha256_float64_le": "b29bfbf829882d22326d4f26fa47caa2fb1001bc89d9ed9e4af215afd8303ce8",
+          "surface_preserving_proven": false,
+          "adopted": false
+        }
+      ],
+      "approved": false,
+      "decision": "surface_change_requires_explicit_review",
+      "source_wkb_sha256": "890ea86d8902674acffe58974356bec9d2baf596c08d85541dcc00b42012a7d5"
+    },
+    {
+      "fid": 1727,
+      "source_faces": 480,
+      "affected_search_faces": [
+        199,
+        200,
+        201,
+        202,
+        217
+      ],
+      "original_edge_components": [
+        480
+      ],
+      "original_intersections": [
+        {
+          "source_faces": [
+            199,
+            217
+          ],
+          "type": "noncoplanar_crossing",
+          "within_same_edge_component": true
+        },
+        {
+          "source_faces": [
+            200,
+            217
+          ],
+          "type": "noncoplanar_crossing",
+          "within_same_edge_component": true
+        },
+        {
+          "source_faces": [
+            201,
+            217
+          ],
+          "type": "noncoplanar_crossing",
+          "within_same_edge_component": true
+        },
+        {
+          "source_faces": [
+            202,
+            217
+          ],
+          "type": "noncoplanar_crossing",
+          "within_same_edge_component": true
+        }
+      ],
+      "bounded_subsets_tested": 32,
+      "strict_hypotheses": [],
+      "approved": false,
+      "decision": "no_strict_hypothesis_in_bounded_search",
+      "source_wkb_sha256": "2cc5c3e881f40269495af3dfd0bb20bd8d7e52d48d474151ed511c886363ea9b"
+    },
+    {
+      "fid": 1871,
+      "source_faces": 47,
+      "affected_search_faces": [
+        15,
+        16,
+        22,
+        45,
+        46
+      ],
+      "original_edge_components": [
+        47
+      ],
+      "original_intersections": [
+        {
+          "source_faces": [
+            15,
+            45
+          ],
+          "type": "duplicate",
+          "within_same_edge_component": true
+        },
+        {
+          "source_faces": [
+            22,
+            46
+          ],
+          "type": "duplicate",
+          "within_same_edge_component": true
+        }
+      ],
+      "bounded_subsets_tested": 32,
+      "strict_hypotheses": [
+        {
+          "source_duplicate_face_omissions": [
+            15,
+            22
+          ],
+          "additional_source_face_omissions": [
+            45
+          ],
+          "unique_source_face_omissions": [
+            45
+          ],
+          "source_face_winding_flips": [],
+          "unique_source_triangle_area_removed_m2": 0.0010389321393375337,
+          "unique_triangle_area_removed_percent": 0.00020558597256328822,
+          "support_distance_bound": {
+            "method": "maximum point-to-shared-retained-segment distance at triangle vertices; convex-distance upper bound on original-to-candidate Hausdorff distance; candidate-to-original is zero",
+            "per_removed_face": [
+              {
+                "shared_retained_edge_lv95": [
+                  [
+                    2681421.7010000013,
+                    1225821.0610000007,
+                    429.0203000000038
+                  ],
+                  [
+                    2681422.219999999,
+                    1225821.0830000006,
+                    429.21630000000005
+                  ]
+                ],
+                "squared_upper_bound_m2_exact": "75557863756700649/4722366482869645213696",
+                "upper_bound_m_approx": 0.004000000000814907
+              }
+            ],
+            "maximum_upper_bound_m_approx": 0.004000000000814907
+          },
+          "new_vertices": 0,
+          "unused_original_vertices": 1,
+          "remaining_components": [
+            {
+              "faces": 44,
+              "signed_volume_m3": -688.1701611002542,
+              "signed_volume_exact": "-20445921510419402667642906803323/29710560942849126597578981376"
+            }
+          ],
+          "strict_metrics": {
+            "faces": 44,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 0,
+            "intersection_counts": {}
+          },
+          "mesh_sha256_float64_le": "f53a0da827efe4f8e4e208c4dd5b6381aa30583d0eb3a6e61a4ec771ffa4a772",
+          "surface_preserving_proven": false,
+          "adopted": false
+        }
+      ],
+      "approved": false,
+      "decision": "surface_change_requires_explicit_review",
+      "source_wkb_sha256": "e5ae5f2cba3c5a083e1f1821e59deeeca7572e9aba6ee17c87769d52842e507d"
+    },
+    {
+      "fid": 2741,
+      "source_faces": 79,
+      "affected_search_faces": [
+        5,
+        19,
+        20,
+        42,
+        43,
+        45,
+        46,
+        47,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "original_edge_components": [
+        79
+      ],
+      "original_intersections": [
+        {
+          "source_faces": [
+            20,
+            76
+          ],
+          "type": "duplicate",
+          "within_same_edge_component": true
+        },
+        {
+          "source_faces": [
+            75,
+            77
+          ],
+          "type": "duplicate",
+          "within_same_edge_component": true
+        }
+      ],
+      "bounded_subsets_tested": 32768,
+      "strict_hypotheses": [
+        {
+          "source_duplicate_face_omissions": [
+            20,
+            75
+          ],
+          "additional_source_face_omissions": [
+            76
+          ],
+          "unique_source_face_omissions": [
+            76
+          ],
+          "source_face_winding_flips": [
+            43,
+            46,
+            73,
+            77
+          ],
+          "unique_source_triangle_area_removed_m2": 0.002727464812503894,
+          "unique_triangle_area_removed_percent": 0.0005611776518782451,
+          "support_distance_bound": {
+            "method": "maximum point-to-shared-retained-segment distance at triangle vertices; convex-distance upper bound on original-to-candidate Hausdorff distance; candidate-to-original is zero",
+            "per_removed_face": [
+              {
+                "shared_retained_edge_lv95": [
+                  [
+                    2682267.5760000013,
+                    1226060.0890000015,
+                    429.55719999999565
+                  ],
+                  [
+                    2682267.5810000002,
+                    1226060.0899999999,
+                    430.62699999999313
+                  ]
+                ],
+                "squared_upper_bound_m2_exact": "316422801106746719710796072682093/12170390686907456552881710236616884224",
+                "upper_bound_m_approx": 0.00509896023914718
+              }
+            ],
+            "maximum_upper_bound_m_approx": 0.00509896023914718
+          },
+          "new_vertices": 0,
+          "unused_original_vertices": 0,
+          "remaining_components": [
+            {
+              "faces": 76,
+              "signed_volume_m3": -666.5000739425388,
+              "signed_volume_exact": "-6600697021761083488081612493053/9903520314283042199192993792"
+            }
+          ],
+          "strict_metrics": {
+            "faces": 76,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 0,
+            "intersection_counts": {}
+          },
+          "mesh_sha256_float64_le": "3e0f95f6731c9f9039d6d220d2f456aec6e5894a37f0954e5ac0777bf7188caf",
+          "surface_preserving_proven": false,
+          "adopted": false
+        }
+      ],
+      "approved": false,
+      "decision": "surface_change_requires_explicit_review",
+      "source_wkb_sha256": "4167d2baf3de334daa8c202da36c57b92f3c63eea6c2268ad3c4ce606cc27d0a"
+    },
+    {
+      "fid": 3124,
+      "source_faces": 153,
+      "affected_search_faces": [
+        110,
+        111,
+        148,
+        151,
+        152
+      ],
+      "original_edge_components": [
+        153
+      ],
+      "original_intersections": [
+        {
+          "source_faces": [
+            110,
+            152
+          ],
+          "type": "duplicate",
+          "within_same_edge_component": true
+        },
+        {
+          "source_faces": [
+            148,
+            151
+          ],
+          "type": "duplicate",
+          "within_same_edge_component": true
+        }
+      ],
+      "bounded_subsets_tested": 32,
+      "strict_hypotheses": [
+        {
+          "source_duplicate_face_omissions": [
+            110,
+            148
+          ],
+          "additional_source_face_omissions": [
+            152
+          ],
+          "unique_source_face_omissions": [
+            152
+          ],
+          "source_face_winding_flips": [],
+          "unique_source_triangle_area_removed_m2": 0.00010000001788139368,
+          "unique_triangle_area_removed_percent": 1.4475333967315651e-05,
+          "support_distance_bound": {
+            "method": "maximum point-to-shared-retained-segment distance at triangle vertices; convex-distance upper bound on original-to-candidate Hausdorff distance; candidate-to-original is zero",
+            "per_removed_face": [
+              {
+                "shared_retained_edge_lv95": [
+                  [
+                    2684616.403999999,
+                    1224127.1149999984,
+                    722.9609000000055
+                  ],
+                  [
+                    2684616.416000001,
+                    1224127.164999999,
+                    722.9609000000055
+                  ]
+                ],
+                "squared_upper_bound_m2_exact": "288230470641/18014398509481984",
+                "upper_bound_m_approx": 0.0040000006556510925
+              }
+            ],
+            "maximum_upper_bound_m_approx": 0.0040000006556510925
+          },
+          "new_vertices": 0,
+          "unused_original_vertices": 1,
+          "remaining_components": [
+            {
+              "faces": 150,
+              "signed_volume_m3": -1098.3771579428417,
+              "signed_volume_exact": "-32633401489294216826101040930669/29710560942849126597578981376"
+            }
+          ],
+          "strict_metrics": {
+            "faces": 150,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 0,
+            "intersection_counts": {}
+          },
+          "mesh_sha256_float64_le": "3165ee35dc9ff2d97aa5dae564aad046ff393ce80ff59e4cb8f25a1f81e0cc1f",
+          "surface_preserving_proven": false,
+          "adopted": false
+        }
+      ],
+      "approved": false,
+      "decision": "surface_change_requires_explicit_review",
+      "source_wkb_sha256": "9d41b6aaf8608597a46bc49f03963580a74309bfbc428dfbd6cfd6b86aa3f43e"
+    },
+    {
+      "fid": 3313,
+      "source_faces": 70,
+      "affected_search_faces": [
+        33,
+        46,
+        47,
+        68,
+        69
+      ],
+      "original_edge_components": [
+        70
+      ],
+      "original_intersections": [
+        {
+          "source_faces": [
+            33,
+            46
+          ],
+          "type": "noncoplanar_edge_contact",
+          "within_same_edge_component": true
+        },
+        {
+          "source_faces": [
+            33,
+            47
+          ],
+          "type": "noncoplanar_crossing",
+          "within_same_edge_component": true
+        },
+        {
+          "source_faces": [
+            46,
+            69
+          ],
+          "type": "coplanar_area",
+          "within_same_edge_component": true
+        },
+        {
+          "source_faces": [
+            47,
+            68
+          ],
+          "type": "noncoplanar_crossing",
+          "within_same_edge_component": true
+        },
+        {
+          "source_faces": [
+            47,
+            69
+          ],
+          "type": "noncoplanar_edge_contact",
+          "within_same_edge_component": true
+        }
+      ],
+      "bounded_subsets_tested": 32,
+      "strict_hypotheses": [],
+      "approved": false,
+      "decision": "no_strict_hypothesis_in_bounded_search",
+      "source_wkb_sha256": "093d2ccd538e4b0679b8b310d8e71dca688183534e564bdaeccf3ce8a9dc0330"
+    }
+  ]
+}
