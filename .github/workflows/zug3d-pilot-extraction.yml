@@ -41,6 +41,7 @@ jobs:
           layer = ds.GetLayerByName('Building_solid')
           assert layer is not None and layer.GetSpatialRef().GetAuthorityCode(None) == '2056'
           count, triangles, issues = 0, 0, []
+          polygon_features = 0
           def inspect(g):
               if g.GetGeometryName() == 'TRIANGLE':
                   ring = g.GetGeometryRef(0)
@@ -50,7 +51,16 @@ jobs:
                   if pts[0] != pts[-1] or not all(math.isfinite(v) for p in pts for v in p):
                       raise ValueError('Invalid triangle coordinates')
                   return 1
-              if g.GetGeometryName() != 'TIN':
+              if g.GetGeometryName() == 'POLYGON':
+                  if g.GetGeometryCount() == 0:
+                      raise ValueError('Empty polygon')
+                  for i in range(g.GetGeometryCount()):
+                      ring = g.GetGeometryRef(i)
+                      pts = [ring.GetPoint(j) for j in range(ring.GetPointCount())]
+                      if len(pts) < 4 or pts[0] != pts[-1] or not all(math.isfinite(v) for p in pts for v in p):
+                          raise ValueError('Invalid polygon ring')
+                  return 0
+              if g.GetGeometryName() not in ('TIN', 'MULTIPOLYGON'):
                   raise ValueError('Unexpected geometry: '+g.GetGeometryName())
               return sum(inspect(g.GetGeometryRef(i)) for i in range(g.GetGeometryCount()))
           with gzip.open('artifacts/extraction/buildings.jsonl.gz','wt',encoding='utf-8') as out:
@@ -62,13 +72,17 @@ jobs:
                       clone = ogr.CreateGeometryFromWkb(wkb)
                       assert bytes(clone.ExportToIsoWkb()) == wkb
                       n = inspect(g)
-                      assert n > 0
+                      if g.GetGeometryName() == 'MULTIPOLYGON':
+                          assert g.GetGeometryCount() > 0
+                          polygon_features += 1
+                      else:
+                          assert n > 0
                       out.write(json.dumps(dict(fid=f.GetFID(),wkb_hex=wkb.hex(),triangles=n))+'\n')
                       count += 1
                       triangles += n
                   except Exception as e:
                       issues.append(dict(fid=f.GetFID(),error=str(e)))
-          report = dict(commit=os.environ['GITHUB_SHA'],gdal=gdal.VersionInfo(),source_sha256='5a4b3bf464d42bfb05da633315be3159b22c5b6c2f57a74a332b7d2851310b3c',layer='Building_solid',crs='EPSG:2056',expected=layer.GetFeatureCount(),extracted=count,triangles=triangles,issues=issues,format='gzip JSONL ISO WKB hex; no coordinate transform')
+          report = dict(commit=os.environ['GITHUB_SHA'],gdal=gdal.VersionInfo(),source_sha256='5a4b3bf464d42bfb05da633315be3159b22c5b6c2f57a74a332b7d2851310b3c',layer='Building_solid',crs='EPSG:2056',expected=layer.GetFeatureCount(),extracted=count,triangles=triangles,polygon_features=polygon_features,issues=issues,format='gzip JSONL ISO WKB hex; no coordinate transform')
           Path('artifacts/extraction/report.json').write_text(json.dumps(report,indent=2))
           assert count == layer.GetFeatureCount() == 3459 and not issues
           PY
