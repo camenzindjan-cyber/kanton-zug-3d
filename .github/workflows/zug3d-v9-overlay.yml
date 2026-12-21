@@ -77,6 +77,41 @@ jobs:
             }finally{await browser.close();}
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
+      - name: Build combined terrain and building diagnostic
+        run: |
+          echo 'ecd825d6f024983d79deb9182af0f5dd401b7d5706a9201692890302aebe27eb  zug3d-v8-lod.part00' | sha256sum -c -
+          echo '2b7cf6f13d0926762c2fb527ff21172ae0c2058fedcc5feab1420eff76623f4e  zug3d-v8-lod.part01' | sha256sum -c -
+          cat zug3d-v8-lod.part00 zug3d-v8-lod.part01 > zug3d-v8-lod.html
+          python tools/v8-build-streaming.py zug3d-v8-lod.html repair-report
+          node tools/v8-streaming-test.mjs repair-report > repair-report/terrain-equivalence.json
+          rm repair-report/native.bin repair-report/reference.mjs
+          python tools/v9-integrate-streaming.py repair-report/index.html
+      - name: Combined browser integration
+        run: |
+          python -m http.server 8767 --directory repair-report >/tmp/v9-combined.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('/tmp/v9-browser/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader']});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              await page.route('https://cdn.jsdelivr.net/npm/three@0.160.1/**',r=>r.fulfill({path:'/tmp/v9-browser/node_modules/three/'+r.request().url().split('three@0.160.1/')[1],contentType:'application/javascript',headers:{'Access-Control-Allow-Origin':'*'}}));
+              await page.goto('http://127.0.0.1:8767/index.html');
+              await page.waitForSelector('#status[data-stream-state=ready][data-lod]');
+              await page.locator('summary').click();
+              const boxes=page.locator('input[data-fid]');
+              assert.equal(await boxes.count(),5);
+              assert.equal(await page.locator('input[data-fid]:checked').count(),0);
+              await boxes.first().check();
+              await page.getByRole('button',{name:'Originale wiederherstellen'}).click();
+              assert.equal(await page.locator('input[data-fid]:checked').count(),0);
+              await page.screenshot({path:'repair-report/v9-combined.png'});
+              assert.deepEqual(errors,[]);
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
