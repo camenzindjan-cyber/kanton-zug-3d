@@ -112,6 +112,46 @@ jobs:
             }finally{await browser.close();}
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
+      - name: Measure combined mobile performance
+        run: |
+          python -m http.server 8768 --directory repair-report >/tmp/v9-perf.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('/tmp/v9-browser/node_modules/playwright');
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader','--enable-precise-memory-info']});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,isMobile:true});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              await page.route('https://cdn.jsdelivr.net/npm/three@0.160.1/**',r=>r.fulfill({path:'/tmp/v9-browser/node_modules/three/'+r.request().url().split('three@0.160.1/')[1],contentType:'application/javascript',headers:{'Access-Control-Allow-Origin':'*'}}));
+              const start=Date.now();
+              await page.goto('http://127.0.0.1:8768/index.html');
+              await page.waitForSelector('#status[data-stream-state=ready][data-lod]');
+              const report={environment:'GitHub runner Chromium software WebGL, mobile emulation 390x844 DPR2',readyMs:Date.now()-start};
+              const state=()=>page.locator('#status').evaluate(e=>({...e.dataset}));
+              report.initial=await state();
+              const cdp=await page.context().newCDPSession(page);
+              report.zoom=[];
+              for(let i=0;i<12;i++){
+                await cdp.send('Input.synthesizePinchGesture',{x:195,y:420,scaleFactor:1.5,gestureSourceType:'touch'});
+                await page.waitForTimeout(350);
+                await page.waitForFunction(()=>{const d=document.querySelector('#status').dataset;return d.loading==='false'&&d.meshKey===d.targetKey;},{},{timeout:60000});
+                report.zoom.push(await state());
+              }
+              assert.equal(report.initial.lod,'20');
+              assert.equal(report.zoom.at(-1).lod,'2');
+              assert(report.zoom.every(d=>Number(d.cacheTiles)<=36&&Number(d.cacheBytes)<=9000000));
+              const before=Number((await state()).renderCount),t=Date.now();
+              for(let i=0;i<20;i++){await page.mouse.move(195,420);await page.mouse.down();await page.mouse.move(195+(i%2?40:-40),440,{steps:4});await page.mouse.up();}
+              report.interactionRenderRate=(Number((await state()).renderCount)-before)/((Date.now()-t)/1000);
+              report.jsHeapBytes=await page.evaluate(()=>performance.memory?.usedJSHeapSize??null);
+              report.final=await state();
+              report.errors=errors;
+              fs.writeFileSync('repair-report/v9-performance.json',JSON.stringify(report,null,2));
+              assert.deepEqual(errors,[]);
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
