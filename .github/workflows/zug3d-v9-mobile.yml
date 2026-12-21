@@ -26,6 +26,19 @@ jobs:
       - name: Browser tests with mobile profiles
         run: |
           npm install --prefix /tmp/v9-mobile playwright@1.56.1
+          # Disable only the unrelated Microsoft apt feed (HTTP 403).
+          sudo python - <<'PY'
+          from pathlib import Path
+          import re
+          for path in Path('/etc/apt/sources.list.d').iterdir():
+              if path.suffix not in ('.list', '.sources') or not path.is_file():
+                  continue
+              active = '\n'.join(line for line in path.read_text().splitlines() if not line.lstrip().startswith('#'))
+              urls = re.findall(r'https?://[^\s]+', active)
+              if urls and all(url.startswith('https://packages.microsoft.com/ubuntu/24.04/prod') for url in urls):
+                  path.rename(path.with_name(path.name + '.disabled'))
+                  print('Disabled unrelated Microsoft apt source:', path.name)
+          PY
           /tmp/v9-mobile/node_modules/.bin/playwright install --with-deps chromium webkit
           python -m http.server 8770 --bind 127.0.0.1 --directory mobile-extracted >/tmp/v9-mobile-http.log 2>&1 &
           for i in {1..20}; do
