@@ -1,0 +1,56 @@
+name: ZUG3D V8 Terrain Pilot
+on:
+  push:
+    branches: [work/zug3d-v8]
+    paths: [.github/workflows/zug3d-v8-terrain.yml]
+permissions:
+  contents: read
+jobs:
+  terrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y python3-gdal python3-numpy
+      - name: Download and verify native terrain samples
+        run: |
+          mkdir -p artifacts/terrain
+          /usr/bin/python3 - <<'PY'
+          import hashlib,json,subprocess,os
+          from pathlib import Path
+          from osgeo import gdal
+          import numpy as np
+          gdal.UseExceptions()
+          root=Path('artifacts/terrain')
+          records=[]
+          samples=[]
+          for e in range(2681,2686):
+              for n in range(1223,1228):
+                  item=f'swissalti3d_2026_{e}-{n}'
+                  name=item+'_2_2056_5728.tif'
+                  url=f'https://data.geo.admin.ch/ch.swisstopo.swissalti3d/{item}/{name}'
+                  p=root/name
+                  subprocess.run(['curl','--fail','--silent','--show-error','--location','--proto','=https','--max-time','90','--max-filesize','10000000','-o',str(p),url],check=True)
+                  ds=gdal.Open(str(p))
+                  assert ds is not None
+                  srs=ds.GetSpatialRef()
+                  gt=ds.GetGeoTransform()
+                  assert srs.GetAuthorityCode(None)=='2056',srs.ExportToWkt()
+                  assert tuple(gt)==(e*1000,2,0,(n+1)*1000,0,-2),gt
+                  assert (ds.RasterXSize,ds.RasterYSize)==(500,500)
+                  band=ds.GetRasterBand(1)
+                  a=band.ReadAsArray()
+                  nd=band.GetNoDataValue()
+                  assert np.isfinite(a).all() and (nd is None or not np.any(a==nd))
+                  samples.append(a.ravel())
+                  records.append(dict(url=url,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),transform=gt,crs=srs.ExportToWkt(),minimum=float(a.min()),maximum=float(a.max()),samples=int(a.size)))
+          h=float(np.median(np.concatenate(samples)))
+          report=dict(commit=os.environ['GITHUB_SHA'],source='swissALTI3D',edition=2026,resolution_m=2,vertical_reference='LN02 (asset identifier 5728)',origin=[2683500,1225500,h],median_definition='all native pixel-centre heights in 25 nonoverlapping tiles',tiles=records,gdal=gdal.VersionInfo(),attribution='©swisstopo')
+          (root/'manifest.json').write_text(json.dumps(report,indent=2))
+          print('Verified tiles:',len(records),'median:',h)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zug3d-v8-terrain-${{ github.sha }}
+          path: artifacts/terrain/
+          retention-days: 7
+          if-no-files-found: error
