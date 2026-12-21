@@ -6,3 +6,8 @@ Branch work/zug3d-v9, isolated test build; V9.9 rollback.
 - Local ZIP CRC, 120 entries, root index, all runtime hashes passed; SHA256 e340759af1c2271862806f0b48399610c93d5c3a6871dc18f93bf0349e7cf334. Not delivered or released until browser QA.
 - Browser regression 50906797909 (in_progress), three profiles with valid/missing/corrupt center file and original profile controls, plus camera LOD/retry/cache. CI gated ZIP artifact after successful checks.
 - Next: verify CI, deliver V9.10 test ZIP if green, physical iPhone test. Physical Android deferred; no production release.
+
+## CI confirmation and delivery
+- Run 50906797909, job 157140949235: PASS all steps. Desktop Chromium, Pixel 7 Chromium, iPhone 13 WebKit: 130,000 triangle overview, 125,000 fallback on missing and corrupt data, repair profile reset/reload. Both mobile camera LOD, retry, and cache tests passed. Ready times 517ms / 596ms; event-driven render cadence 8.95 / 6.66 invocations/s (not FPS). Chromium JS heap 88,600,048 bytes; WebKit unavailable. Cache 36 tiles / 9 MB. Physical performance not measured.
+- CI ZIP artifact 17481649677; browser report 17481784414. Delivered private ZIP byte-identical to CI (SHA256 e340759af1c2271862806f0b48399610c93d5c3a6871dc18f93bf0349e7cf334). Root index, CRC confirmed. No publication.
+- Next: physical iPhone test; Android deferred. V9.9 rollback preserved.
