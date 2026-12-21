@@ -1,0 +1,70 @@
+name: ZUG3D Pilot Attribute Audit
+on:
+  push:
+    branches: [work/zug3d]
+    paths: [.github/workflows/zug3d-pilot-attributes.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/work/zug3d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50699193495
+          name: zug3d-pilot-source-d7a9c6267fcae66776fe95ad7a69804e28eda4df
+          path: input
+      - name: Install GDAL
+        run: sudo apt-get update && sudo apt-get install -y gdal-bin python3-gdal
+      - name: Verify and inspect original dataset
+        run: |
+          mkdir -p artifacts/attributes
+          /usr/bin/python3 - <<'PY'
+          import hashlib, json, zipfile, os
+          from pathlib import Path
+          from osgeo import ogr, gdal
+          p = Path('input/source.zip')
+          m = json.loads(Path('input/manifest.json').read_text())
+          with p.open('rb') as f:
+              assert hashlib.file_digest(f, 'sha256').hexdigest() == m['sha256']
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              assert sum(i.file_size for i in z.infolist()) <= 1073741824
+              for i in z.infolist():
+                  assert not Path(i.filename).is_absolute() and '..' not in Path(i.filename).parts
+              z.extractall('input/extracted')
+          paths = list(Path('input/extracted').rglob('*.gdb'))
+          assert len(paths) == 1, paths
+          ds = ogr.Open(str(paths[0]), 0)
+          assert ds is not None
+          layers = []
+          for layer in ds:
+              srs = layer.GetSpatialRef()
+              definition = layer.GetLayerDefn()
+              layers.append(dict(name=layer.GetName(), count=layer.GetFeatureCount(), geometry=ogr.GeometryTypeToName(layer.GetGeomType()), crs_wkt=srs.ExportToWkt() if srs else None, authority=srs.GetAuthorityCode(None) if srs else None, fields=[definition.GetFieldDefn(i).GetName() for i in range(definition.GetFieldCount())]))
+          report = dict(commit=os.environ['GITHUB_SHA'], source=m, gdal=gdal.VersionInfo(), layers=layers)
+          Path('artifacts/attributes/layers.json').write_text(json.dumps(report, indent=2))
+          layer = ds.GetLayerByName('Building_solid')
+          rows = []
+          for feature in layer:
+              geom = feature.GetGeometryRef()
+              assert geom is not None and not geom.IsEmpty()
+              rows.append(dict(fid=feature.GetFID(), attributes=feature.items(), envelope3d=geom.GetEnvelope3D()))
+          assert len(rows) == 3459 and len({r['fid'] for r in rows}) == 3459
+          Path('artifacts/attributes/building-attributes.json').write_text(json.dumps(rows, default=str, allow_nan=False))
+          print('Exported original attributes and 3D envelopes:', len(rows))
+          print('Fields:', list(rows[0]['attributes']))
+          assert any(l['name'].lower() == 'building_solid' and l['count'] > 0 for l in layers), 'Expected Building_solid layer absent or empty'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zug3d-pilot-attributes-${{ github.sha }}
+          path: artifacts/attributes/
+          if-no-files-found: error
+          retention-days: 30
