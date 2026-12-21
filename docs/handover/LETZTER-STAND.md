@@ -123,3 +123,9 @@
 - Python-STAC-Abfrage der drei freigegebenen Produkte, GET-Paginierung, JSON/CSV, Fehlerstatus, keine Geometriedownloads. Suchrechteck 8.35,47.05,8.75,47.30 ist ein Suchbereich, keine amtliche Kantonsgrenze; Treffer sind Kandidaten, kein Herkunftsnachweis.
 - Workflow manuell und bei Änderungen der beiden Implementierungsdateien auf Arbeitsbranch; erster Live-Test noch nicht bestätigt. Keine Browser-/Mesh-Tests oder Veröffentlichung.
 - Nächster Schritt: Workflow-Ergebnis und Katalogartefakte prüfen; Kachelkennungen abgleichen.
+
+
+### 2026-12-21 – Quellenprüfung bestanden / Pilotdownload
+- Workflow A Run 50698628075, Commit `75021af873cbd75a1be419ba59b29215ec121655`, Erfolg; Syntax, Live-STAC und Artefakt-Upload bestanden. Artefakt 17395985102 lokal mit Python ZIP-Integrität und JSON-Auswertung geprüft; keine Katalogfehler.
+- Gebäude 231 Items/589 Assets, Gelände 1956/7824, TLM 7/25; alle 26 bekannten Blattkennungen haben exakt einen 2025-GDB-ZIP-Kandidaten. Kein Nachweis der tatsächlichen V7.4.0-Quelldateien.
+- Workflow B Pilot: ausschliesslich Blatt 1131-23 (2025), offizieller Kataloglink, 100 MiB Downloadlimit, ZIP-Prüfung und SHA-256, Artefaktaufbewahrung 7 Tage. Live-Test ausstehend; keine Geometrieintegration, kein Release.
