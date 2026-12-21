@@ -1,0 +1,2704 @@
+{
+  "scope": "six blocked pilot buildings; exact dyadic coordinates; read-only",
+  "source_zip_sha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+  "source_sha256": "5a4b3bf464d42bfb05da633315be3159b22c5b6c2f57a74a332b7d2851310b3c",
+  "layer": "Building_solid",
+  "crs": "EPSG:2056",
+  "selftests": 38,
+  "source_faces": 965,
+  "trials": 16,
+  "approved": 0,
+  "features": [
+    {
+      "fid": 129,
+      "source_geometry_type": "MULTIPOLYGON",
+      "source_wkb_sha256": "890ea86d8902674acffe58974356bec9d2baf596c08d85541dcc00b42012a7d5",
+      "baseline": {
+        "faces": 136,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 1,
+          "orientation_conflicts": 2
+        },
+        "vertex_links": 2,
+        "pairs": 1,
+        "pair_types": {
+          "duplicate": 1
+        }
+      },
+      "classification": "nonmanifold_surface_after_deduplication",
+      "original_intersections": [
+        {
+          "source_faces": [
+            43,
+            135
+          ],
+          "type": "duplicate",
+          "surface_orientation": [
+            "inclined",
+            "inclined"
+          ]
+        }
+      ],
+      "duplicate_groups": [
+        [
+          43,
+          135
+        ]
+      ],
+      "exact_trials": [
+        {
+          "removed_source_faces": [
+            135
+          ],
+          "metrics": {
+            "faces": 135,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2681400.4679999985,
+                  1225020.9160000011,
+                  411.7020000000048
+                ],
+                [
+                  2681401.6939999983,
+                  1225022.6640000008,
+                  411.70209999999497
+                ]
+              ],
+              "incident_source_faces": [
+                42,
+                43,
+                115
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2681400.4679999985,
+                  1225020.9160000011,
+                  411.7020000000048
+                ],
+                [
+                  2681400.4640000015,
+                  1225020.9189999998,
+                  411.7020000000048
+                ]
+              ],
+              "incident_source_faces": [
+                43
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2681401.6939999983,
+                  1225022.6640000008,
+                  411.70209999999497
+                ],
+                [
+                  2681400.4640000015,
+                  1225020.9189999998,
+                  411.7020000000048
+                ]
+              ],
+              "incident_source_faces": [
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "removed_source_faces": [
+            43
+          ],
+          "metrics": {
+            "faces": 135,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2681400.4679999985,
+                  1225020.9160000011,
+                  411.7020000000048
+                ],
+                [
+                  2681401.6939999983,
+                  1225022.6640000008,
+                  411.70209999999497
+                ]
+              ],
+              "incident_source_faces": [
+                42,
+                115,
+                135
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2681400.4679999985,
+                  1225020.9160000011,
+                  411.7020000000048
+                ],
+                [
+                  2681400.4640000015,
+                  1225020.9189999998,
+                  411.7020000000048
+                ]
+              ],
+              "incident_source_faces": [
+                135
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2681401.6939999983,
+                  1225022.6640000008,
+                  411.70209999999497
+                ],
+                [
+                  2681400.4640000015,
+                  1225020.9189999998,
+                  411.7020000000048
+                ]
+              ],
+              "incident_source_faces": [
+                135
+              ]
+            }
+          ]
+        }
+      ],
+      "affected_faces": [
+        {
+          "source_face": 42,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2681401.6939999983,
+              1225022.6640000008,
+              411.70209999999497
+            ],
+            [
+              2681400.4679999985,
+              1225020.9160000011,
+              411.7020000000048
+            ],
+            [
+              2681400.8209999986,
+              1225020.6640000008,
+              411.7020000000048
+            ]
+          ]
+        },
+        {
+          "source_face": 43,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2681401.6939999983,
+              1225022.6640000008,
+              411.70209999999497
+            ],
+            [
+              2681400.4679999985,
+              1225020.9160000011,
+              411.7020000000048
+            ],
+            [
+              2681400.4640000015,
+              1225020.9189999998,
+              411.7020000000048
+            ]
+          ]
+        },
+        {
+          "source_face": 115,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2681401.6939999983,
+              1225022.6640000008,
+              411.70209999999497
+            ],
+            [
+              2681401.6939999983,
+              1225022.6640000008,
+              411.53310000000056
+            ],
+            [
+              2681400.4679999985,
+              1225020.9160000011,
+              411.7020000000048
+            ]
+          ]
+        },
+        {
+          "source_face": 135,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2681401.6939999983,
+              1225022.6640000008,
+              411.70209999999497
+            ],
+            [
+              2681400.4679999985,
+              1225020.9160000011,
+              411.7020000000048
+            ],
+            [
+              2681400.4640000015,
+              1225020.9189999998,
+              411.7020000000048
+            ]
+          ]
+        }
+      ],
+      "decision": "blocked; no source edits or replacement geometry",
+      "limitation": "orientation is not a semantic roof/facade classification; visual verification and source review required"
+    },
+    {
+      "fid": 1727,
+      "source_geometry_type": "TIN",
+      "source_wkb_sha256": "2cc5c3e881f40269495af3dfd0bb20bd8d7e52d48d474151ed511c886363ea9b",
+      "baseline": {
+        "faces": 480,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 4,
+        "pair_types": {
+          "noncoplanar_crossing": 4
+        }
+      },
+      "classification": "intersecting_surface_support",
+      "original_intersections": [
+        {
+          "source_faces": [
+            199,
+            217
+          ],
+          "type": "noncoplanar_crossing",
+          "surface_orientation": [
+            "inclined",
+            "inclined"
+          ]
+        },
+        {
+          "source_faces": [
+            200,
+            217
+          ],
+          "type": "noncoplanar_crossing",
+          "surface_orientation": [
+            "inclined",
+            "inclined"
+          ]
+        },
+        {
+          "source_faces": [
+            201,
+            217
+          ],
+          "type": "noncoplanar_crossing",
+          "surface_orientation": [
+            "inclined",
+            "inclined"
+          ]
+        },
+        {
+          "source_faces": [
+            202,
+            217
+          ],
+          "type": "noncoplanar_crossing",
+          "surface_orientation": [
+            "inclined",
+            "inclined"
+          ]
+        }
+      ],
+      "duplicate_groups": [],
+      "exact_trials": [
+        {
+          "removed_source_faces": [],
+          "metrics": {
+            "faces": 480,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 4,
+            "pair_types": {
+              "noncoplanar_crossing": 4
+            }
+          },
+          "problem_edges": []
+        }
+      ],
+      "affected_faces": [
+        {
+          "source_face": 199,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2681724.914000001,
+              1224735.2809999995,
+              434.2859999999928
+            ],
+            [
+              2681728.9120000005,
+              1224733.3850000016,
+              433.16909999999916
+            ],
+            [
+              2681726.2080000006,
+              1224733.6700000018,
+              433.2201000000059
+            ]
+          ]
+        },
+        {
+          "source_face": 200,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2681728.9120000005,
+              1224733.3850000016,
+              433.16909999999916
+            ],
+            [
+              2681734.2760000005,
+              1224732.8469999991,
+              433.0880999999936
+            ],
+            [
+              2681734.272999998,
+              1224732.8200000003,
+              433.06909999999334
+            ]
+          ]
+        },
+        {
+          "source_face": 201,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2681734.2760000005,
+              1224732.8469999991,
+              433.0880999999936
+            ],
+            [
+              2681728.9120000005,
+              1224733.3850000016,
+              433.16909999999916
+            ],
+            [
+              2681732.3489999995,
+              1224734.6959999986,
+              434.2859999999928
+            ]
+          ]
+        },
+        {
+          "source_face": 202,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2681724.914000001,
+              1224735.2809999995,
+              434.2859999999928
+            ],
+            [
+              2681732.3489999995,
+              1224734.6959999986,
+              434.2859999999928
+            ],
+            [
+              2681728.9120000005,
+              1224733.3850000016,
+              433.16909999999916
+            ]
+          ]
+        },
+        {
+          "source_face": 217,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2681734.272999998,
+              1224732.8200000003,
+              433.06909999999334
+            ],
+            [
+              2681723.5199999996,
+              1224733.9530000016,
+              418.7097999999969
+            ],
+            [
+              2681726.2080000006,
+              1224733.6700000018,
+              433.2201000000059
+            ]
+          ]
+        }
+      ],
+      "decision": "blocked; no source edits or replacement geometry",
+      "limitation": "orientation is not a semantic roof/facade classification; visual verification and source review required"
+    },
+    {
+      "fid": 1871,
+      "source_geometry_type": "MULTIPOLYGON",
+      "source_wkb_sha256": "e5ae5f2cba3c5a083e1f1821e59deeeca7572e9aba6ee17c87769d52842e507d",
+      "baseline": {
+        "faces": 47,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 3,
+          "orientation_conflicts": 2
+        },
+        "vertex_links": 3,
+        "pairs": 2,
+        "pair_types": {
+          "duplicate": 2
+        }
+      },
+      "classification": "nonmanifold_surface_after_deduplication",
+      "original_intersections": [
+        {
+          "source_faces": [
+            15,
+            45
+          ],
+          "type": "duplicate",
+          "surface_orientation": [
+            "vertical",
+            "vertical"
+          ]
+        },
+        {
+          "source_faces": [
+            22,
+            46
+          ],
+          "type": "duplicate",
+          "surface_orientation": [
+            "inclined",
+            "inclined"
+          ]
+        }
+      ],
+      "duplicate_groups": [
+        [
+          15,
+          45
+        ],
+        [
+          22,
+          46
+        ]
+      ],
+      "exact_trials": [
+        {
+          "removed_source_faces": [
+            45,
+            46
+          ],
+          "metrics": {
+            "faces": 45,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.21630000000005
+                ],
+                [
+                  2681421.7010000013,
+                  1225821.0610000007,
+                  429.0203000000038
+                ]
+              ],
+              "incident_source_faces": [
+                15,
+                16,
+                22
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.21630000000005
+                ],
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.22030000000086
+                ]
+              ],
+              "incident_source_faces": [
+                15
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2681421.7010000013,
+                  1225821.0610000007,
+                  429.0203000000038
+                ],
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.22030000000086
+                ]
+              ],
+              "incident_source_faces": [
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "removed_source_faces": [
+            22,
+            45
+          ],
+          "metrics": {
+            "faces": 45,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.21630000000005
+                ],
+                [
+                  2681421.7010000013,
+                  1225821.0610000007,
+                  429.0203000000038
+                ]
+              ],
+              "incident_source_faces": [
+                15,
+                16,
+                46
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.21630000000005
+                ],
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.22030000000086
+                ]
+              ],
+              "incident_source_faces": [
+                15
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2681421.7010000013,
+                  1225821.0610000007,
+                  429.0203000000038
+                ],
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.22030000000086
+                ]
+              ],
+              "incident_source_faces": [
+                15
+              ]
+            }
+          ]
+        },
+        {
+          "removed_source_faces": [
+            15,
+            46
+          ],
+          "metrics": {
+            "faces": 45,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.21630000000005
+                ],
+                [
+                  2681421.7010000013,
+                  1225821.0610000007,
+                  429.0203000000038
+                ]
+              ],
+              "incident_source_faces": [
+                16,
+                22,
+                45
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.21630000000005
+                ],
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.22030000000086
+                ]
+              ],
+              "incident_source_faces": [
+                45
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2681421.7010000013,
+                  1225821.0610000007,
+                  429.0203000000038
+                ],
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.22030000000086
+                ]
+              ],
+              "incident_source_faces": [
+                45
+              ]
+            }
+          ]
+        },
+        {
+          "removed_source_faces": [
+            15,
+            22
+          ],
+          "metrics": {
+            "faces": 45,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.21630000000005
+                ],
+                [
+                  2681421.7010000013,
+                  1225821.0610000007,
+                  429.0203000000038
+                ]
+              ],
+              "incident_source_faces": [
+                16,
+                45,
+                46
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.21630000000005
+                ],
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.22030000000086
+                ]
+              ],
+              "incident_source_faces": [
+                45
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2681421.7010000013,
+                  1225821.0610000007,
+                  429.0203000000038
+                ],
+                [
+                  2681422.219999999,
+                  1225821.0830000006,
+                  429.22030000000086
+                ]
+              ],
+              "incident_source_faces": [
+                45
+              ]
+            }
+          ]
+        }
+      ],
+      "affected_faces": [
+        {
+          "source_face": 15,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2681421.7010000013,
+              1225821.0610000007,
+              429.0203000000038
+            ],
+            [
+              2681422.219999999,
+              1225821.0830000006,
+              429.21630000000005
+            ],
+            [
+              2681422.219999999,
+              1225821.0830000006,
+              429.22030000000086
+            ]
+          ]
+        },
+        {
+          "source_face": 16,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2681421.7010000013,
+              1225821.0610000007,
+              429.0203000000038
+            ],
+            [
+              2681422.219999999,
+              1225821.0830000006,
+              418.92750000000524
+            ],
+            [
+              2681422.219999999,
+              1225821.0830000006,
+              429.21630000000005
+            ]
+          ]
+        },
+        {
+          "source_face": 22,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2681422.219999999,
+              1225821.0830000006,
+              429.21630000000005
+            ],
+            [
+              2681422.364,
+              1225818.2630000003,
+              429.2222000000038
+            ],
+            [
+              2681421.7010000013,
+              1225821.0610000007,
+              429.0203000000038
+            ]
+          ]
+        },
+        {
+          "source_face": 45,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2681422.219999999,
+              1225821.0830000006,
+              429.22030000000086
+            ],
+            [
+              2681421.7010000013,
+              1225821.0610000007,
+              429.0203000000038
+            ],
+            [
+              2681422.219999999,
+              1225821.0830000006,
+              429.21630000000005
+            ]
+          ]
+        },
+        {
+          "source_face": 46,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2681422.364,
+              1225818.2630000003,
+              429.2222000000038
+            ],
+            [
+              2681421.7010000013,
+              1225821.0610000007,
+              429.0203000000038
+            ],
+            [
+              2681422.219999999,
+              1225821.0830000006,
+              429.21630000000005
+            ]
+          ]
+        }
+      ],
+      "decision": "blocked; no source edits or replacement geometry",
+      "limitation": "orientation is not a semantic roof/facade classification; visual verification and source review required"
+    },
+    {
+      "fid": 2741,
+      "source_geometry_type": "MULTIPOLYGON",
+      "source_wkb_sha256": "4167d2baf3de334daa8c202da36c57b92f3c63eea6c2268ad3c4ce606cc27d0a",
+      "baseline": {
+        "faces": 79,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 4,
+          "orientation_conflicts": 5
+        },
+        "vertex_links": 4,
+        "pairs": 2,
+        "pair_types": {
+          "duplicate": 2
+        }
+      },
+      "classification": "nonmanifold_surface_after_deduplication",
+      "original_intersections": [
+        {
+          "source_faces": [
+            20,
+            76
+          ],
+          "type": "duplicate",
+          "surface_orientation": [
+            "vertical",
+            "vertical"
+          ]
+        },
+        {
+          "source_faces": [
+            75,
+            77
+          ],
+          "type": "duplicate",
+          "surface_orientation": [
+            "inclined",
+            "inclined"
+          ]
+        }
+      ],
+      "duplicate_groups": [
+        [
+          20,
+          76
+        ],
+        [
+          75,
+          77
+        ]
+      ],
+      "exact_trials": [
+        {
+          "removed_source_faces": [
+            76,
+            77
+          ],
+          "metrics": {
+            "faces": 77,
+            "degenerate": 0,
+            "edges": {
+              "open": 1,
+              "overfull": 2,
+              "orientation_conflicts": 5
+            },
+            "vertex_links": 3,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2682267.5810000002,
+                  1226060.0899999999,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  430.62699999999313
+                ]
+              ],
+              "incident_source_faces": [
+                5,
+                20,
+                78
+              ]
+            },
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2682267.5810000002,
+                  1226060.0899999999,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  429.55719999999565
+                ]
+              ],
+              "incident_source_faces": [
+                19,
+                20,
+                75
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.5810000002,
+                  1226060.0899999999,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  428.81930000000284
+                ]
+              ],
+              "incident_source_faces": [
+                45,
+                75
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  429.55719999999565
+                ]
+              ],
+              "incident_source_faces": [
+                20
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  429.55719999999565
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  426.14560000000347
+                ]
+              ],
+              "incident_source_faces": [
+                46,
+                47
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  433.5957000000053
+                ],
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  423.6619000000064
+                ]
+              ],
+              "incident_source_faces": [
+                43,
+                72
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  433.5957000000053
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  428.81930000000284
+                ]
+              ],
+              "incident_source_faces": [
+                73,
+                74
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  423.6619000000064
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  426.14560000000347
+                ]
+              ],
+              "incident_source_faces": [
+                42,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "removed_source_faces": [
+            75,
+            76
+          ],
+          "metrics": {
+            "faces": 77,
+            "degenerate": 0,
+            "edges": {
+              "open": 1,
+              "overfull": 2,
+              "orientation_conflicts": 5
+            },
+            "vertex_links": 3,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2682267.5810000002,
+                  1226060.0899999999,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  430.62699999999313
+                ]
+              ],
+              "incident_source_faces": [
+                5,
+                20,
+                78
+              ]
+            },
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2682267.5810000002,
+                  1226060.0899999999,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  429.55719999999565
+                ]
+              ],
+              "incident_source_faces": [
+                19,
+                20,
+                77
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.5810000002,
+                  1226060.0899999999,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  428.81930000000284
+                ]
+              ],
+              "incident_source_faces": [
+                45,
+                77
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  429.55719999999565
+                ]
+              ],
+              "incident_source_faces": [
+                20
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  429.55719999999565
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  426.14560000000347
+                ]
+              ],
+              "incident_source_faces": [
+                46,
+                47
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  433.5957000000053
+                ],
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  423.6619000000064
+                ]
+              ],
+              "incident_source_faces": [
+                43,
+                72
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  433.5957000000053
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  428.81930000000284
+                ]
+              ],
+              "incident_source_faces": [
+                73,
+                74
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  423.6619000000064
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  426.14560000000347
+                ]
+              ],
+              "incident_source_faces": [
+                42,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "removed_source_faces": [
+            20,
+            77
+          ],
+          "metrics": {
+            "faces": 77,
+            "degenerate": 0,
+            "edges": {
+              "open": 1,
+              "overfull": 2,
+              "orientation_conflicts": 5
+            },
+            "vertex_links": 3,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2682267.5810000002,
+                  1226060.0899999999,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  430.62699999999313
+                ]
+              ],
+              "incident_source_faces": [
+                5,
+                76,
+                78
+              ]
+            },
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2682267.5810000002,
+                  1226060.0899999999,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  429.55719999999565
+                ]
+              ],
+              "incident_source_faces": [
+                19,
+                75,
+                76
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.5810000002,
+                  1226060.0899999999,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  428.81930000000284
+                ]
+              ],
+              "incident_source_faces": [
+                45,
+                75
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  429.55719999999565
+                ]
+              ],
+              "incident_source_faces": [
+                76
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  429.55719999999565
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  426.14560000000347
+                ]
+              ],
+              "incident_source_faces": [
+                46,
+                47
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  433.5957000000053
+                ],
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  423.6619000000064
+                ]
+              ],
+              "incident_source_faces": [
+                43,
+                72
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  433.5957000000053
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  428.81930000000284
+                ]
+              ],
+              "incident_source_faces": [
+                73,
+                74
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  423.6619000000064
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  426.14560000000347
+                ]
+              ],
+              "incident_source_faces": [
+                42,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "removed_source_faces": [
+            20,
+            75
+          ],
+          "metrics": {
+            "faces": 77,
+            "degenerate": 0,
+            "edges": {
+              "open": 1,
+              "overfull": 2,
+              "orientation_conflicts": 5
+            },
+            "vertex_links": 3,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2682267.5810000002,
+                  1226060.0899999999,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  430.62699999999313
+                ]
+              ],
+              "incident_source_faces": [
+                5,
+                76,
+                78
+              ]
+            },
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2682267.5810000002,
+                  1226060.0899999999,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  429.55719999999565
+                ]
+              ],
+              "incident_source_faces": [
+                19,
+                76,
+                77
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.5810000002,
+                  1226060.0899999999,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  428.81930000000284
+                ]
+              ],
+              "incident_source_faces": [
+                45,
+                77
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  430.62699999999313
+                ],
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  429.55719999999565
+                ]
+              ],
+              "incident_source_faces": [
+                76
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.5760000013,
+                  1226060.0890000015,
+                  429.55719999999565
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  426.14560000000347
+                ]
+              ],
+              "incident_source_faces": [
+                46,
+                47
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  433.5957000000053
+                ],
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  423.6619000000064
+                ]
+              ],
+              "incident_source_faces": [
+                43,
+                72
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  433.5957000000053
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  428.81930000000284
+                ]
+              ],
+              "incident_source_faces": [
+                73,
+                74
+              ]
+            },
+            {
+              "type": "orientation_conflict",
+              "vertices_lv95": [
+                [
+                  2682267.4279999994,
+                  1226061.8630000018,
+                  423.6619000000064
+                ],
+                [
+                  2682267.5430000015,
+                  1226060.5329999998,
+                  426.14560000000347
+                ]
+              ],
+              "incident_source_faces": [
+                42,
+                43
+              ]
+            }
+          ]
+        }
+      ],
+      "affected_faces": [
+        {
+          "source_face": 5,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2682267.8680000007,
+              1226056.3740000017,
+              431.9478999999992
+            ],
+            [
+              2682267.5760000013,
+              1226060.0890000015,
+              430.62699999999313
+            ],
+            [
+              2682267.5810000002,
+              1226060.0899999999,
+              430.62699999999313
+            ]
+          ]
+        },
+        {
+          "source_face": 19,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2682267.5760000013,
+              1226060.0890000015,
+              429.55719999999565
+            ],
+            [
+              2682268.1330000013,
+              1226060.136,
+              429.0191999999952
+            ],
+            [
+              2682267.5810000002,
+              1226060.0899999999,
+              430.62699999999313
+            ]
+          ]
+        },
+        {
+          "source_face": 20,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2682267.5760000013,
+              1226060.0890000015,
+              429.55719999999565
+            ],
+            [
+              2682267.5810000002,
+              1226060.0899999999,
+              430.62699999999313
+            ],
+            [
+              2682267.5760000013,
+              1226060.0890000015,
+              430.62699999999313
+            ]
+          ]
+        },
+        {
+          "source_face": 42,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2682267.5810000002,
+              1226060.0899999999,
+              423.6619000000064
+            ],
+            [
+              2682267.5430000015,
+              1226060.5329999998,
+              426.14560000000347
+            ],
+            [
+              2682267.4279999994,
+              1226061.8630000018,
+              423.6619000000064
+            ]
+          ]
+        },
+        {
+          "source_face": 43,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2682267.4279999994,
+              1226061.8630000018,
+              433.5957000000053
+            ],
+            [
+              2682267.5430000015,
+              1226060.5329999998,
+              426.14560000000347
+            ],
+            [
+              2682267.4279999994,
+              1226061.8630000018,
+              423.6619000000064
+            ]
+          ]
+        },
+        {
+          "source_face": 45,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2682267.5430000015,
+              1226060.5329999998,
+              428.81930000000284
+            ],
+            [
+              2682267.5810000002,
+              1226060.0899999999,
+              430.62699999999313
+            ],
+            [
+              2682267.5810000002,
+              1226060.0899999999,
+              431.6828999999998
+            ]
+          ]
+        },
+        {
+          "source_face": 46,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2682267.5430000015,
+              1226060.5329999998,
+              426.14560000000347
+            ],
+            [
+              2682267.5430000015,
+              1226060.5329999998,
+              428.81930000000284
+            ],
+            [
+              2682267.5760000013,
+              1226060.0890000015,
+              429.55719999999565
+            ]
+          ]
+        },
+        {
+          "source_face": 47,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2682267.5760000013,
+              1226060.0890000015,
+              424.2097999999969
+            ],
+            [
+              2682267.5760000013,
+              1226060.0890000015,
+              429.55719999999565
+            ],
+            [
+              2682267.5430000015,
+              1226060.5329999998,
+              426.14560000000347
+            ]
+          ]
+        },
+        {
+          "source_face": 72,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2682264.329999998,
+              1226061.6050000004,
+              433.6166999999987
+            ],
+            [
+              2682267.4279999994,
+              1226061.8630000018,
+              423.6619000000064
+            ],
+            [
+              2682267.4279999994,
+              1226061.8630000018,
+              433.5957000000053
+            ]
+          ]
+        },
+        {
+          "source_face": 73,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2682267.5430000015,
+              1226060.5329999998,
+              426.14560000000347
+            ],
+            [
+              2682267.4279999994,
+              1226061.8630000018,
+              433.5957000000053
+            ],
+            [
+              2682267.5430000015,
+              1226060.5329999998,
+              428.81930000000284
+            ]
+          ]
+        },
+        {
+          "source_face": 74,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2682267.4279999994,
+              1226061.8630000018,
+              433.5957000000053
+            ],
+            [
+              2682267.5430000015,
+              1226060.5329999998,
+              428.81930000000284
+            ],
+            [
+              2682267.5810000002,
+              1226060.0899999999,
+              434.35659999999916
+            ]
+          ]
+        },
+        {
+          "source_face": 75,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2682267.5430000015,
+              1226060.5329999998,
+              428.81930000000284
+            ],
+            [
+              2682267.5810000002,
+              1226060.0899999999,
+              430.62699999999313
+            ],
+            [
+              2682267.5760000013,
+              1226060.0890000015,
+              429.55719999999565
+            ]
+          ]
+        },
+        {
+          "source_face": 76,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2682267.5810000002,
+              1226060.0899999999,
+              430.62699999999313
+            ],
+            [
+              2682267.5760000013,
+              1226060.0890000015,
+              430.62699999999313
+            ],
+            [
+              2682267.5760000013,
+              1226060.0890000015,
+              429.55719999999565
+            ]
+          ]
+        },
+        {
+          "source_face": 77,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2682267.5760000013,
+              1226060.0890000015,
+              429.55719999999565
+            ],
+            [
+              2682267.5430000015,
+              1226060.5329999998,
+              428.81930000000284
+            ],
+            [
+              2682267.5810000002,
+              1226060.0899999999,
+              430.62699999999313
+            ]
+          ]
+        },
+        {
+          "source_face": 78,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2682267.5760000013,
+              1226060.0890000015,
+              430.62699999999313
+            ],
+            [
+              2682267.5810000002,
+              1226060.0899999999,
+              431.6828999999998
+            ],
+            [
+              2682267.5810000002,
+              1226060.0899999999,
+              430.62699999999313
+            ]
+          ]
+        }
+      ],
+      "decision": "blocked; no source edits or replacement geometry",
+      "limitation": "orientation is not a semantic roof/facade classification; visual verification and source review required"
+    },
+    {
+      "fid": 3124,
+      "source_geometry_type": "MULTIPOLYGON",
+      "source_wkb_sha256": "9d41b6aaf8608597a46bc49f03963580a74309bfbc428dfbd6cfd6b86aa3f43e",
+      "baseline": {
+        "faces": 153,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 3,
+          "orientation_conflicts": 2
+        },
+        "vertex_links": 3,
+        "pairs": 2,
+        "pair_types": {
+          "duplicate": 2
+        }
+      },
+      "classification": "nonmanifold_surface_after_deduplication",
+      "original_intersections": [
+        {
+          "source_faces": [
+            110,
+            152
+          ],
+          "type": "duplicate",
+          "surface_orientation": [
+            "horizontal",
+            "horizontal"
+          ]
+        },
+        {
+          "source_faces": [
+            148,
+            151
+          ],
+          "type": "duplicate",
+          "surface_orientation": [
+            "vertical",
+            "vertical"
+          ]
+        }
+      ],
+      "duplicate_groups": [
+        [
+          110,
+          152
+        ],
+        [
+          148,
+          151
+        ]
+      ],
+      "exact_trials": [
+        {
+          "removed_source_faces": [
+            151,
+            152
+          ],
+          "metrics": {
+            "faces": 151,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2684616.403999999,
+                  1224127.1149999984,
+                  722.9609000000055
+                ],
+                [
+                  2684616.416000001,
+                  1224127.164999999,
+                  722.9609000000055
+                ]
+              ],
+              "incident_source_faces": [
+                110,
+                111,
+                148
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2684616.403999999,
+                  1224127.1149999984,
+                  722.9609000000055
+                ],
+                [
+                  2684616.3999999985,
+                  1224127.1149999984,
+                  722.9609000000055
+                ]
+              ],
+              "incident_source_faces": [
+                110
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2684616.416000001,
+                  1224127.164999999,
+                  722.9609000000055
+                ],
+                [
+                  2684616.3999999985,
+                  1224127.1149999984,
+                  722.9609000000055
+                ]
+              ],
+              "incident_source_faces": [
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "removed_source_faces": [
+            148,
+            152
+          ],
+          "metrics": {
+            "faces": 151,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2684616.403999999,
+                  1224127.1149999984,
+                  722.9609000000055
+                ],
+                [
+                  2684616.416000001,
+                  1224127.164999999,
+                  722.9609000000055
+                ]
+              ],
+              "incident_source_faces": [
+                110,
+                111,
+                151
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2684616.403999999,
+                  1224127.1149999984,
+                  722.9609000000055
+                ],
+                [
+                  2684616.3999999985,
+                  1224127.1149999984,
+                  722.9609000000055
+                ]
+              ],
+              "incident_source_faces": [
+                110
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2684616.416000001,
+                  1224127.164999999,
+                  722.9609000000055
+                ],
+                [
+                  2684616.3999999985,
+                  1224127.1149999984,
+                  722.9609000000055
+                ]
+              ],
+              "incident_source_faces": [
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "removed_source_faces": [
+            110,
+            151
+          ],
+          "metrics": {
+            "faces": 151,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2684616.403999999,
+                  1224127.1149999984,
+                  722.9609000000055
+                ],
+                [
+                  2684616.416000001,
+                  1224127.164999999,
+                  722.9609000000055
+                ]
+              ],
+              "incident_source_faces": [
+                111,
+                148,
+                152
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2684616.403999999,
+                  1224127.1149999984,
+                  722.9609000000055
+                ],
+                [
+                  2684616.3999999985,
+                  1224127.1149999984,
+                  722.9609000000055
+                ]
+              ],
+              "incident_source_faces": [
+                152
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2684616.416000001,
+                  1224127.164999999,
+                  722.9609000000055
+                ],
+                [
+                  2684616.3999999985,
+                  1224127.1149999984,
+                  722.9609000000055
+                ]
+              ],
+              "incident_source_faces": [
+                152
+              ]
+            }
+          ]
+        },
+        {
+          "removed_source_faces": [
+            110,
+            148
+          ],
+          "metrics": {
+            "faces": 151,
+            "degenerate": 0,
+            "edges": {
+              "open": 2,
+              "overfull": 1,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 2,
+            "pairs": 0,
+            "pair_types": {}
+          },
+          "problem_edges": [
+            {
+              "type": "overfull",
+              "vertices_lv95": [
+                [
+                  2684616.403999999,
+                  1224127.1149999984,
+                  722.9609000000055
+                ],
+                [
+                  2684616.416000001,
+                  1224127.164999999,
+                  722.9609000000055
+                ]
+              ],
+              "incident_source_faces": [
+                111,
+                151,
+                152
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2684616.403999999,
+                  1224127.1149999984,
+                  722.9609000000055
+                ],
+                [
+                  2684616.3999999985,
+                  1224127.1149999984,
+                  722.9609000000055
+                ]
+              ],
+              "incident_source_faces": [
+                152
+              ]
+            },
+            {
+              "type": "open",
+              "vertices_lv95": [
+                [
+                  2684616.416000001,
+                  1224127.164999999,
+                  722.9609000000055
+                ],
+                [
+                  2684616.3999999985,
+                  1224127.1149999984,
+                  722.9609000000055
+                ]
+              ],
+              "incident_source_faces": [
+                152
+              ]
+            }
+          ]
+        }
+      ],
+      "affected_faces": [
+        {
+          "source_face": 110,
+          "orientation": "horizontal",
+          "vertices_lv95": [
+            [
+              2684616.416000001,
+              1224127.164999999,
+              722.9609000000055
+            ],
+            [
+              2684616.3999999985,
+              1224127.1149999984,
+              722.9609000000055
+            ],
+            [
+              2684616.403999999,
+              1224127.1149999984,
+              722.9609000000055
+            ]
+          ]
+        },
+        {
+          "source_face": 111,
+          "orientation": "horizontal",
+          "vertices_lv95": [
+            [
+              2684616.416000001,
+              1224127.164999999,
+              722.9609000000055
+            ],
+            [
+              2684616.6460000016,
+              1224127.0689999983,
+              722.9609000000055
+            ],
+            [
+              2684616.403999999,
+              1224127.1149999984,
+              722.9609000000055
+            ]
+          ]
+        },
+        {
+          "source_face": 148,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2684616.416000001,
+              1224127.164999999,
+              722.9609000000055
+            ],
+            [
+              2684616.403999999,
+              1224127.1149999984,
+              722.9609000000055
+            ],
+            [
+              2684616.403999999,
+              1224127.1149999984,
+              727.5822999999946
+            ]
+          ]
+        },
+        {
+          "source_face": 151,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2684616.403999999,
+              1224127.1149999984,
+              727.5822999999946
+            ],
+            [
+              2684616.416000001,
+              1224127.164999999,
+              722.9609000000055
+            ],
+            [
+              2684616.403999999,
+              1224127.1149999984,
+              722.9609000000055
+            ]
+          ]
+        },
+        {
+          "source_face": 152,
+          "orientation": "horizontal",
+          "vertices_lv95": [
+            [
+              2684616.3999999985,
+              1224127.1149999984,
+              722.9609000000055
+            ],
+            [
+              2684616.403999999,
+              1224127.1149999984,
+              722.9609000000055
+            ],
+            [
+              2684616.416000001,
+              1224127.164999999,
+              722.9609000000055
+            ]
+          ]
+        }
+      ],
+      "decision": "blocked; no source edits or replacement geometry",
+      "limitation": "orientation is not a semantic roof/facade classification; visual verification and source review required"
+    },
+    {
+      "fid": 3313,
+      "source_geometry_type": "TIN",
+      "source_wkb_sha256": "093d2ccd538e4b0679b8b310d8e71dca688183534e564bdaeccf3ce8a9dc0330",
+      "baseline": {
+        "faces": 70,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 5,
+        "pair_types": {
+          "noncoplanar_edge_contact": 2,
+          "noncoplanar_crossing": 2,
+          "coplanar_area": 1
+        }
+      },
+      "classification": "intersecting_surface_support",
+      "original_intersections": [
+        {
+          "source_faces": [
+            33,
+            46
+          ],
+          "type": "noncoplanar_edge_contact",
+          "surface_orientation": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "source_faces": [
+            33,
+            47
+          ],
+          "type": "noncoplanar_crossing",
+          "surface_orientation": [
+            "horizontal",
+            "inclined"
+          ]
+        },
+        {
+          "source_faces": [
+            46,
+            69
+          ],
+          "type": "coplanar_area",
+          "surface_orientation": [
+            "vertical",
+            "vertical"
+          ]
+        },
+        {
+          "source_faces": [
+            47,
+            68
+          ],
+          "type": "noncoplanar_crossing",
+          "surface_orientation": [
+            "inclined",
+            "vertical"
+          ]
+        },
+        {
+          "source_faces": [
+            47,
+            69
+          ],
+          "type": "noncoplanar_edge_contact",
+          "surface_orientation": [
+            "inclined",
+            "vertical"
+          ]
+        }
+      ],
+      "duplicate_groups": [],
+      "exact_trials": [
+        {
+          "removed_source_faces": [],
+          "metrics": {
+            "faces": 70,
+            "degenerate": 0,
+            "edges": {
+              "open": 0,
+              "overfull": 0,
+              "orientation_conflicts": 0
+            },
+            "vertex_links": 0,
+            "pairs": 5,
+            "pair_types": {
+              "noncoplanar_edge_contact": 2,
+              "noncoplanar_crossing": 2,
+              "coplanar_area": 1
+            }
+          },
+          "problem_edges": []
+        }
+      ],
+      "affected_faces": [
+        {
+          "source_face": 33,
+          "orientation": "horizontal",
+          "vertices_lv95": [
+            [
+              2682697.4340000004,
+              1225676.7419999987,
+              438.9621999999945
+            ],
+            [
+              2682697.1460000016,
+              1225675.4129999988,
+              438.9621999999945
+            ],
+            [
+              2682697.640999999,
+              1225676.6970000006,
+              438.9621999999945
+            ]
+          ]
+        },
+        {
+          "source_face": 46,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2682697.640999999,
+              1225676.6970000006,
+              438.7502999999997
+            ],
+            [
+              2682697.4340000004,
+              1225676.7419999987,
+              438.965200000006
+            ],
+            [
+              2682697.640999999,
+              1225676.6970000006,
+              438.9621999999945
+            ]
+          ]
+        },
+        {
+          "source_face": 47,
+          "orientation": "inclined",
+          "vertices_lv95": [
+            [
+              2682695.4789999984,
+              1225677.1660000011,
+              438.75019999999495
+            ],
+            [
+              2682697.4340000004,
+              1225676.7419999987,
+              438.965200000006
+            ],
+            [
+              2682697.640999999,
+              1225676.6970000006,
+              438.7502999999997
+            ]
+          ]
+        },
+        {
+          "source_face": 68,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2682697.4340000004,
+              1225676.7419999987,
+              438.9621999999945
+            ],
+            [
+              2682697.4340000004,
+              1225676.7419999987,
+              438.965200000006
+            ],
+            [
+              2682697.1460000016,
+              1225675.4129999988,
+              438.9621999999945
+            ]
+          ]
+        },
+        {
+          "source_face": 69,
+          "orientation": "vertical",
+          "vertices_lv95": [
+            [
+              2682697.4340000004,
+              1225676.7419999987,
+              438.965200000006
+            ],
+            [
+              2682697.4340000004,
+              1225676.7419999987,
+              438.9621999999945
+            ],
+            [
+              2682697.640999999,
+              1225676.6970000006,
+              438.9621999999945
+            ]
+          ]
+        }
+      ],
+      "decision": "blocked; no source edits or replacement geometry",
+      "limitation": "orientation is not a semantic roof/facade classification; visual verification and source review required"
+    }
+  ]
+}
