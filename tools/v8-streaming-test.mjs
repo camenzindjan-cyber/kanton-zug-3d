@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {gunzipSync} from 'node:zlib';
-import {TerrainStore} from './v8-streaming.mjs';
+import {gunzipSync,gzipSync} from 'node:zlib';
+import {TerrainStore, TerrainLoadError, loadTerrainBlock} from './v8-streaming.mjs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 const dir=resolve(process.argv[2]);
@@ -37,4 +37,29 @@ for(const [cx,cy,d] of [[1240,1240,5000],[1240,1240,3000],[1240,1240,1000],[1240
   stress.push({cx,cy,d,misses,hits:fresh.hits-hits,cache:fresh.cache.size});
 }
 assert.deepEqual(stress.slice(0,6).map(v=>v.misses),[0,36,0,0,0,0]);
-console.log(JSON.stringify({status:'passed',checks,stress},null,2));
+const resilience=[];
+const compressed=readFileSync(dir+'/terrain/0.bin.gz'),spec=JSON.parse(readFileSync(dir+'/terrain/manifest.json')).tiles['0.bin.gz'];
+const response=()=>new Response(compressed);
+let attempts=0;
+const recovered=await loadTerrainBlock('tile',spec,{fetchImpl:async()=>++attempts===1?new Response(null,{status:503}):response(),delays:[0]});
+assert.deepEqual(recovered,read('0.bin.gz'));assert.equal(attempts,2);resilience.push('HTTP 503 then success');
+attempts=0;
+await assert.rejects(loadTerrainBlock('tile',spec,{fetchImpl:async()=>{attempts++;return new Response(gzipSync(Buffer.alloc(spec.bytes)));},delays:[0]}),TerrainLoadError);
+assert.equal(attempts,2);resilience.push('Wrong checksum rejected');
+await assert.rejects(loadTerrainBlock('tile',spec,{fetchImpl:async()=>new Response(compressed.subarray(0,20)),delays:[]}),TerrainLoadError);resilience.push('Truncated gzip rejected');
+attempts=0;
+await assert.rejects(loadTerrainBlock('tile',spec,{fetchImpl:async(_,{signal})=>{attempts++;return new Promise((_r,reject)=>signal.addEventListener('abort',()=>reject(Error('aborted')),{once:true}));},timeoutMs:10,delays:[0]}),TerrainLoadError);
+assert.equal(attempts,2);resilience.push('Bounded timeout');
+let fail=true,active=0,peak=0,calls=0;
+const retryStore=new TerrainStore(read('coarse.bin.gz'),async id=>{
+  active++;peak=Math.max(peak,active);const index=++calls;
+  try{await new Promise(r=>setTimeout(r,index===1?1:5));if(fail&&index===1)throw new TerrainLoadError('Injected failure');return read(id+'.bin.gz');}finally{active--;}
+});
+await assert.rejects(retryStore.build(origin,1240,1240,3000),TerrainLoadError);
+assert.equal(active,0);assert.equal(peak,4);assert.equal(retryStore.cache.size,3);
+fail=false;const beforeRetry=calls;
+const repaired=await retryStore.build(origin,1240,1240,3000);
+assert.equal(calls-beforeRetry,33);assert.deepEqual(repaired.positions,terrain(native,origin,1240,1240,3000).positions);
+assert.deepEqual(repaired.indices,terrain(native,origin,1240,1240,3000).indices);
+resilience.push('Failed batch drains, valid siblings reused and exact mesh recovered');
+console.log(JSON.stringify({status:'passed',checks,stress,resilience},null,2));

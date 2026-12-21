@@ -1,4 +1,4 @@
-name: ZUG3D V8 Terrain Streaming Cache
+name: ZUG3D V8 Terrain Streaming Resilience
 on:
   push:
     branches: [work/zug3d-v8]
@@ -124,14 +124,18 @@ jobs:
             await browser.close();
           }
           JS
+      - name: Browser streaming fault injection
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 >browser-report/fault-server.log 2>&1 &
+          node tools/v8-streaming-fault-test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v8-cache-browser-report
+          name: v8-resilience-browser-report
           path: browser-report/
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: v8-cache-diagnostic
+          name: v8-resilience-diagnostic
           path: streaming/
           retention-days: 7

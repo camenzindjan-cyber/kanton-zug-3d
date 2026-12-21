@@ -10,6 +10,27 @@ export function axis(center,distance) {
   for(let i=lo;i<=hi;i+=fine)a.add(i);
   return [...a].sort((x,y)=>x-y);
 }
+export class TerrainLoadError extends Error {}
+export async function loadTerrainBlock(url,expected,{fetchImpl=fetch,timeoutMs=10000,delays=[400,1000],onFailure=()=>{}}={}) {
+  let last;
+  for(let attempt=0;attempt<=delays.length;attempt++){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
+    try{
+      const r=await fetchImpl(url,{signal:controller.signal,cache:attempt?'reload':'default'});
+      if(!r.ok)throw Error('HTTP '+r.status);
+      const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      if(bytes.byteLength!==expected.bytes)throw Error('Unexpected raster length');
+      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+      if(digest!==expected.sha256)throw Error('Raster checksum mismatch');
+      const grid=new Float32Array(bytes);
+      if(!grid.every(Number.isFinite))throw Error('Nonfinite raster sample');
+      return grid;
+    }catch(e){last=e;onFailure(attempt+1,e);}
+    finally{clearTimeout(timer);}
+    if(attempt<delays.length)await new Promise(resolve=>setTimeout(resolve,delays[attempt]));
+  }
+  throw new TerrainLoadError('Geländeblock nicht verfügbar: '+url+' ('+last.message+')');
+}
 export class TerrainStore {
   constructor(coarse,load,cacheLimit=36) {
     if(coarse.length!==C*C)throw Error('Unexpected coarse grid length');
@@ -29,14 +50,21 @@ export class TerrainStore {
       if(this.cache.size+misses.length<=this.cacheLimit)break;
       if(!needed.has(id))this.cache.delete(id);
     }
-    for(let i=0;i<misses.length;i+=4)await Promise.all(misses.slice(i,i+4).map(async id=>{
-      this.requests++;
-      const block=await this.load(id);
-      if(!(block instanceof Float32Array)||block.length!==B*B)throw Error('Unexpected tile length '+id);
-      tiles.set(id,block);
-    }));
-    for(const id of needed){this.cache.delete(id);this.cache.set(id,tiles.get(id));}
+    let loadError;
+    for(let i=0;i<misses.length;i+=4){
+      const batch=await Promise.allSettled(misses.slice(i,i+4).map(async id=>{
+        this.requests++;
+        const block=await this.load(id);
+        if(!(block instanceof Float32Array)||block.length!==B*B||!block.every(Number.isFinite))throw new TerrainLoadError('Invalid tile '+id);
+        tiles.set(id,block);
+      }));
+      const rejected=batch.find(result=>result.status==='rejected');
+      if(rejected){loadError=rejected.reason;break;}
+    }
+    // Keep valid completed blocks, even if a sibling failed. Never commit partial geometry.
+    for(const id of needed)if(tiles.has(id)){this.cache.delete(id);this.cache.set(id,tiles.get(id));}
     while(this.cache.size>this.cacheLimit)this.cache.delete(this.cache.keys().next().value);
+    if(loadError)throw loadError;
     const positions=new Float32Array(nx*ny*3),indices=new Uint32Array((nx-1)*(ny-1)*6);
     let p=0,k=0;
     for(const y of ys)for(const x of xs){
