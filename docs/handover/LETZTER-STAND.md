@@ -161,3 +161,7 @@
 
 ### 2026-12-21 – V8 Neuaufbau freigegeben
 - Neuer Branch work/zug3d-v8 aus 7f88e1d52eccdacfd24c965b5ae3c507e073f146. Architektur: docs/V8-NEUAUFBAU.md. V7.4.0 bleibt Vergleichsreferenz. Nächster Schritt: Originalgeländedaten für Pilot auswählen, gemeinsamen Ursprung festlegen und Originalmesh-Pipeline implementieren. Keine Geometrieänderung oder Tests.
+
+
+### 2026-12-21 – V8 Terrain Pilot
+- Basis 149e59c60f841151992613a1ab424e7376a11750; Branch work/zug3d-v8. Run 50702524604, Guard 50702524635, Diagnostics 50702524578 erfolgreich. Artefakt 17396264478 lokal Python zipfile geprüft: ZIP fehlerfrei, 25/25 TIFF-SHA256 stimmen mit Manifest überein, 6250000 native 2-m-Höhenwerte. Ursprung E=2683500, N=1225500, H=553.9292602539062 m (Median laut Workflow-Manifest). Horizontal EPSG:2056, vertikal LN02 laut Assetkennung 5728, nicht unabhängig im WKT bestätigt. Keine Geometrieintegration. Nächster Schritt: vertikale Referenz beider Quellen abgleichen, TIN und MULTIPOLYGON originalgetreu in gemeinsamen Renderraum übertragen, Float32-Abweichung und Topologie prüfen. Artefakt verfällt 28.12.2026. Keine Browserprüfung oder Veröffentlichung.
