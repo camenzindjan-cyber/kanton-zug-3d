@@ -1,0 +1,78 @@
+name: ZUG3D V9.10.1 Mobile Motion QA
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths: ['tools/build-v9101.py', 'tools/test-v9101-camera.cjs', 'tools/test-v9101-motion.cjs', 'tools/package-v9101.py', '.github/workflows/zug3d-v9101-motion.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct verified mobile package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/17456525396/zip" -o base.zip
+          python tools/v9-rebuild-mobile.py base.zip mobile-extracted
+          python tools/rebuild-v98-diagnosis.py mobile-extracted
+          python tools/optimize-v981.py mobile-extracted
+          node tools/test-v981-reuse.mjs mobile-extracted
+          python tools/build-v99-profile.py mobile-extracted
+          python tools/build-v910.py mobile-extracted
+          python tools/build-v9101.py mobile-extracted
+          node tools/test-v910-fans.mjs mobile-extracted
+          node tools/test-v99-profile.mjs mobile-extracted
+          node --check mobile-extracted/map-touch.mjs
+          node --check mobile-extracted/v8-streaming.mjs
+          node --check mobile-extracted/v9-building-overlay.mjs
+      - name: Desktop and mobile profile tests plus camera regression
+        run: |
+          npm install --prefix /tmp/v9-mobile playwright@1.56.1
+          # Disable only the unrelated Microsoft apt feed (HTTP 403).
+          sudo python - <<'PY'
+          from pathlib import Path
+          import re
+          for path in Path('/etc/apt/sources.list.d').iterdir():
+              if path.suffix not in ('.list', '.sources') or not path.is_file():
+                  continue
+              active = '\n'.join(line for line in path.read_text().splitlines() if not line.lstrip().startswith('#'))
+              urls = re.findall(r'https?://[^\s]+', active)
+              if urls and all(url.startswith('https://packages.microsoft.com/ubuntu/24.04/prod') for url in urls):
+                  path.rename(path.with_name(path.name + '.disabled'))
+                  print('Disabled unrelated Microsoft apt source:', path.name)
+          PY
+          /tmp/v9-mobile/node_modules/.bin/playwright install --with-deps chromium webkit
+          python -m http.server 8770 --bind 127.0.0.1 --directory mobile-extracted >/tmp/v9-mobile-http.log 2>&1 &
+          for i in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8770/index.html -o /dev/null; then break; fi
+            sleep 1
+          done
+          set -o pipefail
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v910-browser.cjs | tee profile-browser.log
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v9101-motion.cjs | tee motion-browser.log
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v9101-camera.cjs | tee mobile-browser.log
+      - name: Build verified itch test ZIP
+        run: python tools/package-v9101.py mobile-extracted ZUG3D-V9.10.1-MOBILE-ITCH.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zug3D-v9101-itch-test
+          path: ZUG3D-V9.10.1-MOBILE-ITCH.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v9101-browser-report
+          path: |
+            v910-profile-report.json
+            profile-browser.log
+            v9101-camera-stream-report.json
+            v9101-motion-report.json
+            motion-browser.log
+            mobile-browser.log
+            /tmp/v9-mobile-http.log
