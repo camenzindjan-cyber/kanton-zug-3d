@@ -8,3 +8,6 @@
 - Run 50923469383, job 157197694291: all steps passed; Chromium desktop, Pixel 7 and iPhone WebKit profile/LOD/gesture/retry/cache, large staggered tilt moves with fixed pivot/radius/mesh key, and 20 Node tilt cases. iPhone XR and iPhone 13 backing canvas unchanged during motion, zero terrain rebuilds during held input. Actual WebGL culling comparisons matched V9.11 performance evidence (iPhone XR near building submissions 79,045 vs baseline 270,921). No physical V9.12 FPS claims.
 - CI artifacts 17490733578 (ZIP) and 17490888067 (report). Delivered private ZIP byte-identical to CI SHA256 8247b3941132653f3803dfa5462e398053675cd11eae845f06acc695fa45149c, root index.html, 120 files and CRC verified. Original measurement data unchanged.
 - Next: physical iPhone tilt in both directions, pan and pinch/rotation, sharpness and smoothness; Android physical deferred. Rollback V9.11, no production publication.
+
+## Physical iPhone V9.12 feedback | 2026-12-22
+User reports V9.12 works perfectly, but camera interaction slows/stutters at extreme zoom. Tilt correction accepted. Physical FPS or bottleneck not measured. V9.12 retained as fallback, touch behavior frozen for V9.13.
