@@ -1,0 +1,332 @@
+{
+  "scope": "matched 760x640 CPU raster; eight exterior views plus top and bottom per building; no physical visual measurement or WebGL lighting check",
+  "renderer_selftests": 12,
+  "view_pairs": 50,
+  "features": [
+    {
+      "fid": 1135,
+      "views": [
+        {
+          "view": "N",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 26.321484890164633
+        },
+        {
+          "view": "NE",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 26.321484890164633
+        },
+        {
+          "view": "E",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 26.321484890164633
+        },
+        {
+          "view": "SE",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 26.321484890164633
+        },
+        {
+          "view": "S",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 26.321484890164633
+        },
+        {
+          "view": "SW",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 26.321484890164633
+        },
+        {
+          "view": "W",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 26.321484890164633
+        },
+        {
+          "view": "NW",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 26.321484890164633
+        },
+        {
+          "view": "Oben",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 26.321484890164633
+        },
+        {
+          "view": "Unten",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 26.321484890164633
+        }
+      ]
+    },
+    {
+      "fid": 1179,
+      "views": [
+        {
+          "view": "N",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 10.125713847775563
+        },
+        {
+          "view": "NE",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 10.125713847775563
+        },
+        {
+          "view": "E",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 10.125713847775563
+        },
+        {
+          "view": "SE",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 10.125713847775563
+        },
+        {
+          "view": "S",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 10.125713847775563
+        },
+        {
+          "view": "SW",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 10.125713847775563
+        },
+        {
+          "view": "W",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 10.125713847775563
+        },
+        {
+          "view": "NW",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 10.125713847775563
+        },
+        {
+          "view": "Oben",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 10.125713847775563
+        },
+        {
+          "view": "Unten",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 10.125713847775563
+        }
+      ]
+    },
+    {
+      "fid": 1519,
+      "views": [
+        {
+          "view": "N",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 17.648727941699377
+        },
+        {
+          "view": "NE",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 17.648727941699377
+        },
+        {
+          "view": "E",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 17.648727941699377
+        },
+        {
+          "view": "SE",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 17.648727941699377
+        },
+        {
+          "view": "S",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 17.648727941699377
+        },
+        {
+          "view": "SW",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 17.648727941699377
+        },
+        {
+          "view": "W",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 17.648727941699377
+        },
+        {
+          "view": "NW",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 17.648727941699377
+        },
+        {
+          "view": "Oben",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 17.648727941699377
+        },
+        {
+          "view": "Unten",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 17.648727941699377
+        }
+      ]
+    },
+    {
+      "fid": 1830,
+      "views": [
+        {
+          "view": "N",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 13.997550286053578
+        },
+        {
+          "view": "NE",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 13.997550286053578
+        },
+        {
+          "view": "E",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 13.997550286053578
+        },
+        {
+          "view": "SE",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 13.997550286053578
+        },
+        {
+          "view": "S",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 13.997550286053578
+        },
+        {
+          "view": "SW",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 13.997550286053578
+        },
+        {
+          "view": "W",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 13.997550286053578
+        },
+        {
+          "view": "NW",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 13.997550286053578
+        },
+        {
+          "view": "Oben",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 13.997550286053578
+        },
+        {
+          "view": "Unten",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 13.997550286053578
+        }
+      ]
+    },
+    {
+      "fid": 3135,
+      "views": [
+        {
+          "view": "N",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 18.784395120553288
+        },
+        {
+          "view": "NE",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 18.784395120553288
+        },
+        {
+          "view": "E",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 18.784395120553288
+        },
+        {
+          "view": "SE",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 18.784395120553288
+        },
+        {
+          "view": "S",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 18.784395120553288
+        },
+        {
+          "view": "SW",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 18.784395120553288
+        },
+        {
+          "view": "W",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 18.784395120553288
+        },
+        {
+          "view": "NW",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 18.784395120553288
+        },
+        {
+          "view": "Oben",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 18.784395120553288
+        },
+        {
+          "view": "Unten",
+          "silhouette_pixels": 0,
+          "rgb_pixels": 0,
+          "pixels_per_metre": 18.784395120553288
+        }
+      ]
+    }
+  ]
+}
