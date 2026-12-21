@@ -1,0 +1,8 @@
+# V9.9 building / terrain contact | 2026-12-21
+Branch work/zug3d-v9. Read-only; no runtime or measured geometry edits.
+- Existing datasets: original Building_solid WKB pilot SHA256 8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29, EPSG:2056; existing terrain source SHA256 78580ab782a1bbcfe27eadf04633b0d5e5854e311e3468c5859cc0a1bed4b294. Verified all 101 blocks and coarse sample equivalence; no new data sources.
+- Local Python 3.12.16 / NumPy 2.3.5, six self-tests, all 3,459 buildings, 271,570 WKB faces, 213,103 sample points, 100% raster coverage. Compared sampled lower/upper surface envelope to native 2 m triangulated terrain; lower envelope also compared to 20 m overview approximation.
+- 0 buildings with all sampled lower envelope >1 m above native terrain; 0 with all sampled upper envelope >1 m below terrain. 979 all sampled lower points >1 m below native terrain; 2,428 with mixed >+1 m and <-1 m lower points. These are screening flags, not proven foundation errors; basements, roof-only boundary samples, overhangs, terrain interpolation, and source alignment may affect results.
+- 1,567 building sample sets have >1 m maximum 20 m overview/native terrain difference; the highest is FID 1324 (9.57 m). Next priority: inspect highest LOD deviations before choosing a geometry-preserving rendering optimization. No height shifts.
+- Full local report SHA256 eac280509fd5af1fd0238436434c5fe6730d32effba7407c9f1ff1473b772bfa. Reproducible script tools/v99-ground-contact.py, summary docs/v99-ground-contact-summary.json. CI full-report run 50902582312 (in_progress); not yet claimed complete.
+- Physical V9.9 iPhone test still pending, Android deferred. No release.
