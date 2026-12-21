@@ -129,3 +129,8 @@
 - Workflow A Run 50698628075, Commit `75021af873cbd75a1be419ba59b29215ec121655`, Erfolg; Syntax, Live-STAC und Artefakt-Upload bestanden. Artefakt 17395985102 lokal mit Python ZIP-Integrität und JSON-Auswertung geprüft; keine Katalogfehler.
 - Gebäude 231 Items/589 Assets, Gelände 1956/7824, TLM 7/25; alle 26 bekannten Blattkennungen haben exakt einen 2025-GDB-ZIP-Kandidaten. Kein Nachweis der tatsächlichen V7.4.0-Quelldateien.
 - Workflow B Pilot: ausschliesslich Blatt 1131-23 (2025), offizieller Kataloglink, 100 MiB Downloadlimit, ZIP-Prüfung und SHA-256, Artefaktaufbewahrung 7 Tage. Live-Test ausstehend; keine Geometrieintegration, kein Release.
+
+
+### 2026-12-21 – Pilotprüfung und Extraktion
+- B Run 50699193495 erfolgreich, Artefakt 17395626586 (19923037 Bytes). C Run 50699402671 erfolgreich, Bericht 17395950943 lokal ausgelesen. GDAL 3.12.2, EPSG:2056 für alle Layer; Building_solid 3459, Roof_solid 7363, Roof 7362, Floor 3459, Wall 3459. SHA-256 der Quelle: 5a4b3bf464d42bfb05da633315be3159b22c5b6c2f57a74a332b7d2851310b3c. Guard und Runner Diagnostics erfolgreich für C.
+- D Pilotextraktion implementiert: Building_solid allein, ISO-WKB verlustfreier Serialisierungs-Roundtrip, TIN-Dreieckstruktur und endliche Koordinaten prüfen, gzip JSONL, Fehlerbericht. Kein CRS-Wechsel, keine Reparatur, keine Integration. Live-Test ausstehend; keine vollständige Topologieprüfung. Eingabeartefakt läuft am 28.12.2026 ab.
