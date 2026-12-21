@@ -1,0 +1,103 @@
+name: ZUG3D V8 Demand Rendering
+on:
+  push:
+    branches: [work/zug3d-v8]
+    paths: ['.github/workflows/zug3d-v8-demand.yml']
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reassemble verified LOD parts
+        run: |
+          echo 'ecd825d6f024983d79deb9182af0f5dd401b7d5706a9201692890302aebe27eb  zug3d-v8-lod.part00' | sha256sum -c -
+          echo '2b7cf6f13d0926762c2fb527ff21172ae0c2058fedcc5feab1420eff76623f4e  zug3d-v8-lod.part01' | sha256sum -c -
+          cat zug3d-v8-lod.part00 zug3d-v8-lod.part01 > zug3d-v8-lod.html
+      - name: Verify exact local pilot
+        run: echo '9783f7ea76d5347035ce2b418bf0f3a78779bb0d729124ae1a6699ee4215453f  zug3d-v8-lod.html' | sha256sum -c -
+      - name: Apply demand rendering candidate
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('zug3d-v8-lod.html')
+          s=p.read_text()
+          old="addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});renderer.setAnimationLoop(()=>{controls.update();updateGround();renderer.render(scene,camera)});"
+          new="let pending=0,dirty=true,settle=0;const status=document.getElementById('status');status.dataset.renderCount='0';function invalidate(){dirty=true;if(!pending)pending=requestAnimationFrame(frame);}function frame(){pending=0;dirty=false;const moving=controls.update();updateGround(true);renderer.render(scene,camera);status.dataset.renderCount=String(Number(status.dataset.renderCount)+1);if(moving||dirty){settle=0;invalidate();}else if(settle++<2)invalidate();}controls.addEventListener('change',()=>{settle=0;invalidate();});controls.addEventListener('end',()=>{settle=0;invalidate();});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);settle=0;invalidate();});invalidate();"
+          assert s.count(old)==1
+          p.write_text(s.replace(old,new))
+          PY
+          echo '349bf18ea042323b9943427b5cb9f6e6c8f42c5fc82aeecac76a6e01f6fd0436  zug3d-v8-lod.html' | sha256sum -c -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser smoke test
+        run: |
+          mkdir -p browser-report
+          python3 -m http.server 8765 --bind 127.0.0.1 >browser-report/server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import {writeFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const errors=[], report={errors, status:'failed'};
+          const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+          try {
+            const page=await browser.newPage({viewport:{width:1280,height:800}});
+            page.on('pageerror',e=>errors.push(String(e)));
+            page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+            await page.goto('http://127.0.0.1:8765/zug3d-v8-lod.html',{timeout:60000});
+            await page.waitForFunction(()=>document.querySelector('#status')?.textContent==='Diagnoseansicht – kein Release',{},{timeout:60000});
+            const canvas=page.locator('canvas');
+            await canvas.waitFor({state:'visible'});
+            report.webgl=await canvas.evaluate(c=>!!(c.getContext('webgl2')||c.getContext('webgl')));
+            assert(report.webgl);
+            await page.waitForTimeout(1500);
+            const before=await canvas.screenshot({path:'browser-report/before.png'});
+            await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(850,470,{steps:15});await page.mouse.up();
+            await page.waitForTimeout(1000);
+            const after=await canvas.screenshot({path:'browser-report/after.png'});
+            assert(!before.equals(after),'Camera interaction did not change image');
+            assert.equal(errors.length,0,errors.join('\n'));
+            const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+            mobile.on('pageerror',e=>errors.push(String(e)));
+            mobile.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+            const start=Date.now();
+            await mobile.goto('http://127.0.0.1:8765/zug3d-v8-lod.html',{timeout:60000});
+            await mobile.waitForFunction(()=>document.querySelector('#status')?.dataset.lod,{},{timeout:60000});
+            report.mobileReadyMs=Date.now()-start;
+            const state=()=>mobile.locator('#status').evaluate(e=>({lod:e.dataset.lod,triangles:Number(e.dataset.triangles)}));
+            report.bands=[await state()];
+            const cdp=await mobile.context().newCDPSession(mobile);
+            for(let i=0;i<12;i++){
+              await cdp.send('Input.synthesizePinchGesture',{x:195,y:420,scaleFactor:1.5,gestureSourceType:'touch'});
+              await mobile.waitForTimeout(350);
+              report.bands.push(await state());
+            }
+            assert(new Set(report.bands.map(x=>x.lod)).size>1,'No LOD transition observed');
+            await mobile.waitForTimeout(10000);
+            const count=()=>mobile.locator('#status').evaluate(e=>Number(e.dataset.renderCount));
+            const idleStart=await count();
+            await mobile.waitForTimeout(3000);
+            report.idleRenders=(await count())-idleStart;
+            assert.equal(report.idleRenders,0,'Idle renderer still active');
+            report.mobileHeap=await mobile.evaluate(()=>performance.memory?.usedJSHeapSize??null);
+            report.mobileFrameIntervalsMs=await mobile.evaluate(()=>new Promise(resolve=>{const a=[];let last=performance.now();function tick(t){a.push(t-last);last=t;if(a.length===60)resolve(a);else requestAnimationFrame(tick)}requestAnimationFrame(tick)}));
+            await mobile.screenshot({path:'browser-report/mobile.png'});
+            assert.equal(errors.length,0,errors.join('\n'));
+            report.status='passed';
+          } finally {
+            writeFileSync('browser-report/result.json',JSON.stringify(report,null,2));
+            await browser.close();
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v8-browser-report
+          path: browser-report/
