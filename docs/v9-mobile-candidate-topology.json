@@ -1,0 +1,96 @@
+{
+  "version": "V9.7.1",
+  "scope": "Exact float32 rendered vertex equality; no tolerance, no intersection/visual check; diagnostic only",
+  "results": {
+    "1135": {
+      "original": {
+        "triangles": 40,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 2,
+        "sameDirectionPairs": 1,
+        "degenerateTriangles": 2,
+        "duplicateTriangles": 0
+      },
+      "candidate": {
+        "triangles": 38,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "sameDirectionPairs": 0,
+        "degenerateTriangles": 0,
+        "duplicateTriangles": 0
+      }
+    },
+    "1179": {
+      "original": {
+        "triangles": 84,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 9,
+        "sameDirectionPairs": 0,
+        "degenerateTriangles": 9,
+        "duplicateTriangles": 0
+      },
+      "candidate": {
+        "triangles": 76,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "sameDirectionPairs": 0,
+        "degenerateTriangles": 0,
+        "duplicateTriangles": 0
+      }
+    },
+    "1519": {
+      "original": {
+        "triangles": 84,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 5,
+        "sameDirectionPairs": 0,
+        "degenerateTriangles": 8,
+        "duplicateTriangles": 4
+      },
+      "candidate": {
+        "triangles": 76,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "sameDirectionPairs": 0,
+        "degenerateTriangles": 0,
+        "duplicateTriangles": 0
+      }
+    },
+    "1830": {
+      "original": {
+        "triangles": 350,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "sameDirectionPairs": 0,
+        "degenerateTriangles": 1,
+        "duplicateTriangles": 0
+      },
+      "candidate": {
+        "triangles": 350,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "sameDirectionPairs": 0,
+        "degenerateTriangles": 0,
+        "duplicateTriangles": 0
+      }
+    },
+    "3135": {
+      "original": {
+        "triangles": 91,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 3,
+        "sameDirectionPairs": 0,
+        "degenerateTriangles": 0,
+        "duplicateTriangles": 1
+      },
+      "candidate": {
+        "triangles": 90,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "sameDirectionPairs": 0,
+        "degenerateTriangles": 0,
+        "duplicateTriangles": 0
+      }
+    }
+  }
+}
