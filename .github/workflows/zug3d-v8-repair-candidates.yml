@@ -2,7 +2,7 @@ name: ZUG3D V8 Isolated Mesh Repair Candidates
 on:
   push:
     branches: [work/zug3d-v8]
-    paths: ['.github/workflows/zug3d-v8-repair-candidates.yml', 'tools/v8-mesh-repair-candidates.py']
+    paths: ['.github/workflows/zug3d-v8-repair-candidates.yml', 'tools/v8-mesh-repair-candidates.py', 'tools/v8-repair-viewer-export.py']
 permissions:
   contents: read
   actions: read
@@ -36,6 +36,8 @@ jobs:
           echo '9aefb717e388f9ce5c5496b8b2b9fb219caaed355f8149fd265a7e4ecd992b80  repair-report/result.json' | sha256sum -c -
           echo '0deb565cec2524b5849d43399f8f7fb5ab622ca148c303bdbd52dd47c6e4ba52  repair-report/candidate-meshes.json' | sha256sum -c -
           echo '8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29  pilot.zip' | sha256sum -c -
+      - name: Export verified viewer data
+        run: python tools/v8-repair-viewer-export.py pilot.zip audit.json repair-report repair-report/viewer-data.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
