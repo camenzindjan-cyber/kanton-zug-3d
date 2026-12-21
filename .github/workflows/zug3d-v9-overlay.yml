@@ -152,6 +152,26 @@ jobs:
             }finally{await browser.close();}
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
+      - name: Vendor local Three.js and verify offline startup
+        run: |
+          bash tools/v9-vendor-three.sh repair-report
+          python -m http.server 8769 --directory repair-report >/tmp/v9-offline.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('/tmp/v9-browser/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+              const external=[],errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              await page.route('**/*',r=>{if(new URL(r.request().url()).origin==='http://127.0.0.1:8769')return r.continue();external.push(r.request().url());return r.abort();});
+              await page.goto('http://127.0.0.1:8769/index.html');
+              await page.waitForSelector('#status[data-stream-state=ready][data-lod]');
+              assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
       - name: Print measured performance and package itch diagnostic
         run: |
           cat repair-report/v9-performance.json
@@ -160,7 +180,7 @@ jobs:
           import zipfile,hashlib
           root=Path('repair-report')
           files=[root/'index.html',root/'v9-building-overlay.mjs',root/'candidate-meshes.json',*sorted((root/'render').rglob('*')),*sorted((root/'terrain').rglob('*'))]
-          files += sorted(root.glob('v8-streaming.mjs'))
+          files += sorted(root.glob('v8-streaming.mjs')) + sorted((root/'vendor').rglob('*'))
           assert (root/'v8-streaming.mjs').is_file()
           with zipfile.ZipFile('zug3d-v9-itch-test.zip','w',zipfile.ZIP_DEFLATED) as z:
               for p in files:
