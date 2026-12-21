@@ -269,3 +269,7 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
 
 ### 2026-12-21 – V8 Chromium-Pilot
 - HTML-Upload im Repository-Root; SHA256-Prüfung erfolgreich. Browserlauf 50707456366 scheiterte bei Playwright 1.51.1 auf Ubuntu 26.04 (Installationslog). Runner auf ubuntu-24.04 festgelegt, Commit fc306ed90f968f929c524335b5d03e362d308ef0. Lauf 50709321485 erfolgreich: Chromium, WebGL-Kontext, Kamerabildänderung, keine erfassten JS-/Konsolenfehler. Artefakt 17399352937 enthält Browserbericht und Screenshots. Guard 50709321423 und Diagnostics 50709321435 erfolgreich. Software-Rendering, kein mobiler Leistungsnachweis. Diagnoseversion, keine Freigabe. Nächster Schritt: Topologie und Problem-FIDs 1135, 1179, 1519 sowie Gelände-LOD prüfen. Keine Messgeometrieänderung durch CI-Fix.
+
+
+### 2026-12-21 – V8 Polygon-Topologie lokal
+Python/NumPy, D-Artefakt 17395422963, acht MULTIPOLYGON-FIDs. Exakte XYZ-Ringkanten, Nullkanten separat, SVD-Rangschwelle 1e-9 m. Virtuelle Auslassung degenerierter Flächen: FID 1135 (2) und 1519 (8) jeweils 0 offene und 0 mehrfach belegte Kanten; FID 1179 (9) danach 3 offene, 0 mehrfach belegte Kanten. Übrige fünf FIDs behalten mehrfach belegte Kanten. Keine Reparatur, keine Selbstschnittprüfung oder Dichtheitszertifizierung. Nächster Schritt: gültige Flächen diagnostisch integrieren, FID 1179 separat prüfen. Lokale Berichte v8-topology-audit.py/json; noch nicht im Repo.
