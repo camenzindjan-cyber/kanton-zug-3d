@@ -1,0 +1,115 @@
+{
+  "source_zip_sha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+  "audit_sha256": "8447e0282eb64e1dce7aaa3077c628e788d35136908ffb652e7308ef45f1dfc6",
+  "method": "exact rational interval, final Euclidean length rounded to binary64; not displacement or clearance",
+  "segments": [
+    {
+      "fid": 1179,
+      "face_indices": [
+        18,
+        74
+      ],
+      "kind": "noncoplanar_edge_contact",
+      "intersection_segment_m": 7.385099999999512
+    },
+    {
+      "fid": 1179,
+      "face_indices": [
+        18,
+        76
+      ],
+      "kind": "noncoplanar_edge_contact",
+      "intersection_segment_m": 4.431499999991502
+    },
+    {
+      "fid": 1727,
+      "face_indices": [
+        199,
+        217
+      ],
+      "kind": "noncoplanar_crossing",
+      "intersection_segment_m": 2.719412127462013
+    },
+    {
+      "fid": 1727,
+      "face_indices": [
+        200,
+        217
+      ],
+      "kind": "noncoplanar_crossing",
+      "intersection_segment_m": 5.388562339157939
+    },
+    {
+      "fid": 1727,
+      "face_indices": [
+        201,
+        217
+      ],
+      "kind": "noncoplanar_crossing",
+      "intersection_segment_m": 0.00302560707316501
+    },
+    {
+      "fid": 1727,
+      "face_indices": [
+        202,
+        217
+      ],
+      "kind": "noncoplanar_crossing",
+      "intersection_segment_m": 7.424190942042491e-05
+    },
+    {
+      "fid": 1830,
+      "face_indices": [
+        242,
+        244
+      ],
+      "kind": "noncoplanar_edge_contact",
+      "intersection_segment_m": 17.1929999999993
+    },
+    {
+      "fid": 1830,
+      "face_indices": [
+        242,
+        349
+      ],
+      "kind": "noncoplanar_edge_contact",
+      "intersection_segment_m": 0.00900000000547152
+    },
+    {
+      "fid": 3313,
+      "face_indices": [
+        33,
+        46
+      ],
+      "kind": "noncoplanar_edge_contact",
+      "intersection_segment_m": 0.2088776290608393
+    },
+    {
+      "fid": 3313,
+      "face_indices": [
+        33,
+        47
+      ],
+      "kind": "noncoplanar_crossing",
+      "intersection_segment_m": 0.0029572098590763397
+    },
+    {
+      "fid": 3313,
+      "face_indices": [
+        47,
+        68
+      ],
+      "kind": "noncoplanar_crossing",
+      "intersection_segment_m": 0.003000000295855462
+    },
+    {
+      "fid": 3313,
+      "face_indices": [
+        47,
+        69
+      ],
+      "kind": "noncoplanar_edge_contact",
+      "intersection_segment_m": 0.004212492561675175
+    }
+  ]
+}
