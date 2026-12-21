@@ -169,3 +169,7 @@
 
 ### 2026-12-21 – V8 Chromium-Pilot
 - HTML-Upload im Repository-Root; SHA256-Prüfung erfolgreich. Browserlauf 50707456366 scheiterte bei Playwright 1.51.1 auf Ubuntu 26.04 (Installationslog). Runner auf ubuntu-24.04 festgelegt, Commit fc306ed90f968f929c524335b5d03e362d308ef0. Lauf 50709321485 erfolgreich: Chromium, WebGL-Kontext, Kamerabildänderung, keine erfassten JS-/Konsolenfehler. Artefakt 17399352937 enthält Browserbericht und Screenshots. Guard 50709321423 und Diagnostics 50709321435 erfolgreich. Software-Rendering, kein mobiler Leistungsnachweis. Diagnoseversion, keine Freigabe. Nächster Schritt: Topologie und Problem-FIDs 1135, 1179, 1519 sowie Gelände-LOD prüfen. Keine Messgeometrieänderung durch CI-Fix.
+
+
+### 2026-12-21 – V8 Diagnose-Browserprüfung
+- Commit 150779f934521e7b426ecbe84b9c29b2a609d75a, Run 50711008225, Chromium/Playwright 1.51.1 auf Ubuntu 24.04. Alle Job-Schritte erfolgreich, inklusive SHA256 und Smoke-Test. Artefakt 17400786090 vorhanden, Inhalt in dieser Sitzung nicht separat geprüft. Vorherige Pilot-HTML bleibt erhalten. Kein Nachweis vollständiger Mesh-Gültigkeit oder mobiler Leistung. Nächster Schritt: dynamisches Gelände-LOD, Nahtprüfung und mobile Tests. Keine Freigabe.
