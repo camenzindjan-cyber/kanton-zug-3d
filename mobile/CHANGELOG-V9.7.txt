@@ -1,0 +1,1 @@
+Direct index writes instead of temporary arrays; synthetic rotation and tilt tests passed. Browser and device tests pending. V9.6 rollback.
