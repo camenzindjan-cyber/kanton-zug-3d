@@ -181,3 +181,7 @@ Basis 8f48157cd77f6c0443974708b0e230b4e371c4ab. Lokaler Generator v8-build-lod.p
 
 ### 2026-12-21 – V8 LOD Browser-Smoke-Test
 Commit 51676c3bae648b3c171265b02c72f676424d67ed, Run 50711741928: alle Chromium-Job-Schritte erfolgreich, inklusive Zusammenführung und SHA256-Prüfung. Artefakt 17400272815 vorhanden (655150 Bytes), Inhalt noch nicht separat geprüft. Software-Rendering Ubuntu 24.04/Playwright 1.51.1. Kein gezielter LOD-Bandwechsel oder mobiler Leistungsnachweis. Nächster Schritt: gezielte LOD- und Touch-Tests mit Messbericht. Keine Freigabe.
+
+
+### 2026-12-21 – LOD-Interaktion
+Run 50712213830, Commit 57dc0a079dcf292893b2394e3572bc786591f196, Artefakt 17400544390 result.json gelesen: passed, WebGL true, errors [], Touch-Pinch 20→10→4→2 m, 125000→145800→217800→369800 Geländedreiecke. Chromium-Mobil-Emulation 390×844 DPR2, Software-Rendering: Ready 17329 ms, JS-Heap 167000000 Bytes, 60 rAF-Intervalle überwiegend 467–483 ms. Kein echter Geräte-RAM oder GPU-FPS-Nachweis. Performance auffällig langsam; nächste Priorität Render-on-demand und reale Gerätetests, danach Mesh-Validierung. Keine Freigabe.
