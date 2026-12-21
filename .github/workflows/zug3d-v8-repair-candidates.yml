@@ -43,6 +43,38 @@ jobs:
           cp zug3d-v8-repair-viewer.html repair-report/index.html
           python -c "from pathlib import Path; s=Path('repair-report/index.html').read_text(); Path('/tmp/viewer.js').write_text(s.split('<script>')[1].split('</script>')[0])"
           node --check /tmp/viewer.js
+      - name: Browser smoke test
+        run: |
+          npm install --prefix /tmp/v8-browser playwright@1.56.1
+          /tmp/v8-browser/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8765 --directory repair-report >/tmp/v8-http.log 2>&1 &
+          node <<'JS'
+          const { chromium } = require('/tmp/v8-browser/node_modules/playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            try {
+              const page = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              await page.goto('http://127.0.0.1:8765/index.html');
+              await page.waitForFunction(()=>document.querySelector('#building').options.length===11);
+              for(let i=0;i<11;i++){
+                await page.selectOption('#building',String(i));
+                assert.match(await page.locator('#status').innerText(),/FID /);
+                assert.ok(await page.locator('#original').evaluate(c=>c.width>0&&c.height>0));
+              }
+              await page.click('#reset');
+              const c=page.locator('#original');
+              const before=await c.evaluate(e=>e.toDataURL());
+              await c.dispatchEvent('wheel',{deltaY:-300});
+              assert.notEqual(await c.evaluate(e=>e.toDataURL()),before);
+              await page.screenshot({path:'repair-report/browser-mobile.png',fullPage:true});
+              assert.deepEqual(errors,[]);
+              console.log('Chromium mobile viewport: 11 selections, autoload, canvas, wheel and reset passed');
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
