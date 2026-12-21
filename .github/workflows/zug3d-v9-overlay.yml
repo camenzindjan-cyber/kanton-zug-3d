@@ -191,6 +191,13 @@ jobs:
               assert 'index.html' in z.namelist()
           print('ZIP SHA256',hashlib.sha256(Path('zug3d-v9-itch-test.zip').read_bytes()).hexdigest())
           PY
+      - name: Test extracted ZIP on Chromium and WebKit
+        run: |
+          /tmp/v9-browser/node_modules/.bin/playwright install --with-deps webkit
+          mkdir -p /tmp/v9-extracted
+          unzip -q zug3d-v9-itch-test.zip -d /tmp/v9-extracted
+          python -m http.server 8770 --directory /tmp/v9-extracted >/tmp/v9-extracted.log 2>&1 &
+          NODE_PATH=/tmp/v9-browser/node_modules node tools/v9-test-extracted-package.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: v9-itch-test
