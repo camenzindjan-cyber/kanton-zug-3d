@@ -289,3 +289,7 @@ Commit 51676c3bae648b3c171265b02c72f676424d67ed, Run 50711741928: alle Chromium-
 
 ### 2026-12-21 – LOD-Interaktion
 Run 50712213830, Commit 57dc0a079dcf292893b2394e3572bc786591f196, Artefakt 17400544390 result.json gelesen: passed, WebGL true, errors [], Touch-Pinch 20→10→4→2 m, 125000→145800→217800→369800 Geländedreiecke. Chromium-Mobil-Emulation 390×844 DPR2, Software-Rendering: Ready 17329 ms, JS-Heap 167000000 Bytes, 60 rAF-Intervalle überwiegend 467–483 ms. Kein echter Geräte-RAM oder GPU-FPS-Nachweis. Performance auffällig langsam; nächste Priorität Render-on-demand und reale Gerätetests, danach Mesh-Validierung. Keine Freigabe.
+
+
+### 2026-12-21 – Demand-Rendering
+Fehler Run 50712924888 laut Nutzerlog: 9 statt 0 Render-Aufrufe in 3 s nach 10 s Wartezeit. Fix 823a04aa82427f793345abf9f4b212752c9f533b: ereignisgesteuerte Einzelbilder, Damping und AutoRotate deaktiviert. Run 50713237562 alle Schritte erfolgreich, inklusive unveränderter Null-Idle-Assertion, Kamera und LOD. Artefakt 17400464187 vorhanden, Messwerte und Kandidatenhash noch separat auszuwerten. Keine Geometrieänderung oder Release. Nächster Schritt: Startzeit und Speicherprofil, echte Geräteprüfung.
