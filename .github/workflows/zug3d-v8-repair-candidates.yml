@@ -69,6 +69,28 @@ jobs:
               const before=await c.evaluate(e=>e.toDataURL());
               await c.dispatchEvent('wheel',{deltaY:-300});
               assert.notEqual(await c.evaluate(e=>e.toDataURL()),before);
+              await page.click('#reset');
+              const box=await c.boundingBox();
+              const x=Math.round(box.x+box.width/2),y=Math.round(box.y+box.height/2);
+              const session=await page.context().newCDPSession(page);
+              const touch=(type,points)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:points});
+              const point=(x,y,id)=>({x,y,id});
+              const initial=await c.evaluate(e=>e.toDataURL());
+              await touch('touchStart',[point(x-20,y,1),point(x+20,y,2)]);
+              await touch('touchMove',[point(x-65,y,1),point(x+65,y,2)]);
+              await touch('touchEnd',[]);
+              assert.notEqual(await c.evaluate(e=>e.toDataURL()),initial,'pinch must change projection');
+              await page.click('#reset');
+              const rotation=await c.evaluate(e=>e.toDataURL());
+              await touch('touchStart',[point(x,y,1)]);
+              await touch('touchMove',[point(x+45,y+20,1)]);
+              await touch('touchEnd',[]);
+              assert.notEqual(await c.evaluate(e=>e.toDataURL()),rotation,'drag must rotate projection');
+              await page.click('#reset');
+              for(let i=0;i<11;i++){
+                await page.selectOption('#building',String(i));
+                await page.screenshot({path:'repair-report/building-'+i+'.png',fullPage:true});
+              }
               await page.screenshot({path:'repair-report/browser-mobile.png',fullPage:true});
               assert.deepEqual(errors,[]);
               console.log('Chromium mobile viewport: 11 selections, autoload, canvas, wheel and reset passed');
