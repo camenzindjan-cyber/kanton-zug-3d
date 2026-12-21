@@ -5,3 +5,8 @@ Branch work/zug3d-v9. User reports physical iPhone movement lag in otherwise wor
 - ZIP 120 root-relative entries, CRC and runtime hashes verified, SHA256 513008721e4a277eb804f51eac1a4c4b25df2d46904368c67087d9f436e575c6. Rollback original V9.10. Not delivered until browser gate.
 - CI 50909592922 (in_progress): three profile/overview/fallback tests, two held-gesture tests measuring actual canvas pixel count/no rebuilds while held and full restore/cancel, two mobile camera/retry/LOD tests. Physical FPS not measured.
 - Next: review CI and deliver if green, user physical iPhone retest. Android deferred.
+
+## CI confirmation and delivery
+- Run 50909592922, job 157150529188: PASS all steps. All three overview/profile/fallback tests, two held-gesture tests, two camera LOD/retry/cache regressions passed. Actual canvas pixel reduction while moving: Pixel 7 emulation 48.24% (539,720→279,350), iPhone 13 emulation 64.04% (582,660→209,547); zero terrain builds while held, exactly one on release, full idle resolution restored. Recorded test sequence ended with four builds and zero stale builds on both profiles (previous V9.10 16/17 builds and four stale builds); no physical FPS claim.
+- CI ZIP artifact 17485571319; browser report 17485880155. Delivered ZIP identical to CI SHA256 513008721e4a277eb804f51eac1a4c4b25df2d46904368c67087d9f436e575c6. Root index, CRC, 120 files verified. Not published.
+- Next: physical iPhone movement test to verify whether lag is resolved; Android deferred. V9.10 rollback unchanged.
