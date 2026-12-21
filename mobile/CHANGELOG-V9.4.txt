@@ -1,0 +1,1 @@
+Android: DPR cap 1/1.25, no MSAA, low-power GPU hint; pause hidden rendering, recover WebGL context by reload. iOS DPR unchanged. Geometry and touch module unchanged. Static tests only; physical Android test pending. Rollback: V9.2 or V9.3.
