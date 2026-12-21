@@ -1,0 +1,7 @@
+# V9.11 spatial building culling | 2026-12-21
+- Branch: work/zug3d-v9; baseline and rollback V9.10.2 (physical sharpness confirmed). No main changes or release.
+- Implemented: 24 spatial building batches, 750 m cells, conservative bounding spheres; 5 selectable candidates remain separate, 6 blocked. All 3,459 building geometries and normals preserved; no modifications to measurement geometry or iOS resolution. Only index.html and v9-building-overlay.mjs changed; 117 other runtime files unchanged.
+- Local Node study: 160 camera poses, portrait 350 m distance mean estimated submitted building triangles 270,926 -> 59,290 (78.1% fewer). Estimated draw calls 1.1 -> 4.7; at 6,964 m 3.8 -> 20.2. These are calculated frustum estimates, not observed GPU FPS.
+- Local syntax, exact buffer and normal comparison, conservative sphere coverage, five profile variants, six blocked, ten reset cycles passed. Terrain: 16 builds, 37,405 center checks, 1,496,895 unchanged cells, four fallbacks passed. ZIP root index, CRC and runtime hashes verified, 120 files, SHA256 a012863eca808e25b65b07bd236e421337148bf520941c0f903439119f254426. Not delivered pending CI.
+- Browser CI run 50915543297 started: compare actual submitted building triangles and draw calls in Chromium desktop and WebKit iPhone XR emulation, identical camera poses and backing canvas, full mobile sharpness and gesture regression.
+- Open: CI result, physical iPhone smoothness and FPS; physical Android deferred. Release gate remains closed; deliver ZIP only after green.
