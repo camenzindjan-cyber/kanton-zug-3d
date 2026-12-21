@@ -1,0 +1,1 @@
+V9.8-DIAG: Four separate review-only hypotheses (FID 129, 1871, 2741, 3124). Original geometry default; individual opt-in and reset. Existing five candidates retained. FID 1727/3313 blocked. No production adoption. Rollback V9.7.1.
