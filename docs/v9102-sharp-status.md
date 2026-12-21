@@ -1,0 +1,6 @@
+# V9.10.2 sharp iOS | 2026-12-21
+Branch work/zug3d-v9. Physical iPhone feedback: blur after adaptive motion update; screenshot HUD idle. Exact cause on physical device not independently measured.
+- iOS device pixel ratio capped at 2 instead of 1.5 at rest, no reduction during moving/held touch. For DPR 2 devices (iPhone XR class), canvas backing matches device pixels; retained antialiasing and all existing deferred rebuild scheduling. Android adaptive profile unchanged, physical Android deferred. Existing information panel shows actual render DPR. Trade-off: iOS GPU pixel work increases versus V9.10.1; physical smoothness unknown.
+- Only index.html changed; 118 files unchanged, including touch lifecycle, original building/terrain geometry and native-center data. Local JS syntax, 16 terrain builds, fallback, profile gates/reset passed. ZIP root index/CRC/120 files verified, SHA256 e451806cfd8a0fd7a1cab1c8246652d300fecfed4a2df8194aa1602b0bedce6d. Not delivered until CI.
+- CI 50913389309 (in_progress): desktop and mobile profile/terrain, iPhone XR and iPhone 13 unchanged actual backing canvas during held motion, Android adaptive canvas, no rebuild while held / one after release, cancel, full camera and LOD regression. No hardware FPS claims.
+- Next: deliver tested ZIP if green; user compare sharpness and lag. V9.10.1 rollback, no publication.
