@@ -2,7 +2,7 @@ name: ZUG3D V8 Browser Pilot
 on:
   push:
     branches: [work/zug3d-v8]
-    paths: ['zug3d-v8-pilot.html', '.github/workflows/zug3d-v8-browser.yml']
+    paths: ['zug3d-v8-diagnostic.html', '.github/workflows/zug3d-v8-browser.yml']
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify exact local pilot
-        run: echo 'aa30b967925205a2c245beba80fcb1a0e54054bff762da3d5b4040dd0713d01b  zug3d-v8-pilot.html' | sha256sum -c -
+        run: echo '532be27e59430794df5a67fd239981b92fc08ca28daf8210e991e9dbb017ad32  zug3d-v8-diagnostic.html' | sha256sum -c -
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -34,7 +34,7 @@ jobs:
             const page=await browser.newPage({viewport:{width:1280,height:800}});
             page.on('pageerror',e=>errors.push(String(e)));
             page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
-            await page.goto('http://127.0.0.1:8765/zug3d-v8-pilot.html',{timeout:60000});
+            await page.goto('http://127.0.0.1:8765/zug3d-v8-diagnostic.html',{timeout:60000});
             await page.waitForFunction(()=>document.querySelector('#status')?.textContent==='Diagnoseansicht – kein Release',{},{timeout:60000});
             const canvas=page.locator('canvas');
             await canvas.waitFor({state:'visible'});
