@@ -177,3 +177,7 @@
 
 ### 2026-12-21 – V8 adaptives Gelände-LOD lokal
 Basis 8f48157cd77f6c0443974708b0e230b4e371c4ab. Lokaler Generator v8-build-lod.py integriert v8-terrain-lod.mjs in zug3d-v8-lod.html (29540042 Bytes, SHA256 9783f7ea76d5347035ce2b418bf0f3a78779bb0d729124ae1a6699ee4215453f). Originalraster und Gebäude verlustfrei gzip-komprimiert; Gebäude-Eingabe bytegleich zur Diagnose-HTML. Gemeinsames adaptives Raster, Aktualisierung bei Distanzband/quantisiertem Kameraziel, alte GPU-Geometrie dispose. Node-Syntax und 16 Raster-Testkonfigurationen bestanden; Browserintegration nicht getestet. Datei über 25 MB, GitHub-Webupload daher nicht geeignet. Nächster Schritt: separate komprimierte Datenpakete oder reproduzierbarer CI-Build, Browserprüfung, mobile Messung. Keine Freigabe.
+
+
+### 2026-12-21 – V8 LOD Browser-Smoke-Test
+Commit 51676c3bae648b3c171265b02c72f676424d67ed, Run 50711741928: alle Chromium-Job-Schritte erfolgreich, inklusive Zusammenführung und SHA256-Prüfung. Artefakt 17400272815 vorhanden (655150 Bytes), Inhalt noch nicht separat geprüft. Software-Rendering Ubuntu 24.04/Playwright 1.51.1. Kein gezielter LOD-Bandwechsel oder mobiler Leistungsnachweis. Nächster Schritt: gezielte LOD- und Touch-Tests mit Messbericht. Keine Freigabe.
