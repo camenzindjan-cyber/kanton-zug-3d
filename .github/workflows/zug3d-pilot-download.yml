@@ -1,0 +1,45 @@
+name: ZUG3D Pilot Source Download
+on:
+  push:
+    branches: [work/zug3d]
+    paths: [.github/workflows/zug3d-pilot-download.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/work/zug3d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download one verified catalogue candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/pilot
+          url='https://data.geo.admin.ch/ch.swisstopo.swissbuildings3d_3_0/swissbuildings3d_3_0_2025_1131-23/swissbuildings3d_3_0_2025_1131-23_2056_5728.gdb.zip'
+          printf '%s\n' "$url" > artifacts/pilot/source-url.txt
+          curl --fail --silent --show-error --proto '=https' --max-time 300 --max-filesize 104857600 --output artifacts/pilot/source.zip "$url"
+          python - <<'PY'
+          import zipfile, hashlib, json, os
+          from pathlib import Path
+          p = Path('artifacts/pilot/source.zip')
+          with zipfile.ZipFile(p) as z:
+              if sum(i.file_size for i in z.infolist()) > 1073741824:
+                  raise ValueError('Uncompressed size exceeds limit')
+              if z.testzip() is not None:
+                  raise ValueError('ZIP integrity failure')
+              names = z.namelist()
+              if not any('.gdb/' in n.lower() for n in names):
+                  raise ValueError('FileGDB directory missing')
+          with p.open('rb') as f:
+              sha = hashlib.file_digest(f, 'sha256').hexdigest()
+          report = dict(commit=os.environ['GITHUB_SHA'], item='swissbuildings3d_3_0_2025_1131-23', bytes=p.stat().st_size, sha256=sha, entries=names, status='candidate only; no geometry integration')
+          Path('artifacts/pilot/manifest.json').write_text(json.dumps(report, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zug3d-pilot-source-${{ github.sha }}
+          path: artifacts/pilot/
+          retention-days: 7
+          if-no-files-found: error
