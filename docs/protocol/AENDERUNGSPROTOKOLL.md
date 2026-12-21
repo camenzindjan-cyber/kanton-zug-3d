@@ -38,3 +38,10 @@ Chronologische Liste der tatsächlichen Repository-Änderungen. Nur abgeschlosse
 - Anlass: Modellvorschlag wurde irrtümlich als verbindlicher Arbeitsablauf interpretiert. Keine verbindliche Modellwahl eingeführt.
 - Nur Dokumentation; keine Geometrie-, HTML- oder Releaseänderung. Browser- und Mesh-Tests nicht ausgeführt.
 - Nächster fachlicher Schritt unverändert: Layer-Herkunftsnachweise vervollständigen.
+
+
+### 2026-12-21 – Workflow A: Quellenkatalog
+- Branch: `work/zug3d`; Implementierungscommits `c21e7eb5b78e0a7cea069ff8971fd5c5b98d3bfa`, `75021af873cbd75a1be419ba59b29215ec121655`.
+- Python-STAC-Abfrage der drei freigegebenen Produkte, GET-Paginierung, JSON/CSV, Fehlerstatus, keine Geometriedownloads. Suchrechteck 8.35,47.05,8.75,47.30 ist ein Suchbereich, keine amtliche Kantonsgrenze; Treffer sind Kandidaten, kein Herkunftsnachweis.
+- Workflow manuell und bei Änderungen der beiden Implementierungsdateien auf Arbeitsbranch; erster Live-Test noch nicht bestätigt. Keine Browser-/Mesh-Tests oder Veröffentlichung.
+- Nächster Schritt: Workflow-Ergebnis und Katalogartefakte prüfen; Kachelkennungen abgleichen.
