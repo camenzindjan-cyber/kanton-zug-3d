@@ -157,3 +157,7 @@
 
 ### 2026-12-21 – E3 Attributvergleich
 - Run 50701369585 erfolgreich, Guard 50701369543 erfolgreich, Runner Diagnostics 50701369495 abgebrochen. Artefakt 17395973297 lokal ZIP-geprüft. Python/NumPy: 3459 Attribute per FID mit D-Reihenfolge verbunden; XY-Envelope-Abweichung maximal 0.05 m. Alle GELAENDEPUNKT-Werte vorhanden. Von 3299 um >5 cm angehobenen Unterkanten stimmen 0 innerhalb 5 cm mit GELAENDEPUNKT überein. Median HTML-Minimum minus GELAENDEPUNKT -1.81 m; direkter max(Quellminimum,GELAENDEPUNKT) stimmt nur bei 2/3459 innerhalb 5 cm überein. Keine Geometrieänderung. Nächster Schritt: systematische Offset-Hypothesen und eingebettetes Gelände prüfen; Herkunft nicht bewiesen. Browserprüfung und Release offen.
+
+
+### 2026-12-21 – V8 Neuaufbau freigegeben
+- Neuer Branch work/zug3d-v8 aus 7f88e1d52eccdacfd24c965b5ae3c507e073f146. Architektur: docs/V8-NEUAUFBAU.md. V7.4.0 bleibt Vergleichsreferenz. Nächster Schritt: Originalgeländedaten für Pilot auswählen, gemeinsamen Ursprung festlegen und Originalmesh-Pipeline implementieren. Keine Geometrieänderung oder Tests.
