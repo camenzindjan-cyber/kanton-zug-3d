@@ -1,0 +1,47 @@
+export function installMapTouch(T,camera,controls,canvas,invalidate,{onStart=()=>{},onEnd=()=>{}}={}){
+ const points=new Map();let prev=null,lastTap=null,start=null;
+ let pairStart=null,pairMode=null,pending=[],pairTimer=0;
+ const plane=new T.Plane(new T.Vector3(0,1,0),0),ray=new T.Raycaster();
+ function hit(x,y){const r=canvas.getBoundingClientRect();plane.constant=-controls.target.y;camera.updateMatrixWorld();ray.setFromCamera(new T.Vector2((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2),camera);return ray.ray.intersectPlane(plane,new T.Vector3());}
+ function pan(a,b){const x=hit(a.x,a.y),y=hit(b.x,b.y);if(x&&y){const d=x.sub(y);if(d.length()<camera.position.distanceTo(controls.target)*2){camera.position.add(d);controls.target.add(d);}}}
+ function zoom(f,x,y){const anchor=hit(x,y),v=camera.position.clone().sub(controls.target);const d=T.MathUtils.clamp(v.length()*f,Math.max(controls.minDistance,10),controls.maxDistance);camera.position.copy(controls.target).add(v.setLength(d));camera.updateMatrixWorld();const after=hit(x,y);if(anchor&&after){const delta=anchor.sub(after);camera.position.add(delta);controls.target.add(delta);}}
+ function snapshot(){const a=[...points.values()];if(a.length===1)return {...a[0],n:1};if(a.length===2){const [p,q]=a;return {n:2,p:{...p},q:{...q},x:(p.x+q.x)/2,y:(p.y+q.y)/2,d:Math.hypot(q.x-p.x,q.y-p.y),angle:Math.atan2(q.y-p.y,q.x-p.x)};}return null;}
+ function stop(e){e.preventDefault();e.stopImmediatePropagation();}
+ // A two-finger gesture is classified from BOTH contacts, not from one PointerEvent.
+ // Lock the mode until the contact count changes; a tilt orbits the existing target.
+ function resetPair(){clearTimeout(pairTimer);pairTimer=0;pairStart=null;pairMode=null;pending=[];}
+ function transform(a,b){if(a.d<2||b.d<2)return;const angle=Math.atan2(Math.sin(b.angle-a.angle),Math.cos(b.angle-a.angle));pan(a,b);zoom(a.d/b.d,b.x,b.y);const v=camera.position.clone().sub(controls.target).applyAxisAngle(new T.Vector3(0,1,0),angle);camera.position.copy(controls.target).add(v);controls.update();}
+ function tilt(a,b){const dy=b.y-a.y;if(!dy)return;const s=new T.Spherical().setFromVector3(camera.position.clone().sub(controls.target));s.phi=T.MathUtils.clamp(s.phi-dy*0.004,Math.max(0.08,controls.minPolarAngle||0),Math.min(Math.PI/2-0.05,controls.maxPolarAngle));camera.position.copy(controls.target).add(new T.Vector3().setFromSpherical(s));controls.update();}
+ function choose(mode){if(!pairStart||!pending.length)return;clearTimeout(pairTimer);pairTimer=0;pairMode=mode;if(mode==='tilt'){tilt(pairStart,pending[pending.length-1]);}else{let a=pairStart;for(const b of pending){transform(a,b);a=b;}}pending=[];invalidate();}
+ function classify(next){
+   const p={x:next.p.x-pairStart.p.x,y:next.p.y-pairStart.p.y},q={x:next.q.x-pairStart.q.x,y:next.q.y-pairStart.q.y};
+   const ap=Math.hypot(p.x,p.y),aq=Math.hypot(q.x,q.y),dy=(p.y+q.y)/2,dx=(p.x+q.x)/2;
+   if(ap<3||aq<3)return null;
+   const sameVertical=p.y*q.y>0&&Math.abs(dy)>=4&&Math.abs(dy)>Math.abs(dx)*1.5&&Math.abs(p.y)>Math.abs(p.x)*1.2&&Math.abs(q.y)>Math.abs(q.x)*1.2&&Math.min(Math.abs(p.y),Math.abs(q.y))>=0.35*Math.max(Math.abs(p.y),Math.abs(q.y));
+   if(sameVertical)return 'tilt';
+   if(Math.max(ap,aq)>=5)return 'transform';
+   return null;
+ }
+ canvas.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;stop(e);canvas.setPointerCapture(e.pointerId);const first=points.size===0;points.set(e.pointerId,{x:e.clientX,y:e.clientY});if(first)onStart();prev=snapshot();resetPair();if(points.size===2)pairStart=prev;start=points.size===1?{...prev,t:performance.now()}:null;},{capture:true,passive:false});
+ canvas.addEventListener('pointermove',e=>{
+   if(e.pointerType!=='touch'||!points.has(e.pointerId))return;stop(e);
+   points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>=12)start=null;
+   const next=snapshot();
+   if(prev&&next&&prev.n===next.n){
+     if(next.n===1){pan(prev,next);controls.update();invalidate();}
+     else if(pairMode==='tilt'){tilt(prev,next);invalidate();}
+     else if(pairMode==='transform'){transform(prev,next);invalidate();}
+     else if(pairStart&&next.d>=2){
+       pending.push(next);const mode=classify(next);
+       if(mode)choose(mode);
+       // Allow a deliberate gesture around a stationary second finger, without mistaking staggered events for pan.
+       else if(!pairTimer&&Math.max(Math.hypot(next.p.x-pairStart.p.x,next.p.y-pairStart.p.y),Math.hypot(next.q.x-pairStart.q.x,next.q.y-pairStart.q.y))>=5)pairTimer=setTimeout(()=>{if(points.size===2&&!pairMode){const n=snapshot();if(n)choose(classify(n)||'transform');}},90);
+     }
+   }
+   prev=next;
+ },{capture:true,passive:false});
+ function end(e){if(e.pointerType!=='touch'||!points.has(e.pointerId))return;stop(e);if(e.type==='pointerup'&&points.size===2&&!pairMode&&pending.length){const n=snapshot(),mode=classify(n);if(mode)choose(mode);else if(Math.max(Math.hypot(n.p.x-pairStart.p.x,n.p.y-pairStart.p.y),Math.hypot(n.q.x-pairStart.q.x,n.q.y-pairStart.q.y))>=5)choose('transform');}resetPair();if(e.type==='pointerup'&&start&&points.size===1&&performance.now()-start.t<250&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<12){const now=performance.now();if(lastTap&&now-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<30){zoom(0.5,e.clientX,e.clientY);controls.update();invalidate();lastTap=null;}else lastTap={x:e.clientX,y:e.clientY,t:now};}else lastTap=null;points.delete(e.pointerId);if(points.size===0)onEnd();prev=snapshot();start=null;}
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,end,{capture:true,passive:false});
+ for(const name of ['gesturestart','gesturechange','gestureend'])canvas.addEventListener(name,e=>e.preventDefault(),{passive:false});
+}

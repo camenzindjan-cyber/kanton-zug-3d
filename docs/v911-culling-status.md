@@ -14,3 +14,6 @@
 - Run 50918038477, job 157179383346: all steps passed, actual Chromium startup 24 chunks and no errors, desktop/P7/iPhone 13 overview and fallback/profile checks, iPhone XR WebKit actual WebGL submissions comparison at matching poses: LOD 20 -17.59%, 10 -53.82%, 4/2 -70.82% (270,921 -> 79,045 building triangles, 8 building draw calls); desktop LOD 2 -52.87%, overview unchanged. iOS XR 1,483,776 pixels idle and moving, iPhone 13 1,035,840 pixels idle and moving; zero rebuilds while held and one on release. Camera/LOD/retry/cache tests passed. Emulated browser results, not physical FPS.
 - CI ZIP artifact 17487792618, report artifact 17487064956. Delivered private corrected ZIP matching CI SHA256 e9590ccca82cbcd13038a1a13f803259b88700529239ba57b6e8b56c51846830, 120 entries, root index.html and CRC passed. V9.10.2 rollback. No publication or main changes.
 - Next: physical iPhone comparison (sharpness, continuous pan/rotation/pinch smoothness, no missing buildings, startup); Android physical test deferred; no production release.
+
+## Physical iPhone V9.11 feedback | 2026-12-22
+User reports stable FPS (subjective, no numeric measurement); two-finger camera tilt instead pans map. V9.11 retained as verified fallback. V9.12 isolates touch correction; geometry, resolution and streaming unchanged.
