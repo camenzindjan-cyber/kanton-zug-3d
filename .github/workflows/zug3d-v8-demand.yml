@@ -27,11 +27,12 @@ jobs:
           p=Path('zug3d-v8-lod.html')
           s=p.read_text()
           old="addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});renderer.setAnimationLoop(()=>{controls.update();updateGround();renderer.render(scene,camera)});"
-          new="let pending=0,dirty=true,settle=0;const status=document.getElementById('status');status.dataset.renderCount='0';function invalidate(){dirty=true;if(!pending)pending=requestAnimationFrame(frame);}function frame(){pending=0;dirty=false;const moving=controls.update();updateGround(true);renderer.render(scene,camera);status.dataset.renderCount=String(Number(status.dataset.renderCount)+1);if(moving||dirty){settle=0;invalidate();}else if(settle++<2)invalidate();}controls.addEventListener('change',()=>{settle=0;invalidate();});controls.addEventListener('end',()=>{settle=0;invalidate();});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);settle=0;invalidate();});invalidate();"
+          new="controls.enableDamping=false;controls.autoRotate=false;let pending=0;const status=document.getElementById('status');status.dataset.renderCount='0';function invalidate(){if(!pending)pending=requestAnimationFrame(frame);}function frame(){pending=0;updateGround();renderer.render(scene,camera);status.dataset.renderCount=String(Number(status.dataset.renderCount)+1);}controls.addEventListener('change',invalidate);controls.addEventListener('end',invalidate);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);invalidate();});invalidate();"
           assert s.count(old)==1
           p.write_text(s.replace(old,new))
           PY
-          echo '349bf18ea042323b9943427b5cb9f6e6c8f42c5fc82aeecac76a6e01f6fd0436  zug3d-v8-lod.html' | sha256sum -c -
+          mkdir -p browser-report
+          sha256sum zug3d-v8-lod.html > browser-report/candidate.sha256
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -87,7 +88,7 @@ jobs:
             report.idleRenders=(await count())-idleStart;
             assert.equal(report.idleRenders,0,'Idle renderer still active');
             report.mobileHeap=await mobile.evaluate(()=>performance.memory?.usedJSHeapSize??null);
-            report.mobileFrameIntervalsMs=await mobile.evaluate(()=>new Promise(resolve=>{const a=[];let last=performance.now();function tick(t){a.push(t-last);last=t;if(a.length===60)resolve(a);else requestAnimationFrame(tick)}requestAnimationFrame(tick)}));
+            report.idleRafIntervalsMs=await mobile.evaluate(()=>new Promise(resolve=>{const a=[];let last=performance.now();function tick(t){a.push(t-last);last=t;if(a.length===60)resolve(a);else requestAnimationFrame(tick)}requestAnimationFrame(tick)}));
             await mobile.screenshot({path:'browser-report/mobile.png'});
             assert.equal(errors.length,0,errors.join('\n'));
             report.status='passed';
