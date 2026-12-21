@@ -2,7 +2,7 @@ name: ZUG3D V8 Isolated Mesh Repair Candidates
 on:
   push:
     branches: [work/zug3d-v8]
-    paths: ['.github/workflows/zug3d-v8-repair-candidates.yml', 'tools/v8-mesh-repair-candidates.py', 'tools/v8-repair-viewer-export.py']
+    paths: ['.github/workflows/zug3d-v8-repair-candidates.yml', 'tools/v8-mesh-repair-candidates.py', 'tools/v8-repair-viewer-export.py', 'zug3d-v8-repair-viewer.html']
 permissions:
   contents: read
   actions: read
@@ -38,6 +38,11 @@ jobs:
           echo '8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29  pilot.zip' | sha256sum -c -
       - name: Export verified viewer data
         run: python tools/v8-repair-viewer-export.py pilot.zip audit.json repair-report repair-report/viewer-data.json
+      - name: Package viewer and check JavaScript
+        run: |
+          cp zug3d-v8-repair-viewer.html repair-report/index.html
+          python -c "from pathlib import Path; s=Path('repair-report/index.html').read_text(); Path('/tmp/viewer.js').write_text(s.split('<script>')[1].split('</script>')[0])"
+          node --check /tmp/viewer.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:
