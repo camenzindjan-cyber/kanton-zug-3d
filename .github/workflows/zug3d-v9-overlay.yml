@@ -40,6 +40,8 @@ jobs:
         run: |
           set -o pipefail
           python tools/v9-test-repair-overlay.py pilot.zip repair-report/candidate-meshes.json | tee repair-report/v9-regression.json
+      - name: Build and validate source FID index
+        run: python tools/v9-build-fid-index.py pilot.zip repair-report/fid-index.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
