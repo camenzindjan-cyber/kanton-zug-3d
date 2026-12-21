@@ -1,0 +1,1 @@
+Context-loss guard, stale terrain guard, double-tap movement guard, coincident pinch guard. Static checks only; browser pending.
