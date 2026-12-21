@@ -2,7 +2,7 @@ name: ZUG3D V9.9 Exact Support Repair Profile QA
 on:
   push:
     branches: [work/zug3d-v9]
-    paths: ['tools/build-v99-profile.py', 'tools/package-v99.py', 'tools/test-v99-profile.mjs', 'tools/test-v99-profile.cjs', '.github/workflows/zug3d-v99-profile.yml']
+    paths: ['tools/build-v99-profile.py', 'tools/package-v99.py', 'tools/test-v99-profile.mjs', 'tools/test-v99-profile.cjs', 'tools/test-v99-camera.cjs', '.github/workflows/zug3d-v99-profile.yml']
 permissions:
   contents: read
   actions: read
@@ -52,7 +52,7 @@ jobs:
           done
           set -o pipefail
           NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v99-profile.cjs | tee profile-browser.log
-          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v981-camera.cjs | tee mobile-browser.log
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v99-camera.cjs | tee mobile-browser.log
       - name: Build verified itch test ZIP
         run: python tools/package-v99.py mobile-extracted ZUG3D-V9.9-PROFIL-MOBILE-ITCH.zip
       - uses: actions/upload-artifact@v4
@@ -67,6 +67,6 @@ jobs:
           path: |
             v99-profile-report.json
             profile-browser.log
-            v98-camera-stream-report.json
+            v99-camera-stream-report.json
             mobile-browser.log
             /tmp/v9-mobile-http.log
