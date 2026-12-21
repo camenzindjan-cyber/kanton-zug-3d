@@ -1,0 +1,445 @@
+{
+  "summary": {
+    "features": 3459,
+    "faces": 271570,
+    "degenerate_faces": 20,
+    "degenerate_features": 4,
+    "aabb_candidates": 2160775,
+    "intersection_features": 9,
+    "intersection_pairs": 23,
+    "nonmanifold_vertex_features": 5,
+    "intersection_counts": {
+      "duplicate": 8,
+      "unshared_point": 2,
+      "noncoplanar_edge_contact": 6,
+      "noncoplanar_crossing": 6,
+      "coplanar_area": 1
+    },
+    "edges": {
+      "raw_edges": {
+        "open": {
+          "count": 0,
+          "features": 0
+        },
+        "overfull": {
+          "count": 26,
+          "features": 8
+        },
+        "orientation_conflicts": {
+          "count": 11,
+          "features": 4
+        }
+      },
+      "valid_edges": {
+        "open": {
+          "count": 6,
+          "features": 2
+        },
+        "overfull": {
+          "count": 14,
+          "features": 5
+        },
+        "orientation_conflicts": {
+          "count": 11,
+          "features": 4
+        }
+      }
+    },
+    "flagged_features": 11
+  },
+  "selftests": 32,
+  "report_sha256": "8447e0282eb64e1dce7aaa3077c628e788d35136908ffb652e7308ef45f1dfc6",
+  "source_zip_sha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+  "flagged": [
+    {
+      "fid": 129,
+      "type": "MULTIPOLYGON",
+      "faces": 136,
+      "degenerate_faces": [],
+      "raw_edges": {
+        "open": 0,
+        "overfull": 1,
+        "orientation_conflicts": 2
+      },
+      "valid_edges": {
+        "open": 0,
+        "overfull": 1,
+        "orientation_conflicts": 2
+      },
+      "nonmanifold_vertex_links": 2,
+      "aabb_candidates": 1043,
+      "intersection_counts": {
+        "duplicate": 1
+      },
+      "intersection_pairs": [
+        [
+          43,
+          135,
+          "duplicate"
+        ]
+      ]
+    },
+    {
+      "fid": 1135,
+      "type": "MULTIPOLYGON",
+      "faces": 40,
+      "degenerate_faces": [
+        15,
+        29
+      ],
+      "raw_edges": {
+        "open": 0,
+        "overfull": 2,
+        "orientation_conflicts": 0
+      },
+      "valid_edges": {
+        "open": 0,
+        "overfull": 0,
+        "orientation_conflicts": 0
+      },
+      "nonmanifold_vertex_links": 0,
+      "aabb_candidates": 259,
+      "intersection_counts": {},
+      "intersection_pairs": []
+    },
+    {
+      "fid": 1179,
+      "type": "MULTIPOLYGON",
+      "faces": 84,
+      "degenerate_faces": [
+        11,
+        12,
+        20,
+        21,
+        22,
+        45,
+        46,
+        48,
+        78
+      ],
+      "raw_edges": {
+        "open": 0,
+        "overfull": 7,
+        "orientation_conflicts": 0
+      },
+      "valid_edges": {
+        "open": 3,
+        "overfull": 0,
+        "orientation_conflicts": 0
+      },
+      "nonmanifold_vertex_links": 0,
+      "aabb_candidates": 627,
+      "intersection_counts": {
+        "unshared_point": 1,
+        "noncoplanar_edge_contact": 2
+      },
+      "intersection_pairs": [
+        [
+          18,
+          26,
+          "unshared_point"
+        ],
+        [
+          18,
+          74,
+          "noncoplanar_edge_contact"
+        ],
+        [
+          18,
+          76,
+          "noncoplanar_edge_contact"
+        ]
+      ]
+    },
+    {
+      "fid": 1519,
+      "type": "MULTIPOLYGON",
+      "faces": 84,
+      "degenerate_faces": [
+        31,
+        32,
+        48,
+        49,
+        59,
+        60,
+        62,
+        82
+      ],
+      "raw_edges": {
+        "open": 0,
+        "overfull": 3,
+        "orientation_conflicts": 0
+      },
+      "valid_edges": {
+        "open": 0,
+        "overfull": 0,
+        "orientation_conflicts": 0
+      },
+      "nonmanifold_vertex_links": 0,
+      "aabb_candidates": 602,
+      "intersection_counts": {},
+      "intersection_pairs": []
+    },
+    {
+      "fid": 1727,
+      "type": "TIN",
+      "faces": 480,
+      "degenerate_faces": [],
+      "raw_edges": {
+        "open": 0,
+        "overfull": 0,
+        "orientation_conflicts": 0
+      },
+      "valid_edges": {
+        "open": 0,
+        "overfull": 0,
+        "orientation_conflicts": 0
+      },
+      "nonmanifold_vertex_links": 0,
+      "aabb_candidates": 3708,
+      "intersection_counts": {
+        "noncoplanar_crossing": 4
+      },
+      "intersection_pairs": [
+        [
+          199,
+          217,
+          "noncoplanar_crossing"
+        ],
+        [
+          200,
+          217,
+          "noncoplanar_crossing"
+        ],
+        [
+          201,
+          217,
+          "noncoplanar_crossing"
+        ],
+        [
+          202,
+          217,
+          "noncoplanar_crossing"
+        ]
+      ]
+    },
+    {
+      "fid": 1830,
+      "type": "TIN",
+      "faces": 350,
+      "degenerate_faces": [
+        243
+      ],
+      "raw_edges": {
+        "open": 0,
+        "overfull": 0,
+        "orientation_conflicts": 0
+      },
+      "valid_edges": {
+        "open": 3,
+        "overfull": 0,
+        "orientation_conflicts": 0
+      },
+      "nonmanifold_vertex_links": 0,
+      "aabb_candidates": 3043,
+      "intersection_counts": {
+        "noncoplanar_edge_contact": 2,
+        "unshared_point": 1
+      },
+      "intersection_pairs": [
+        [
+          242,
+          244,
+          "noncoplanar_edge_contact"
+        ],
+        [
+          242,
+          343,
+          "unshared_point"
+        ],
+        [
+          242,
+          349,
+          "noncoplanar_edge_contact"
+        ]
+      ]
+    },
+    {
+      "fid": 1871,
+      "type": "MULTIPOLYGON",
+      "faces": 47,
+      "degenerate_faces": [],
+      "raw_edges": {
+        "open": 0,
+        "overfull": 3,
+        "orientation_conflicts": 2
+      },
+      "valid_edges": {
+        "open": 0,
+        "overfull": 3,
+        "orientation_conflicts": 2
+      },
+      "nonmanifold_vertex_links": 3,
+      "aabb_candidates": 333,
+      "intersection_counts": {
+        "duplicate": 2
+      },
+      "intersection_pairs": [
+        [
+          15,
+          45,
+          "duplicate"
+        ],
+        [
+          22,
+          46,
+          "duplicate"
+        ]
+      ]
+    },
+    {
+      "fid": 2741,
+      "type": "MULTIPOLYGON",
+      "faces": 79,
+      "degenerate_faces": [],
+      "raw_edges": {
+        "open": 0,
+        "overfull": 4,
+        "orientation_conflicts": 5
+      },
+      "valid_edges": {
+        "open": 0,
+        "overfull": 4,
+        "orientation_conflicts": 5
+      },
+      "nonmanifold_vertex_links": 4,
+      "aabb_candidates": 587,
+      "intersection_counts": {
+        "duplicate": 2
+      },
+      "intersection_pairs": [
+        [
+          20,
+          76,
+          "duplicate"
+        ],
+        [
+          75,
+          77,
+          "duplicate"
+        ]
+      ]
+    },
+    {
+      "fid": 3124,
+      "type": "MULTIPOLYGON",
+      "faces": 153,
+      "degenerate_faces": [],
+      "raw_edges": {
+        "open": 0,
+        "overfull": 3,
+        "orientation_conflicts": 2
+      },
+      "valid_edges": {
+        "open": 0,
+        "overfull": 3,
+        "orientation_conflicts": 2
+      },
+      "nonmanifold_vertex_links": 3,
+      "aabb_candidates": 1215,
+      "intersection_counts": {
+        "duplicate": 2
+      },
+      "intersection_pairs": [
+        [
+          110,
+          152,
+          "duplicate"
+        ],
+        [
+          148,
+          151,
+          "duplicate"
+        ]
+      ]
+    },
+    {
+      "fid": 3135,
+      "type": "MULTIPOLYGON",
+      "faces": 91,
+      "degenerate_faces": [],
+      "raw_edges": {
+        "open": 0,
+        "overfull": 3,
+        "orientation_conflicts": 0
+      },
+      "valid_edges": {
+        "open": 0,
+        "overfull": 3,
+        "orientation_conflicts": 0
+      },
+      "nonmanifold_vertex_links": 3,
+      "aabb_candidates": 741,
+      "intersection_counts": {
+        "duplicate": 1
+      },
+      "intersection_pairs": [
+        [
+          87,
+          90,
+          "duplicate"
+        ]
+      ]
+    },
+    {
+      "fid": 3313,
+      "type": "TIN",
+      "faces": 70,
+      "degenerate_faces": [],
+      "raw_edges": {
+        "open": 0,
+        "overfull": 0,
+        "orientation_conflicts": 0
+      },
+      "valid_edges": {
+        "open": 0,
+        "overfull": 0,
+        "orientation_conflicts": 0
+      },
+      "nonmanifold_vertex_links": 0,
+      "aabb_candidates": 492,
+      "intersection_counts": {
+        "noncoplanar_edge_contact": 2,
+        "noncoplanar_crossing": 2,
+        "coplanar_area": 1
+      },
+      "intersection_pairs": [
+        [
+          33,
+          46,
+          "noncoplanar_edge_contact"
+        ],
+        [
+          33,
+          47,
+          "noncoplanar_crossing"
+        ],
+        [
+          46,
+          69,
+          "coplanar_area"
+        ],
+        [
+          47,
+          68,
+          "noncoplanar_crossing"
+        ],
+        [
+          47,
+          69,
+          "noncoplanar_edge_contact"
+        ]
+      ]
+    }
+  ]
+}
