@@ -2,7 +2,7 @@ name: ZUG3D V9 Overlay Regression
 on:
   push:
     branches: [work/zug3d-v9]
-    paths: ['.github/workflows/zug3d-v9-overlay.yml', 'tools/v9-*.py']
+    paths: ['.github/workflows/zug3d-v9-overlay.yml', 'tools/v9-*.py', 'tools/v9-*.mjs', 'zug3d-v9-overlay.html']
 permissions:
   contents: read
   actions: read
@@ -44,6 +44,39 @@ jobs:
         run: python tools/v9-build-fid-index.py pilot.zip repair-report/fid-index.json
       - name: Export FID-addressable render geometry
         run: python tools/v9-export-render-geometry.py pilot.zip repair-report/render
+      - name: Package and browser-test overlay
+        run: |
+          cp zug3d-v9-overlay.html repair-report/overlay.html
+          cp tools/v9-building-overlay.mjs repair-report/
+          node --check repair-report/v9-building-overlay.mjs
+          npm install --prefix /tmp/v9-browser playwright@1.56.1 three@0.160.1
+          /tmp/v9-browser/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8765 --directory repair-report >/tmp/v9-http.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('/tmp/v9-browser/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader']});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              await page.route('https://cdn.jsdelivr.net/npm/three@0.160.1/**',r=>r.fulfill({path:'/tmp/v9-browser/node_modules/three/'+r.request().url().split('three@0.160.1/')[1],contentType:'application/javascript',headers:{'Access-Control-Allow-Origin':'*'}}));
+              await page.goto('http://127.0.0.1:8765/overlay.html');
+              await page.waitForSelector('#status[data-ready=true]');
+              assert.equal(await page.locator('#status').getAttribute('data-active'),'0');
+              await page.locator('summary').click();
+              const boxes=page.locator('#options input');
+              assert.equal(await boxes.count(),5);
+              for(let i=0;i<5;i++){await boxes.nth(i).check();assert.equal(await page.locator('#status').getAttribute('data-active'),String(i+1));}
+              await page.screenshot({path:'repair-report/v9-active.png'});
+              await page.locator('#reset').click();
+              assert.equal(await page.locator('#status').getAttribute('data-active'),'0');
+              assert.equal(await page.locator('#options input:checked').count(),0);
+              await page.screenshot({path:'repair-report/v9-original.png'});
+              assert.deepEqual(errors,[]);
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
