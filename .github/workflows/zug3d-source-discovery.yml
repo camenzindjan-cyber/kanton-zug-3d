@@ -1,0 +1,33 @@
+name: ZUG3D Source Discovery
+on:
+  push:
+    branches: [work/zug3d]
+    paths:
+      - tools/zug3d-source-discovery.py
+      - .github/workflows/zug3d-source-discovery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    if: github.ref == 'refs/heads/work/zug3d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Syntax check
+        run: python -m py_compile tools/zug3d-source-discovery.py
+      - name: Query official catalogue
+        run: python tools/zug3d-source-discovery.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zug3d-source-catalogue-${{ github.sha }}
+          path: artifacts/source-discovery/
+          if-no-files-found: error
+          retention-days: 30
