@@ -1,0 +1,618 @@
+{
+  "scope": "Read-only sampling of existing WKB lower and upper envelopes at vertex projections and nonvertical face centroids vs 2m native triangular terrain and 20m overview; not a continuous intersection or semantic foundation test. Positive indicates sampled surface above terrain; negative below. 1m threshold is diagnostic only. Overhangs, basements, raster approximation and existing source alignment may affect results. No adjustments applied.",
+  "source_zip_sha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+  "terrain_source_sha256": "78580ab782a1bbcfe27eadf04633b0d5e5854e311e3468c5859cc0a1bed4b294",
+  "selftests": 6,
+  "buildings": 3459,
+  "faces": 271570,
+  "samples": 213103,
+  "valid_samples": 213103,
+  "flags": {
+    "mixed_above_below_1m": 2428,
+    "overview_terrain_delta_above_1m": 1567,
+    "all_sampled_lower_envelope_below_minus_1m": 979
+  },
+  "top_overview_delta": [
+    {
+      "fid": 1324,
+      "samples": 63,
+      "valid_samples": 63,
+      "projected_faces": 44,
+      "native": {
+        "min_m": -4.802561340407692,
+        "max_m": -2.90388238476703,
+        "median_m": -3.700999206599022,
+        "p05_m": -4.4213045196111125,
+        "p95_m": -3.171200467015683,
+        "fraction_above_1m": 0.0,
+        "fraction_below_minus_1m": 1.0
+      },
+      "overview": {
+        "min_m": -4.4099482747807315,
+        "max_m": 6.662216819770947,
+        "median_m": -1.7460906734622768,
+        "p05_m": -3.993434018782307,
+        "p95_m": 3.476744513487437,
+        "fraction_above_1m": 0.12698412698412698,
+        "fraction_below_minus_1m": 0.7936507936507936
+      },
+      "lod_abs_max_m": 9.566099204537977,
+      "upper_native": {
+        "min_m": 1.036738659584671,
+        "max_m": 2.7010767335358423,
+        "median_m": 1.9513718384978347,
+        "p05_m": 1.2198614232448448,
+        "p95_m": 2.5087809133244834,
+        "fraction_above_1m": 1.0,
+        "fraction_below_minus_1m": 0.0
+      },
+      "fraction_terrain_between_sampled_extrema": 1.0,
+      "fraction_terrain_above_sampled_top_1m": 0.0,
+      "flags": [
+        "all_sampled_lower_envelope_below_minus_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 1536,
+      "samples": 11,
+      "valid_samples": 11,
+      "projected_faces": 6,
+      "native": {
+        "min_m": -7.2267911962575795,
+        "max_m": -2.6591983641218917,
+        "median_m": -5.186957259238966,
+        "p05_m": -7.146564483758112,
+        "p95_m": -3.066917442900376,
+        "fraction_above_1m": 0.0,
+        "fraction_below_minus_1m": 1.0
+      },
+      "overview": {
+        "min_m": -3.5712408644606626,
+        "max_m": -1.5287096254700145,
+        "median_m": -2.8544822264761933,
+        "p05_m": -3.5651382996663017,
+        "p95_m": -1.660511904520206,
+        "fraction_above_1m": 0.0,
+        "fraction_below_minus_1m": 1.0
+      },
+      "lod_abs_max_m": 5.180668805385665,
+      "upper_native": {
+        "min_m": 1.6887754701884887,
+        "max_m": 5.778801635872753,
+        "median_m": 3.268092930610692,
+        "p05_m": 1.7176437831226394,
+        "p95_m": 5.494032556773419,
+        "fraction_above_1m": 1.0,
+        "fraction_below_minus_1m": 0.0
+      },
+      "fraction_terrain_between_sampled_extrema": 1.0,
+      "fraction_terrain_above_sampled_top_1m": 0.0,
+      "flags": [
+        "all_sampled_lower_envelope_below_minus_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 1181,
+      "samples": 538,
+      "valid_samples": 538,
+      "projected_faces": 394,
+      "native": {
+        "min_m": -19.825282812287696,
+        "max_m": 10.52599843801886,
+        "median_m": -5.976396441687314,
+        "p05_m": -17.125979143634396,
+        "p95_m": -3.0783074411937035,
+        "fraction_above_1m": 0.011152416356877323,
+        "fraction_below_minus_1m": 0.9869888475836431
+      },
+      "overview": {
+        "min_m": -17.202487527341873,
+        "max_m": 11.493172847755545,
+        "median_m": -5.526989900253568,
+        "p05_m": -15.029482312072924,
+        "p95_m": -3.286682739570773,
+        "fraction_above_1m": 0.011152416356877323,
+        "fraction_below_minus_1m": 0.9888475836431226
+      },
+      "lod_abs_max_m": 5.1485150871984615,
+      "upper_native": {
+        "min_m": -3.10373654784928,
+        "max_m": 17.64789309078003,
+        "median_m": 7.7800350107378335,
+        "p05_m": 1.4464765970836253,
+        "p95_m": 15.552293603446367,
+        "fraction_above_1m": 0.9591078066914498,
+        "fraction_below_minus_1m": 0.00929368029739777
+      },
+      "fraction_terrain_between_sampled_extrema": 0.966542750929368,
+      "fraction_terrain_above_sampled_top_1m": 0.00929368029739777,
+      "flags": [
+        "mixed_above_below_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 3069,
+      "samples": 6,
+      "valid_samples": 6,
+      "projected_faces": 4,
+      "native": {
+        "min_m": -6.414464187694705,
+        "max_m": -2.9684781298274174,
+        "median_m": -6.0532845229927545,
+        "p05_m": -6.3433981463657005,
+        "p95_m": -3.673748538015502,
+        "fraction_above_1m": 0.0,
+        "fraction_below_minus_1m": 1.0
+      },
+      "overview": {
+        "min_m": -6.420283879030762,
+        "max_m": 1.9837217343126667,
+        "median_m": -6.108125352214586,
+        "p05_m": -6.412016050547308,
+        "p95_m": 0.10495530587976987,
+        "fraction_above_1m": 0.16666666666666666,
+        "fraction_below_minus_1m": 0.8333333333333334
+      },
+      "lod_abs_max_m": 4.952199864140084,
+      "upper_native": {
+        "min_m": 15.398035812305295,
+        "max_m": 18.844021870172583,
+        "median_m": 15.759215477007245,
+        "p05_m": 15.4691018536343,
+        "p95_m": 18.138751461984498,
+        "fraction_above_1m": 1.0,
+        "fraction_below_minus_1m": 0.0
+      },
+      "fraction_terrain_between_sampled_extrema": 1.0,
+      "fraction_terrain_above_sampled_top_1m": 0.0,
+      "flags": [
+        "all_sampled_lower_envelope_below_minus_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 3129,
+      "samples": 39,
+      "valid_samples": 39,
+      "projected_faces": 26,
+      "native": {
+        "min_m": -5.613979750517274,
+        "max_m": 0.7195403362122761,
+        "median_m": -4.986588281290096,
+        "p05_m": -5.589502755555816,
+        "p95_m": -3.3202635863403422,
+        "fraction_above_1m": 0.0,
+        "fraction_below_minus_1m": 0.9743589743589743
+      },
+      "overview": {
+        "min_m": -4.1625658443058455,
+        "max_m": 2.718268485539056,
+        "median_m": -3.268757675129109,
+        "p05_m": -4.028812391406154,
+        "p95_m": -0.9991476932930017,
+        "fraction_above_1m": 0.02564102564102564,
+        "fraction_below_minus_1m": 0.9487179487179487
+      },
+      "lod_abs_max_m": 4.788394029016672,
+      "upper_native": {
+        "min_m": -5.561365838700908,
+        "max_m": 7.1204131715670655,
+        "median_m": 5.021211718716586,
+        "p05_m": -2.998673910588729,
+        "p95_m": 7.0374962973948865,
+        "fraction_above_1m": 0.8461538461538461,
+        "fraction_below_minus_1m": 0.1282051282051282
+      },
+      "fraction_terrain_between_sampled_extrema": 0.8461538461538461,
+      "fraction_terrain_above_sampled_top_1m": 0.1282051282051282,
+      "flags": [
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 694,
+      "samples": 152,
+      "valid_samples": 152,
+      "projected_faces": 100,
+      "native": {
+        "min_m": -8.870458254870812,
+        "max_m": 11.424176718173896,
+        "median_m": -3.091892512503108,
+        "p05_m": -8.628625686621046,
+        "p95_m": 8.408670757439197,
+        "fraction_above_1m": 0.09210526315789473,
+        "fraction_below_minus_1m": 0.868421052631579
+      },
+      "overview": {
+        "min_m": -7.903368981994731,
+        "max_m": 11.575490936287508,
+        "median_m": -3.4867386018056266,
+        "p05_m": -7.381116481902524,
+        "p95_m": 8.365446464235408,
+        "fraction_above_1m": 0.1118421052631579,
+        "fraction_below_minus_1m": 0.8486842105263158
+      },
+      "lod_abs_max_m": 4.735796264337864,
+      "upper_native": {
+        "min_m": -3.7162914671370686,
+        "max_m": 11.701709991428459,
+        "median_m": 6.028022994480551,
+        "p05_m": 2.1450875168489576,
+        "p95_m": 11.011853205560183,
+        "fraction_above_1m": 0.9539473684210527,
+        "fraction_below_minus_1m": 0.02631578947368421
+      },
+      "fraction_terrain_between_sampled_extrema": 0.8618421052631579,
+      "fraction_terrain_above_sampled_top_1m": 0.02631578947368421,
+      "flags": [
+        "mixed_above_below_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 885,
+      "samples": 76,
+      "valid_samples": 76,
+      "projected_faces": 66,
+      "native": {
+        "min_m": -11.15939208985833,
+        "max_m": -3.384171843586387,
+        "median_m": -7.198528847979048,
+        "p05_m": -11.03286633300317,
+        "p95_m": -4.95134325452446,
+        "fraction_above_1m": 0.0,
+        "fraction_below_minus_1m": 1.0
+      },
+      "overview": {
+        "min_m": -11.688565613029368,
+        "max_m": -4.466373214320356,
+        "median_m": -7.6061294435992295,
+        "p05_m": -11.030958415711268,
+        "p95_m": -5.318153471269909,
+        "fraction_above_1m": 0.0,
+        "fraction_below_minus_1m": 1.0
+      },
+      "lod_abs_max_m": 4.4770191768659515,
+      "upper_native": {
+        "min_m": 2.458007910129936,
+        "max_m": 10.55022815641189,
+        "median_m": 6.418871152009217,
+        "p05_m": 2.584533666985095,
+        "p95_m": 8.704367694117764,
+        "fraction_above_1m": 1.0,
+        "fraction_below_minus_1m": 0.0
+      },
+      "fraction_terrain_between_sampled_extrema": 1.0,
+      "fraction_terrain_above_sampled_top_1m": 0.0,
+      "flags": [
+        "all_sampled_lower_envelope_below_minus_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 144,
+      "samples": 53,
+      "valid_samples": 53,
+      "projected_faces": 36,
+      "native": {
+        "min_m": -8.805702246181966,
+        "max_m": 13.47991461798324,
+        "median_m": -7.278302398179335,
+        "p05_m": -8.708877392663714,
+        "p95_m": 5.622415396545077,
+        "fraction_above_1m": 0.07547169811320754,
+        "fraction_below_minus_1m": 0.8679245283018868
+      },
+      "overview": {
+        "min_m": -7.476783855711631,
+        "max_m": 15.195998556497102,
+        "median_m": -4.8020540062327655,
+        "p05_m": -6.794296419373779,
+        "p95_m": 5.862420319266276,
+        "fraction_above_1m": 0.09433962264150944,
+        "fraction_below_minus_1m": 0.8679245283018868
+      },
+      "lod_abs_max_m": 4.470498413567839,
+      "upper_native": {
+        "min_m": -0.411031893914128,
+        "max_m": 17.956088482764642,
+        "median_m": 5.356859622957359,
+        "p05_m": -0.3531917493608148,
+        "p95_m": 17.76857931212255,
+        "fraction_above_1m": 0.8113207547169812,
+        "fraction_below_minus_1m": 0.0
+      },
+      "fraction_terrain_between_sampled_extrema": 0.7169811320754716,
+      "fraction_terrain_above_sampled_top_1m": 0.0,
+      "flags": [
+        "mixed_above_below_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 898,
+      "samples": 65,
+      "valid_samples": 65,
+      "projected_faces": 46,
+      "native": {
+        "min_m": -7.462313665735678,
+        "max_m": -1.6578148722060178,
+        "median_m": -5.257181130056097,
+        "p05_m": -7.08098355744462,
+        "p95_m": -3.7293502930175237,
+        "fraction_above_1m": 0.0,
+        "fraction_below_minus_1m": 1.0
+      },
+      "overview": {
+        "min_m": -5.853409970018447,
+        "max_m": -0.005198221792397817,
+        "median_m": -3.211890655359639,
+        "p05_m": -5.660612576830658,
+        "p95_m": -1.2117730441392498,
+        "fraction_above_1m": 0.0,
+        "fraction_below_minus_1m": 0.9538461538461539
+      },
+      "lod_abs_max_m": 4.1222001277320715,
+      "upper_native": {
+        "min_m": -5.72048855020364,
+        "max_m": 8.95263125102747,
+        "median_m": 6.028571146438821,
+        "p05_m": -1.4722683303736168,
+        "p95_m": 8.016062853098537,
+        "fraction_above_1m": 0.9384615384615385,
+        "fraction_below_minus_1m": 0.06153846153846154
+      },
+      "fraction_terrain_between_sampled_extrema": 0.9384615384615385,
+      "fraction_terrain_above_sampled_top_1m": 0.06153846153846154,
+      "flags": [
+        "all_sampled_lower_envelope_below_minus_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 582,
+      "samples": 73,
+      "valid_samples": 73,
+      "projected_faces": 48,
+      "native": {
+        "min_m": -9.926130331414072,
+        "max_m": 7.092020116870401,
+        "median_m": -7.1140096855780826,
+        "p05_m": -9.87269323732163,
+        "p95_m": -3.6235910619145577,
+        "fraction_above_1m": 0.0410958904109589,
+        "fraction_below_minus_1m": 0.958904109589041
+      },
+      "overview": {
+        "min_m": -9.473527064410234,
+        "max_m": 10.704218722800192,
+        "median_m": -6.614736357316588,
+        "p05_m": -9.025617687595911,
+        "p95_m": -1.9048640234511036,
+        "fraction_above_1m": 0.0410958904109589,
+        "fraction_below_minus_1m": 0.958904109589041
+      },
+      "lod_abs_max_m": 4.1039706646305945,
+      "upper_native": {
+        "min_m": -0.9491229981997549,
+        "max_m": 13.023832763740188,
+        "median_m": 7.044224519558327,
+        "p05_m": 3.1148814148862813,
+        "p95_m": 10.886749550551436,
+        "fraction_above_1m": 0.958904109589041,
+        "fraction_below_minus_1m": 0.0
+      },
+      "fraction_terrain_between_sampled_extrema": 0.9178082191780822,
+      "fraction_terrain_above_sampled_top_1m": 0.0,
+      "flags": [
+        "mixed_above_below_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 3307,
+      "samples": 175,
+      "valid_samples": 175,
+      "projected_faces": 132,
+      "native": {
+        "min_m": -7.616530177836978,
+        "max_m": 14.859148067195974,
+        "median_m": -4.400409359617242,
+        "p05_m": -7.427203680326334,
+        "p95_m": -3.074963658799652,
+        "fraction_above_1m": 0.011428571428571429,
+        "fraction_below_minus_1m": 0.9885714285714285
+      },
+      "overview": {
+        "min_m": -7.189629692089284,
+        "max_m": 15.647010005206369,
+        "median_m": -4.317739384437402,
+        "p05_m": -6.661881005401836,
+        "p95_m": -3.115857915541472,
+        "fraction_above_1m": 0.011428571428571429,
+        "fraction_below_minus_1m": 0.9885714285714285
+      },
+      "lod_abs_max_m": 4.027772752741953,
+      "upper_native": {
+        "min_m": 4.487051599080473,
+        "max_m": 24.917602679336994,
+        "median_m": 9.471790592569164,
+        "p05_m": 4.955661634905812,
+        "p95_m": 23.886419343572257,
+        "fraction_above_1m": 1.0,
+        "fraction_below_minus_1m": 0.0
+      },
+      "fraction_terrain_between_sampled_extrema": 0.9885714285714285,
+      "fraction_terrain_above_sampled_top_1m": 0.0,
+      "flags": [
+        "mixed_above_below_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 975,
+      "samples": 93,
+      "valid_samples": 93,
+      "projected_faces": 62,
+      "native": {
+        "min_m": -14.572739888565991,
+        "max_m": 4.075740693993907,
+        "median_m": -8.452522121249956,
+        "p05_m": -11.713323549246661,
+        "p95_m": 1.4781319881871327,
+        "fraction_above_1m": 0.06451612903225806,
+        "fraction_below_minus_1m": 0.8494623655913979
+      },
+      "overview": {
+        "min_m": -12.37926310642655,
+        "max_m": 3.568191001182015,
+        "median_m": -8.602397902009102,
+        "p05_m": -10.67566954895509,
+        "p95_m": -0.22280028882859781,
+        "fraction_above_1m": 0.03225806451612903,
+        "fraction_below_minus_1m": 0.9139784946236559
+      },
+      "lod_abs_max_m": 4.0083109841873465,
+      "upper_native": {
+        "min_m": -7.977044409872178,
+        "max_m": 7.4137702942360875,
+        "median_m": 2.674459809667212,
+        "p05_m": -1.3578297549673373,
+        "p95_m": 6.523102337269539,
+        "fraction_above_1m": 0.7849462365591398,
+        "fraction_below_minus_1m": 0.053763440860215055
+      },
+      "fraction_terrain_between_sampled_extrema": 0.7419354838709677,
+      "fraction_terrain_above_sampled_top_1m": 0.053763440860215055,
+      "flags": [
+        "mixed_above_below_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 1531,
+      "samples": 49,
+      "valid_samples": 49,
+      "projected_faces": 32,
+      "native": {
+        "min_m": -8.585918209481974,
+        "max_m": 3.7774281736679995,
+        "median_m": -5.513280103759598,
+        "p05_m": -8.23796375116533,
+        "p95_m": -2.428761211139706,
+        "fraction_above_1m": 0.02040816326530612,
+        "fraction_below_minus_1m": 0.9795918367346939
+      },
+      "overview": {
+        "min_m": -10.428240193299871,
+        "max_m": 7.756714161303989,
+        "median_m": -6.727898266305829,
+        "p05_m": -10.144036594609167,
+        "p95_m": -2.14979287496964,
+        "fraction_above_1m": 0.02040816326530612,
+        "fraction_below_minus_1m": 0.9591836734693877
+      },
+      "lod_abs_max_m": 3.97928598763599,
+      "upper_native": {
+        "min_m": -3.1503367921152403,
+        "max_m": 5.293036230962798,
+        "median_m": 3.3108549937167595,
+        "p05_m": -2.349724902741957,
+        "p95_m": 4.449743703671277,
+        "fraction_above_1m": 0.6938775510204082,
+        "fraction_below_minus_1m": 0.14285714285714285
+      },
+      "fraction_terrain_between_sampled_extrema": 0.7755102040816326,
+      "fraction_terrain_above_sampled_top_1m": 0.14285714285714285,
+      "flags": [
+        "mixed_above_below_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 1524,
+      "samples": 48,
+      "valid_samples": 48,
+      "projected_faces": 36,
+      "native": {
+        "min_m": -5.468715643421092,
+        "max_m": 5.5311023710958125,
+        "median_m": -3.323382391830222,
+        "p05_m": -4.882469412268489,
+        "p95_m": 1.9425686972387033,
+        "fraction_above_1m": 0.08333333333333333,
+        "fraction_below_minus_1m": 0.875
+      },
+      "overview": {
+        "min_m": -5.230099743806477,
+        "max_m": 4.561294758040049,
+        "median_m": -3.7951375000964163,
+        "p05_m": -4.908318476071685,
+        "p95_m": 1.6993169353719475,
+        "fraction_above_1m": 0.10416666666666667,
+        "fraction_below_minus_1m": 0.8333333333333334
+      },
+      "lod_abs_max_m": 3.956219966934725,
+      "upper_native": {
+        "min_m": -3.5444722046719335,
+        "max_m": 9.453390542150544,
+        "median_m": 5.68535937829887,
+        "p05_m": -0.7519589970414386,
+        "p95_m": 8.219309002228698,
+        "fraction_above_1m": 0.9166666666666666,
+        "fraction_below_minus_1m": 0.0625
+      },
+      "fraction_terrain_between_sampled_extrema": 0.8333333333333334,
+      "fraction_terrain_above_sampled_top_1m": 0.0625,
+      "flags": [
+        "mixed_above_below_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    },
+    {
+      "fid": 826,
+      "samples": 162,
+      "valid_samples": 162,
+      "projected_faces": 116,
+      "native": {
+        "min_m": -6.5444940728066285,
+        "max_m": 6.460642976602571,
+        "median_m": -6.041665812185727,
+        "p05_m": -6.49615906829032,
+        "p95_m": -3.4801421894225038,
+        "fraction_above_1m": 0.012345679012345678,
+        "fraction_below_minus_1m": 0.9876543209876543
+      },
+      "overview": {
+        "min_m": -7.115761629903545,
+        "max_m": 6.442797631605117,
+        "median_m": -5.482659061763513,
+        "p05_m": -7.043438204862804,
+        "p95_m": -2.662446875544248,
+        "fraction_above_1m": 0.012345679012345678,
+        "fraction_below_minus_1m": 0.9876543209876543
+      },
+      "lod_abs_max_m": 3.941338747920895,
+      "upper_native": {
+        "min_m": -2.6113220803742934,
+        "max_m": 11.497473205677124,
+        "median_m": 9.134322778355397,
+        "p05_m": 3.183996818503476,
+        "p95_m": 10.94946317781608,
+        "fraction_above_1m": 0.9938271604938271,
+        "fraction_below_minus_1m": 0.006172839506172839
+      },
+      "fraction_terrain_between_sampled_extrema": 0.9814814814814815,
+      "fraction_terrain_above_sampled_top_1m": 0.006172839506172839,
+      "flags": [
+        "mixed_above_below_1m",
+        "overview_terrain_delta_above_1m"
+      ]
+    }
+  ],
+  "all_upper_below_1m": 0,
+  "all_lower_above_1m": 0
+}
