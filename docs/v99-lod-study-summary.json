@@ -1,0 +1,450 @@
+{
+  "axis_comparison": {
+    "scope": "Read-only overview triangulation prototypes, exact existing 2m native sample vertices, no source change; building sample scoring is in-sample prioritization; full native grid node check independently quantifies terrain-wide error. Byte estimates for position/normal/index and grid only, not total RAM/GPU allocation or device FPS. Actual runtime/streaming not changed.",
+    "source_zip_sha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+    "building_points": 213103,
+    "buildings": 3459,
+    "results": {
+      "baseline_20m": {
+        "axis_x": 251,
+        "axis_y": 251,
+        "triangles": 125000,
+        "sample_grid_bytes": 252004,
+        "mesh_position_normal_index_bytes": 3012024,
+        "rmse_m": 0.5966854279667648,
+        "mean_abs_m": 0.3854934615189734,
+        "p95_m": 1.3066289451908173,
+        "max_m": 9.566099204537977,
+        "flags_above_1m": 1567,
+        "top": [
+          {
+            "fid": 1324,
+            "max_m": 9.566099204537977
+          },
+          {
+            "fid": 1536,
+            "max_m": 5.180668805385665
+          },
+          {
+            "fid": 1181,
+            "max_m": 5.1485150871984615
+          },
+          {
+            "fid": 3069,
+            "max_m": 4.952199864140084
+          },
+          {
+            "fid": 3129,
+            "max_m": 4.788394029016672
+          },
+          {
+            "fid": 694,
+            "max_m": 4.735796264337864
+          },
+          {
+            "fid": 885,
+            "max_m": 4.4770191768659515
+          },
+          {
+            "fid": 144,
+            "max_m": 4.470498413567839
+          },
+          {
+            "fid": 898,
+            "max_m": 4.1222001277320715
+          },
+          {
+            "fid": 582,
+            "max_m": 4.1039706646305945
+          }
+        ],
+        "native_grid_check": {
+          "samples": 6250000,
+          "rmse_m": 0.8171393888202576,
+          "max_m": 33.071044921875,
+          "above_1m": 728692
+        }
+      },
+      "priority_25_per_axis": {
+        "axis_x": 276,
+        "axis_y": 276,
+        "triangles": 151250,
+        "sample_grid_bytes": 304704,
+        "mesh_position_normal_index_bytes": 3643224,
+        "rmse_m": 0.5324053505586688,
+        "mean_abs_m": 0.3435547375481725,
+        "p95_m": 1.1694043855053906,
+        "max_m": 5.573351981547489,
+        "flags_above_1m": 1466,
+        "top": [
+          {
+            "fid": 1324,
+            "max_m": 5.573351981547489
+          },
+          {
+            "fid": 1528,
+            "max_m": 5.3617228108998916
+          },
+          {
+            "fid": 3069,
+            "max_m": 4.952199864140084
+          },
+          {
+            "fid": 1181,
+            "max_m": 4.265783446553996
+          },
+          {
+            "fid": 975,
+            "max_m": 4.211868216939138
+          },
+          {
+            "fid": 3307,
+            "max_m": 4.027772752741953
+          },
+          {
+            "fid": 3151,
+            "max_m": 4.002568659444364
+          },
+          {
+            "fid": 2145,
+            "max_m": 3.96963482326953
+          },
+          {
+            "fid": 885,
+            "max_m": 3.9575990051083636
+          },
+          {
+            "fid": 144,
+            "max_m": 3.8387007664262
+          }
+        ],
+        "buildings_improved": 904,
+        "buildings_worsened": 529,
+        "new_above_1m": 48,
+        "native_grid_check": {
+          "samples": 6250000,
+          "rmse_m": 0.7836784236355958,
+          "max_m": 33.071044921875,
+          "above_1m": 678362
+        }
+      },
+      "priority_50_per_axis": {
+        "axis_x": 301,
+        "axis_y": 301,
+        "triangles": 180000,
+        "sample_grid_bytes": 362404,
+        "mesh_position_normal_index_bytes": 4334424,
+        "rmse_m": 0.47853250687241916,
+        "mean_abs_m": 0.3033533840801128,
+        "p95_m": 1.0554066789474745,
+        "max_m": 5.573351981547489,
+        "flags_above_1m": 1352,
+        "top": [
+          {
+            "fid": 1324,
+            "max_m": 5.573351981547489
+          },
+          {
+            "fid": 1528,
+            "max_m": 5.3617228108998916
+          },
+          {
+            "fid": 3069,
+            "max_m": 4.952199864140084
+          },
+          {
+            "fid": 1181,
+            "max_m": 4.265783446553996
+          },
+          {
+            "fid": 975,
+            "max_m": 4.211868216939138
+          },
+          {
+            "fid": 3307,
+            "max_m": 4.027772752741953
+          },
+          {
+            "fid": 3151,
+            "max_m": 4.002568659444364
+          },
+          {
+            "fid": 885,
+            "max_m": 3.9575990051083636
+          },
+          {
+            "fid": 694,
+            "max_m": 3.7563993981588624
+          },
+          {
+            "fid": 1605,
+            "max_m": 3.6837126400528177
+          }
+        ],
+        "buildings_improved": 1571,
+        "buildings_worsened": 759,
+        "new_above_1m": 64,
+        "native_grid_check": {
+          "samples": 6250000,
+          "rmse_m": 0.7524313123816305,
+          "max_m": 33.071044921875,
+          "above_1m": 628074
+        }
+      },
+      "priority_75_per_axis": {
+        "axis_x": 326,
+        "axis_y": 326,
+        "triangles": 211250,
+        "sample_grid_bytes": 425104,
+        "mesh_position_normal_index_bytes": 5085624,
+        "rmse_m": 0.43310380676383936,
+        "mean_abs_m": 0.2684471486792108,
+        "p95_m": 0.9571468995884737,
+        "max_m": 5.573351981547489,
+        "flags_above_1m": 1221,
+        "top": [
+          {
+            "fid": 1324,
+            "max_m": 5.573351981547489
+          },
+          {
+            "fid": 1528,
+            "max_m": 5.3617228108998916
+          },
+          {
+            "fid": 3069,
+            "max_m": 4.965940006919141
+          },
+          {
+            "fid": 1181,
+            "max_m": 4.265783446553996
+          },
+          {
+            "fid": 3151,
+            "max_m": 4.002568659444364
+          },
+          {
+            "fid": 2947,
+            "max_m": 3.986857475773718
+          },
+          {
+            "fid": 885,
+            "max_m": 3.9575990051083636
+          },
+          {
+            "fid": 694,
+            "max_m": 3.7563993981588624
+          },
+          {
+            "fid": 1605,
+            "max_m": 3.6837126400528177
+          },
+          {
+            "fid": 1604,
+            "max_m": 3.662128696830848
+          }
+        ],
+        "buildings_improved": 2092,
+        "buildings_worsened": 857,
+        "new_above_1m": 84,
+        "native_grid_check": {
+          "samples": 6250000,
+          "rmse_m": 0.7216208496050297,
+          "max_m": 33.071044921875,
+          "above_1m": 581585
+        }
+      },
+      "priority_100_per_axis": {
+        "axis_x": 351,
+        "axis_y": 351,
+        "triangles": 245000,
+        "sample_grid_bytes": 492804,
+        "mesh_position_normal_index_bytes": 5896824,
+        "rmse_m": 0.40199520097204855,
+        "mean_abs_m": 0.2458655144607778,
+        "p95_m": 0.894352170974298,
+        "max_m": 5.573351981547489,
+        "flags_above_1m": 1122,
+        "top": [
+          {
+            "fid": 1324,
+            "max_m": 5.573351981547489
+          },
+          {
+            "fid": 1528,
+            "max_m": 5.3617228108998916
+          },
+          {
+            "fid": 1181,
+            "max_m": 4.265783446553996
+          },
+          {
+            "fid": 885,
+            "max_m": 3.9575990051083636
+          },
+          {
+            "fid": 694,
+            "max_m": 3.7563993981588624
+          },
+          {
+            "fid": 1604,
+            "max_m": 3.662128696830848
+          },
+          {
+            "fid": 826,
+            "max_m": 3.5471245053472558
+          },
+          {
+            "fid": 561,
+            "max_m": 3.472194609781752
+          },
+          {
+            "fid": 2653,
+            "max_m": 3.425434031305713
+          },
+          {
+            "fid": 1531,
+            "max_m": 3.4238631081972244
+          }
+        ],
+        "buildings_improved": 2356,
+        "buildings_worsened": 866,
+        "new_above_1m": 92,
+        "native_grid_check": {
+          "samples": 6250000,
+          "rmse_m": 0.6860957819125075,
+          "max_m": 32.5579772949219,
+          "above_1m": 534529
+        }
+      },
+      "uniform_10m": {
+        "axis_x": 501,
+        "axis_y": 501,
+        "triangles": 500000,
+        "sample_grid_bytes": 1004004,
+        "mesh_position_normal_index_bytes": 12024024,
+        "rmse_m": 0.36480874386438095,
+        "mean_abs_m": 0.21349414539713993,
+        "p95_m": 0.8028671182112248,
+        "max_m": 5.573351981547489,
+        "flags_above_1m": 945,
+        "top": [
+          {
+            "fid": 1324,
+            "max_m": 5.573351981547489
+          },
+          {
+            "fid": 1528,
+            "max_m": 5.3617228108998916
+          },
+          {
+            "fid": 1181,
+            "max_m": 4.265783446553996
+          },
+          {
+            "fid": 885,
+            "max_m": 3.9575990051083636
+          },
+          {
+            "fid": 694,
+            "max_m": 3.7563993981588624
+          },
+          {
+            "fid": 1604,
+            "max_m": 3.662128696830848
+          },
+          {
+            "fid": 826,
+            "max_m": 3.5471245053472558
+          },
+          {
+            "fid": 561,
+            "max_m": 3.472194609781752
+          },
+          {
+            "fid": 1531,
+            "max_m": 3.4238631081972244
+          },
+          {
+            "fid": 875,
+            "max_m": 3.419043446843091
+          }
+        ],
+        "buildings_improved": 2752,
+        "buildings_worsened": 707,
+        "new_above_1m": 75,
+        "native_grid_check": {
+          "samples": 6250000,
+          "rmse_m": 0.4206537215193698,
+          "max_m": 29.062304687500045,
+          "above_1m": 225382
+        }
+      }
+    }
+  },
+  "center_fan_comparison": {
+    "scope": "Read-only native-center fan prototype. Cell boundary unchanged, exact native vertices, no building sample error increase beyond numerical tolerance and no per-cell native maximum error increase; selection optimized on tested points; no continuous guarantee or runtime/device performance claim.",
+    "source_zip_sha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+    "building_samples": 213103,
+    "native_grid_samples": 6250000,
+    "eligible_cells": 42585,
+    "baseline": {
+      "triangles": 125000,
+      "building_flags_above_1m": 1567,
+      "building_rmse_m": 0.5966854279667648,
+      "building_max_m": 9.566099204537977,
+      "native_grid_max_m": 33.071044921875
+    },
+    "results": [
+      {
+        "selected_cells": 2500,
+        "triangles": 130000,
+        "center_vertex_count": 2500,
+        "extra_mesh_buffer_bytes_estimate": 120000,
+        "building_flags_above_1m": 1496,
+        "new_flags_above_1m": 0,
+        "building_rmse_m": 0.5625699534718547,
+        "building_max_m": 7.69376148513561,
+        "native_grid_rmse_m": 0.6866010750029142,
+        "native_grid_max_m": 33.071044921875
+      },
+      {
+        "selected_cells": 5000,
+        "triangles": 135000,
+        "center_vertex_count": 5000,
+        "extra_mesh_buffer_bytes_estimate": 240000,
+        "building_flags_above_1m": 1496,
+        "new_flags_above_1m": 0,
+        "building_rmse_m": 0.5625444079443169,
+        "building_max_m": 7.69376148513561,
+        "native_grid_rmse_m": 0.644653897179623,
+        "native_grid_max_m": 33.071044921875
+      },
+      {
+        "selected_cells": 10000,
+        "triangles": 145000,
+        "center_vertex_count": 10000,
+        "extra_mesh_buffer_bytes_estimate": 480000,
+        "building_flags_above_1m": 1496,
+        "new_flags_above_1m": 0,
+        "building_rmse_m": 0.5621670771674603,
+        "building_max_m": 7.69376148513561,
+        "native_grid_rmse_m": 0.6114605783885256,
+        "native_grid_max_m": 33.071044921875
+      },
+      {
+        "selected_cells": 15000,
+        "triangles": 155000,
+        "center_vertex_count": 15000,
+        "extra_mesh_buffer_bytes_estimate": 720000,
+        "building_flags_above_1m": 1496,
+        "new_flags_above_1m": 0,
+        "building_rmse_m": 0.5609446937929754,
+        "building_max_m": 7.69376148513561,
+        "native_grid_rmse_m": 0.5991645941546812,
+        "native_grid_max_m": 33.071044921875
+      }
+    ]
+  },
+  "recommendation": "2500-cell native-center fan prototype; smallest tested candidate with no new sampled building flags, only 4% more triangles; runtime not changed"
+}
