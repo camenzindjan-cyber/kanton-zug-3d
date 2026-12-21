@@ -1,0 +1,33 @@
+name: ZUG3D V9.9 Terrain Contact Audit
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths: ['tools/v99-ground-contact.py', '.github/workflows/zug3d-v99-ground-contact.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  terrain-contact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve verified existing source and terrain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/17395422963/zip" -o pilot-source.zip
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/17456525396/zip" -o base.zip
+          python tools/v9-rebuild-mobile.py base.zip mobile-extracted
+      - name: Run read-only contact audit
+        run: |
+          python -m venv /tmp/zug-qa
+          /tmp/zug-qa/bin/pip install numpy==2.3.5
+          /tmp/zug-qa/bin/python tools/v99-ground-contact.py pilot-source.zip mobile-extracted v99-ground-contact-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v99-ground-contact-full-report
+          path: v99-ground-contact-report.json
+          if-no-files-found: error
