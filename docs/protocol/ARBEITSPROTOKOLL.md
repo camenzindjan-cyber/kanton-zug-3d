@@ -273,3 +273,7 @@ Chronologisches Protokoll tatsächlich ausgeführter Arbeit. Einträge nicht rü
 
 ### 2026-12-21 – V8 Polygon-Topologie lokal
 Python/NumPy, D-Artefakt 17395422963, acht MULTIPOLYGON-FIDs. Exakte XYZ-Ringkanten, Nullkanten separat, SVD-Rangschwelle 1e-9 m. Virtuelle Auslassung degenerierter Flächen: FID 1135 (2) und 1519 (8) jeweils 0 offene und 0 mehrfach belegte Kanten; FID 1179 (9) danach 3 offene, 0 mehrfach belegte Kanten. Übrige fünf FIDs behalten mehrfach belegte Kanten. Keine Reparatur, keine Selbstschnittprüfung oder Dichtheitszertifizierung. Nächster Schritt: gültige Flächen diagnostisch integrieren, FID 1179 separat prüfen. Lokale Berichte v8-topology-audit.py/json; noch nicht im Repo.
+
+
+### 2026-12-21 – V8 Diagnose-Browserprüfung
+- Commit 150779f934521e7b426ecbe84b9c29b2a609d75a, Run 50711008225, Chromium/Playwright 1.51.1 auf Ubuntu 24.04. Alle Job-Schritte erfolgreich, inklusive SHA256 und Smoke-Test. Artefakt 17400786090 vorhanden, Inhalt in dieser Sitzung nicht separat geprüft. Vorherige Pilot-HTML bleibt erhalten. Kein Nachweis vollständiger Mesh-Gültigkeit oder mobiler Leistung. Nächster Schritt: dynamisches Gelände-LOD, Nahtprüfung und mobile Tests. Keine Freigabe.
