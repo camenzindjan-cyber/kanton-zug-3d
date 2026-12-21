@@ -1,0 +1,640 @@
+{
+  "scope": "V9.8.1 source binary64 and actual Float32 display mesh; no repair applied; no semantic or exterior-winding approval",
+  "source_sha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+  "runtime_positions_sha256": "28f00b75f52dd5d1483b0154273a245963f71f8f39c25b112db88419a5312d9b",
+  "candidate_sha256": "0deb565cec2524b5849d43399f8f7fb5ab622ca148c303bdbd52dd47c6e4ba52",
+  "hypothesis_sha256": "2356266f94f38a51c86de801676d438bf840ce58977b8b9511fa47d5f6020aa2",
+  "selftests": 35,
+  "rows": [
+    {
+      "fid": 129,
+      "source_wkb_sha256": "890ea86d8902674acffe58974356bec9d2baf596c08d85541dcc00b42012a7d5",
+      "source_render_sha256": "0b51dc5b65352ac9fd8364e80f9b4ba1324eae8ab5c0867eb5b3119edbc88f48",
+      "original_binary64": {
+        "faces": 136,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 1,
+          "orientation_conflicts": 2
+        },
+        "vertex_links": 2,
+        "pairs": 1,
+        "pair_types": {
+          "duplicate": 1
+        }
+      },
+      "original_float32": {
+        "faces": 136,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 1,
+          "orientation_conflicts": 2
+        },
+        "vertex_links": 2,
+        "pairs": 1,
+        "pair_types": {
+          "duplicate": 1
+        }
+      },
+      "new_vertices": 0,
+      "source_support_preserved": false,
+      "candidate_binary64": {
+        "faces": 134,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "candidate_float32": {
+        "faces": 134,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "source_strict_pass": true,
+      "display_strict_pass": true,
+      "decision": "blocked_surface_change"
+    },
+    {
+      "fid": 1135,
+      "source_wkb_sha256": "d902479f6350868c3d216288e4b18ad8c9b6a5742363d7c0946b1ec9ac4ce944",
+      "source_render_sha256": "8203d445a1a8ee6989f7832e51d07512bd7ebb5a32dc69f15ac96f37aa1a4e8f",
+      "original_binary64": {
+        "faces": 40,
+        "degenerate": 2,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "original_float32": {
+        "faces": 40,
+        "degenerate": 2,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "new_vertices": 0,
+      "surface_preserving_operations": "drop_zero_area_and_duplicates",
+      "source_support_preserved": true,
+      "candidate_binary64": {
+        "faces": 38,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "candidate_float32": {
+        "faces": 38,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "source_strict_pass": true,
+      "display_strict_pass": true,
+      "decision": "eligible_for_review_only"
+    },
+    {
+      "fid": 1179,
+      "source_wkb_sha256": "5e549c5de908ddfd5945af1ec0ac2c3400c6ac502c0355bf6b8ceaa3c4955643",
+      "source_render_sha256": "2e22f05f205cc25fbbad06ef938011d8ed24ba4fc73ef916c8d7645b11f1071b",
+      "original_binary64": {
+        "faces": 84,
+        "degenerate": 9,
+        "edges": {
+          "open": 3,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 3,
+        "pair_types": {
+          "unshared_point": 1,
+          "noncoplanar_edge_contact": 2
+        }
+      },
+      "original_float32": {
+        "faces": 84,
+        "degenerate": 9,
+        "edges": {
+          "open": 3,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 3,
+        "pair_types": {
+          "unshared_point": 1,
+          "noncoplanar_edge_contact": 2
+        }
+      },
+      "new_vertices": 0,
+      "surface_preserving_operations": "exact_edge_partition",
+      "source_support_preserved": true,
+      "candidate_binary64": {
+        "faces": 76,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "candidate_float32": {
+        "faces": 76,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "source_strict_pass": true,
+      "display_strict_pass": true,
+      "decision": "eligible_for_review_only"
+    },
+    {
+      "fid": 1519,
+      "source_wkb_sha256": "eb046cc144e3f9625acf6c40333746ddfe911a8f1f5c8cef6b70055b1b90ff52",
+      "source_render_sha256": "aae21246e0dcfe258c56724bbdc79e67b959bd7c7cd6221221929da190515e70",
+      "original_binary64": {
+        "faces": 84,
+        "degenerate": 8,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "original_float32": {
+        "faces": 84,
+        "degenerate": 8,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "new_vertices": 0,
+      "surface_preserving_operations": "drop_zero_area_and_duplicates",
+      "source_support_preserved": true,
+      "candidate_binary64": {
+        "faces": 76,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "candidate_float32": {
+        "faces": 76,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "source_strict_pass": true,
+      "display_strict_pass": true,
+      "decision": "eligible_for_review_only"
+    },
+    {
+      "fid": 1727,
+      "source_wkb_sha256": "2cc5c3e881f40269495af3dfd0bb20bd8d7e52d48d474151ed511c886363ea9b",
+      "source_render_sha256": "1f6bb9dd88428649bb473487fe24f2264017492b9c44b80ec3041e4a2aec2ef4",
+      "original_binary64": {
+        "faces": 480,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 4,
+        "pair_types": {
+          "noncoplanar_crossing": 4
+        }
+      },
+      "original_float32": {
+        "faces": 480,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "decision": "blocked_no_candidate"
+    },
+    {
+      "fid": 1830,
+      "source_wkb_sha256": "bf16a76235ad5821a5f983084c19e7d7619af160d726bd71e5e5f46bc5fccc76",
+      "source_render_sha256": "b5f86062667b1c2bc804f935b3a75f3833f1522f2c08d76b21a4dda3780d9699",
+      "original_binary64": {
+        "faces": 350,
+        "degenerate": 1,
+        "edges": {
+          "open": 3,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 3,
+        "pair_types": {
+          "noncoplanar_edge_contact": 2,
+          "unshared_point": 1
+        }
+      },
+      "original_float32": {
+        "faces": 350,
+        "degenerate": 1,
+        "edges": {
+          "open": 3,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 3,
+        "pair_types": {
+          "noncoplanar_edge_contact": 2,
+          "unshared_point": 1
+        }
+      },
+      "new_vertices": 0,
+      "surface_preserving_operations": "exact_edge_partition",
+      "source_support_preserved": true,
+      "candidate_binary64": {
+        "faces": 350,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "candidate_float32": {
+        "faces": 350,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "source_strict_pass": true,
+      "display_strict_pass": true,
+      "decision": "eligible_for_review_only"
+    },
+    {
+      "fid": 1871,
+      "source_wkb_sha256": "e5ae5f2cba3c5a083e1f1821e59deeeca7572e9aba6ee17c87769d52842e507d",
+      "source_render_sha256": "1760d0503487fcd30b6f6572b385ca48c3fc49aa512c9a899018b7fd151ef44c",
+      "original_binary64": {
+        "faces": 47,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 3,
+          "orientation_conflicts": 2
+        },
+        "vertex_links": 3,
+        "pairs": 2,
+        "pair_types": {
+          "duplicate": 2
+        }
+      },
+      "original_float32": {
+        "faces": 47,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 3,
+          "orientation_conflicts": 2
+        },
+        "vertex_links": 3,
+        "pairs": 2,
+        "pair_types": {
+          "duplicate": 2
+        }
+      },
+      "new_vertices": 0,
+      "source_support_preserved": false,
+      "candidate_binary64": {
+        "faces": 44,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "candidate_float32": {
+        "faces": 44,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "source_strict_pass": true,
+      "display_strict_pass": true,
+      "decision": "blocked_surface_change"
+    },
+    {
+      "fid": 2741,
+      "source_wkb_sha256": "4167d2baf3de334daa8c202da36c57b92f3c63eea6c2268ad3c4ce606cc27d0a",
+      "source_render_sha256": "563f61ebce46a3bbf9a265188afc3699e2a33a142a4f2bcb2e5574f294aacef2",
+      "original_binary64": {
+        "faces": 79,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 4,
+          "orientation_conflicts": 5
+        },
+        "vertex_links": 4,
+        "pairs": 2,
+        "pair_types": {
+          "duplicate": 2
+        }
+      },
+      "original_float32": {
+        "faces": 79,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 4,
+          "orientation_conflicts": 5
+        },
+        "vertex_links": 4,
+        "pairs": 2,
+        "pair_types": {
+          "duplicate": 2
+        }
+      },
+      "new_vertices": 0,
+      "source_support_preserved": false,
+      "candidate_binary64": {
+        "faces": 76,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "candidate_float32": {
+        "faces": 76,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "source_strict_pass": true,
+      "display_strict_pass": true,
+      "decision": "blocked_surface_change"
+    },
+    {
+      "fid": 3124,
+      "source_wkb_sha256": "9d41b6aaf8608597a46bc49f03963580a74309bfbc428dfbd6cfd6b86aa3f43e",
+      "source_render_sha256": "7c86631643ab466ff15c21d4c35a569a72ea12e47d26beab59114a14c648aa4e",
+      "original_binary64": {
+        "faces": 153,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 3,
+          "orientation_conflicts": 2
+        },
+        "vertex_links": 3,
+        "pairs": 2,
+        "pair_types": {
+          "duplicate": 2
+        }
+      },
+      "original_float32": {
+        "faces": 153,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 3,
+          "orientation_conflicts": 2
+        },
+        "vertex_links": 3,
+        "pairs": 2,
+        "pair_types": {
+          "duplicate": 2
+        }
+      },
+      "new_vertices": 0,
+      "source_support_preserved": false,
+      "candidate_binary64": {
+        "faces": 150,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "candidate_float32": {
+        "faces": 150,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "source_strict_pass": true,
+      "display_strict_pass": true,
+      "decision": "blocked_surface_change"
+    },
+    {
+      "fid": 3135,
+      "source_wkb_sha256": "91bb19da6ea7550abe10d67f69f96a17b41d879cd9514ee0f71583b8d235b40e",
+      "source_render_sha256": "fe0721539184272b74ccb1476bf0a8ccf71868df6975cbbad94de65ca3d9c53a",
+      "original_binary64": {
+        "faces": 91,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 3,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 3,
+        "pairs": 1,
+        "pair_types": {
+          "duplicate": 1
+        }
+      },
+      "original_float32": {
+        "faces": 91,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 3,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 3,
+        "pairs": 1,
+        "pair_types": {
+          "duplicate": 1
+        }
+      },
+      "new_vertices": 0,
+      "surface_preserving_operations": "drop_zero_area_and_duplicates",
+      "source_support_preserved": true,
+      "candidate_binary64": {
+        "faces": 90,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "candidate_float32": {
+        "faces": 90,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 0,
+        "pair_types": {}
+      },
+      "source_strict_pass": true,
+      "display_strict_pass": true,
+      "decision": "eligible_for_review_only"
+    },
+    {
+      "fid": 3313,
+      "source_wkb_sha256": "093d2ccd538e4b0679b8b310d8e71dca688183534e564bdaeccf3ce8a9dc0330",
+      "source_render_sha256": "07b275e5c04ed55c48370ca5a8b802a8a0cf67c574795615707bfb92dd7b31fc",
+      "original_binary64": {
+        "faces": 70,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 5,
+        "pair_types": {
+          "noncoplanar_edge_contact": 2,
+          "noncoplanar_crossing": 2,
+          "coplanar_area": 1
+        }
+      },
+      "original_float32": {
+        "faces": 70,
+        "degenerate": 0,
+        "edges": {
+          "open": 0,
+          "overfull": 0,
+          "orientation_conflicts": 0
+        },
+        "vertex_links": 0,
+        "pairs": 5,
+        "pair_types": {
+          "noncoplanar_edge_contact": 2,
+          "noncoplanar_crossing": 2,
+          "coplanar_area": 1
+        }
+      },
+      "decision": "blocked_no_candidate"
+    }
+  ],
+  "adopted": 0
+}
