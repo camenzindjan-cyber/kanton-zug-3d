@@ -1,4 +1,4 @@
-name: ZUG3D V8 Terrain Streaming
+name: ZUG3D V8 Terrain Streaming Cache
 on:
   push:
     branches: [work/zug3d-v8]
@@ -70,7 +70,7 @@ jobs:
             await mobile.waitForFunction(()=>document.querySelector('#status')?.dataset.lod,{},{timeout:60000});
             await mobile.waitForFunction(()=>Number(document.querySelector('#status')?.dataset.renderCount)>0);
             report.mobileReadyMs=Date.now()-start;
-            const state=()=>mobile.locator('#status').evaluate(e=>({lod:e.dataset.lod,triangles:Number(e.dataset.triangles),tiles:Number(e.dataset.terrainTiles),requests:Number(e.dataset.terrainRequests),cache:Number(e.dataset.cacheTiles)}));
+            const state=()=>mobile.locator('#status').evaluate(e=>({lod:e.dataset.lod,triangles:Number(e.dataset.triangles),tiles:Number(e.dataset.terrainTiles),requests:Number(e.dataset.terrainRequests),cache:Number(e.dataset.cacheTiles),hits:Number(e.dataset.cacheHits),cacheBytes:Number(e.dataset.cacheBytes),key:e.dataset.meshKey,target:e.dataset.targetKey}));
             report.bands=[await state()];
             assert.equal(report.bands[0].lod,'20');
             assert.equal(report.bands[0].requests,0,'Fine tiles fetched at cold start');
@@ -78,12 +78,37 @@ jobs:
             for(let i=0;i<12;i++){
               await cdp.send('Input.synthesizePinchGesture',{x:195,y:420,scaleFactor:1.5,gestureSourceType:'touch'});
               await mobile.waitForTimeout(350);
-              await mobile.waitForFunction(()=>document.querySelector('#status')?.dataset.loading==='false',{}, {timeout:60000});
+              await mobile.waitForFunction(()=>{const d=document.querySelector('#status')?.dataset;return d?.loading==='false'&&d.meshKey===d.targetKey;},{}, {timeout:60000});
               report.bands.push(await state());
             }
             assert.deepEqual([...new Set(report.bands.map(x=>x.lod))],['20','10','4','2']);
             assert(report.bands.at(-1).requests>0,'No fine terrain fetched');
-            assert(report.bands.every(x=>x.cache<=16),'Tile cache over limit');
+            assert(report.bands.every(x=>x.cache<=36&&x.cacheBytes<=9000000),'Tile cache over limit');
+            assert.equal(report.bands.at(-1).requests,36,'Repeated decode at same target');
+            assert.equal(report.bands.at(-1).hits,72,'Missing reuse across LOD bands');
+            report.mobileHeapNear=await mobile.evaluate(()=>performance.memory?.usedJSHeapSize??null);
+            report.zoomOut=[];
+            for(let i=0;i<12;i++){
+              await cdp.send('Input.synthesizePinchGesture',{x:195,y:420,scaleFactor:0.6,gestureSourceType:'touch'});
+              await mobile.waitForTimeout(300);
+              await mobile.waitForFunction(()=>{const d=document.querySelector('#status')?.dataset;return d?.loading==='false'&&d.meshKey===d.targetKey;},{}, {timeout:60000});
+              report.zoomOut.push(await state());
+              if(report.zoomOut.at(-1).lod==='20')break;
+            }
+            assert.equal(report.zoomOut.at(-1).lod,'20','Reverse zoom failed');
+            assert.equal(report.zoomOut.at(-1).requests,36,'Reverse zoom reloaded fine blocks');
+            report.mobileTerrainResources=await mobile.evaluate(()=>performance.getEntriesByType('resource').filter(e=>new URL(e.name).pathname.startsWith('/streaming/terrain/')&&e.name.endsWith('.bin.gz')&&!e.name.endsWith('coarse.bin.gz')).map(e=>({name:e.name.split('/').pop(),transferSize:e.transferSize,encodedBodySize:e.encodedBodySize})));
+            assert.equal(report.mobileTerrainResources.length,36,'Unexpected fine resource count');
+            // Real desktop right-drag panning, then rapid wheel and pan changes.
+            const settled=()=>page.waitForFunction(()=>{const d=document.querySelector('#status')?.dataset;return d?.loading==='false'&&d.meshKey===d.targetKey;},{},{timeout:60000});
+            const desktopState=()=>page.locator('#status').evaluate(e=>({key:e.dataset.meshKey,desired:e.dataset.targetKey,lod:e.dataset.lod,cache:Number(e.dataset.cacheTiles),stale:Number(e.dataset.staleBuilds),requests:Number(e.dataset.terrainRequests)}));
+            await settled();const p0=await desktopState();
+            await page.mouse.move(640,400);await page.mouse.down({button:'right'});await page.mouse.move(850,530,{steps:10});await page.mouse.up({button:'right'});await page.waitForTimeout(300);await settled();
+            const p1=await desktopState();assert.notEqual(p1.key,p0.key,'Pan did not change terrain target');
+            assert.notDeepEqual(p1.key.split(':').slice(0,2),p0.key.split(':').slice(0,2),'Pan did not change terrain center');
+            for(let i=0;i<6;i++){await page.mouse.wheel(0,-300);await page.mouse.move(640,400);await page.mouse.down({button:'right'});await page.mouse.move(640+60*(i%2?1:-1),445,{steps:2});await page.mouse.up({button:'right'});}
+            await page.waitForTimeout(500);await settled();const p2=await desktopState();
+            assert.equal(p2.key,p2.desired);assert(p2.cache<=36);report.desktopStress=[p0,p1,p2];
             await mobile.waitForTimeout(10000);
             const count=()=>mobile.locator('#status').evaluate(e=>Number(e.dataset.renderCount));
             const idleStart=await count();
@@ -102,11 +127,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v8-streaming-browser-report
+          name: v8-cache-browser-report
           path: browser-report/
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: v8-streaming-diagnostic
+          name: v8-cache-diagnostic
           path: streaming/
           retention-days: 7

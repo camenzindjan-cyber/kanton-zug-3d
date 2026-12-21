@@ -11,24 +11,32 @@ export function axis(center,distance) {
   return [...a].sort((x,y)=>x-y);
 }
 export class TerrainStore {
-  constructor(coarse,load,cacheLimit=16) {
+  constructor(coarse,load,cacheLimit=36) {
     if(coarse.length!==C*C)throw Error('Unexpected coarse grid length');
-    this.coarse=coarse;this.load=load;this.cacheLimit=cacheLimit;this.cache=new Map();this.requests=0;
+    this.coarse=coarse;this.load=load;this.cacheLimit=cacheLimit;this.cache=new Map();this.requests=0;this.hits=0;
+    if(!Number.isInteger(cacheLimit)||cacheLimit<0||cacheLimit>36)throw Error('Invalid tile cache limit');
   }
   async build(origin,cx,cy,distance) {
     const xs=axis(cx,distance),ys=axis(cy,distance),nx=xs.length,ny=ys.length;
     const needed=new Set(), key=(x,y)=>Math.floor(y/B)*10+Math.floor(x/B);
     for(const y of ys)for(const x of xs)if(coarseIndex(x)<0||coarseIndex(y)<0)needed.add(key(x,y));
     const tiles=new Map();
-    // Limit simultaneous decompression; only keep a small LRU between requests.
-    const ids=[...needed];
-    for(let i=0;i<ids.length;i+=4)await Promise.all(ids.slice(i,i+4).map(async id=>{
-      let block=this.cache.get(id);
-      if(!block){this.requests++;block=await this.load(id);if(block.length!==B*B)throw Error('Unexpected tile length '+id);}
-      this.cache.delete(id);this.cache.set(id,block);
-      while(this.cache.size>this.cacheLimit)this.cache.delete(this.cache.keys().next().value);
+    // Snapshot every hit before loading misses: no eviction of a later-needed tile.
+    for(const id of needed)if(this.cache.has(id)){tiles.set(id,this.cache.get(id));this.hits++;}
+    const misses=[...needed].filter(id=>!tiles.has(id));
+    // Evict only unneeded old entries before allocating new blocks.
+    for(const id of this.cache.keys()){
+      if(this.cache.size+misses.length<=this.cacheLimit)break;
+      if(!needed.has(id))this.cache.delete(id);
+    }
+    for(let i=0;i<misses.length;i+=4)await Promise.all(misses.slice(i,i+4).map(async id=>{
+      this.requests++;
+      const block=await this.load(id);
+      if(!(block instanceof Float32Array)||block.length!==B*B)throw Error('Unexpected tile length '+id);
       tiles.set(id,block);
     }));
+    for(const id of needed){this.cache.delete(id);this.cache.set(id,tiles.get(id));}
+    while(this.cache.size>this.cacheLimit)this.cache.delete(this.cache.keys().next().value);
     const positions=new Float32Array(nx*ny*3),indices=new Uint32Array((nx-1)*(ny-1)*6);
     let p=0,k=0;
     for(const y of ys)for(const x of xs){
