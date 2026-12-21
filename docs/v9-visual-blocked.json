@@ -1,0 +1,537 @@
+{
+  "source_zip_sha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+  "diagnosis_sha256": "c09bc5cb108045a8dd319382b24b152a53a60318569dd309143680bbee51bc5d",
+  "method": "orthographic software depth buffer; original faces; projection only; x-ray overlays are intentionally not occlusion-correct",
+  "selftests": 12,
+  "building_count": 6,
+  "opaque_views": 60,
+  "xray_views": 12,
+  "detail_xray_views": 12,
+  "features": [
+    {
+      "fid": 129,
+      "source_faces": 136,
+      "flagged_faces": [
+        42,
+        43,
+        115,
+        135
+      ],
+      "visible_in_opaque_views": [
+        42
+      ],
+      "not_visible_in_opaque_views": [
+        43,
+        115,
+        135
+      ],
+      "problem_edge_count_unique_all_trials": 3,
+      "views": [
+        {
+          "view": "N",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "NE",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "E",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "SE",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "S",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "SW",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "W",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "NW",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "Oben",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "Unten",
+          "visible_flagged_source_faces": [
+            42
+          ]
+        }
+      ],
+      "xray_views": [
+        "N",
+        "S"
+      ]
+    },
+    {
+      "fid": 1727,
+      "source_faces": 480,
+      "flagged_faces": [
+        199,
+        200,
+        201,
+        202,
+        217
+      ],
+      "visible_in_opaque_views": [
+        199,
+        200,
+        201,
+        202,
+        217
+      ],
+      "not_visible_in_opaque_views": [],
+      "problem_edge_count_unique_all_trials": 0,
+      "views": [
+        {
+          "view": "N",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "NE",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "E",
+          "visible_flagged_source_faces": [
+            199,
+            201,
+            202
+          ]
+        },
+        {
+          "view": "SE",
+          "visible_flagged_source_faces": [
+            199,
+            200,
+            201,
+            202,
+            217
+          ]
+        },
+        {
+          "view": "S",
+          "visible_flagged_source_faces": [
+            199,
+            200,
+            201,
+            202,
+            217
+          ]
+        },
+        {
+          "view": "SW",
+          "visible_flagged_source_faces": [
+            199,
+            200,
+            201,
+            202,
+            217
+          ]
+        },
+        {
+          "view": "W",
+          "visible_flagged_source_faces": [
+            200,
+            201,
+            202,
+            217
+          ]
+        },
+        {
+          "view": "NW",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "Oben",
+          "visible_flagged_source_faces": [
+            199,
+            200,
+            201,
+            202
+          ]
+        },
+        {
+          "view": "Unten",
+          "visible_flagged_source_faces": []
+        }
+      ],
+      "xray_views": [
+        "SE",
+        "NW"
+      ]
+    },
+    {
+      "fid": 1871,
+      "source_faces": 47,
+      "flagged_faces": [
+        15,
+        16,
+        22,
+        45,
+        46
+      ],
+      "visible_in_opaque_views": [
+        15,
+        16,
+        22
+      ],
+      "not_visible_in_opaque_views": [
+        45,
+        46
+      ],
+      "problem_edge_count_unique_all_trials": 3,
+      "views": [
+        {
+          "view": "N",
+          "visible_flagged_source_faces": [
+            15,
+            16,
+            22
+          ]
+        },
+        {
+          "view": "NE",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "E",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "SE",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "S",
+          "visible_flagged_source_faces": [
+            22
+          ]
+        },
+        {
+          "view": "SW",
+          "visible_flagged_source_faces": [
+            22
+          ]
+        },
+        {
+          "view": "W",
+          "visible_flagged_source_faces": [
+            16,
+            22
+          ]
+        },
+        {
+          "view": "NW",
+          "visible_flagged_source_faces": [
+            16,
+            22
+          ]
+        },
+        {
+          "view": "Oben",
+          "visible_flagged_source_faces": [
+            22
+          ]
+        },
+        {
+          "view": "Unten",
+          "visible_flagged_source_faces": []
+        }
+      ],
+      "xray_views": [
+        "N",
+        "S"
+      ]
+    },
+    {
+      "fid": 2741,
+      "source_faces": 79,
+      "flagged_faces": [
+        5,
+        19,
+        20,
+        42,
+        43,
+        45,
+        46,
+        47,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "visible_in_opaque_views": [
+        5,
+        19,
+        42,
+        43,
+        45,
+        46,
+        47,
+        72,
+        73,
+        74,
+        75
+      ],
+      "not_visible_in_opaque_views": [
+        20,
+        76,
+        77,
+        78
+      ],
+      "problem_edge_count_unique_all_trials": 8,
+      "views": [
+        {
+          "view": "N",
+          "visible_flagged_source_faces": [
+            5,
+            19,
+            42,
+            43,
+            45,
+            47,
+            72,
+            73,
+            74,
+            75
+          ]
+        },
+        {
+          "view": "NE",
+          "visible_flagged_source_faces": [
+            5,
+            19,
+            42,
+            43,
+            45,
+            46,
+            47,
+            72,
+            73,
+            74,
+            75
+          ]
+        },
+        {
+          "view": "E",
+          "visible_flagged_source_faces": [
+            5,
+            42,
+            43,
+            45,
+            46,
+            47,
+            73,
+            74,
+            75
+          ]
+        },
+        {
+          "view": "SE",
+          "visible_flagged_source_faces": [
+            43,
+            45,
+            73,
+            74
+          ]
+        },
+        {
+          "view": "S",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "SW",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "W",
+          "visible_flagged_source_faces": [
+            72
+          ]
+        },
+        {
+          "view": "NW",
+          "visible_flagged_source_faces": [
+            72
+          ]
+        },
+        {
+          "view": "Oben",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "Unten",
+          "visible_flagged_source_faces": []
+        }
+      ],
+      "xray_views": [
+        "NE",
+        "SW"
+      ]
+    },
+    {
+      "fid": 3124,
+      "source_faces": 153,
+      "flagged_faces": [
+        110,
+        111,
+        148,
+        151,
+        152
+      ],
+      "visible_in_opaque_views": [
+        111
+      ],
+      "not_visible_in_opaque_views": [
+        110,
+        148,
+        151,
+        152
+      ],
+      "problem_edge_count_unique_all_trials": 3,
+      "views": [
+        {
+          "view": "N",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "NE",
+          "visible_flagged_source_faces": [
+            111
+          ]
+        },
+        {
+          "view": "E",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "SE",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "S",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "SW",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "W",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "NW",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "Oben",
+          "visible_flagged_source_faces": [
+            111
+          ]
+        },
+        {
+          "view": "Unten",
+          "visible_flagged_source_faces": []
+        }
+      ],
+      "xray_views": [
+        "NE",
+        "SW"
+      ]
+    },
+    {
+      "fid": 3313,
+      "source_faces": 70,
+      "flagged_faces": [
+        33,
+        46,
+        47,
+        68,
+        69
+      ],
+      "visible_in_opaque_views": [
+        33,
+        46,
+        47,
+        68
+      ],
+      "not_visible_in_opaque_views": [
+        69
+      ],
+      "problem_edge_count_unique_all_trials": 0,
+      "views": [
+        {
+          "view": "N",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "NE",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "E",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "SE",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "S",
+          "visible_flagged_source_faces": [
+            47
+          ]
+        },
+        {
+          "view": "SW",
+          "visible_flagged_source_faces": [
+            46,
+            47
+          ]
+        },
+        {
+          "view": "W",
+          "visible_flagged_source_faces": [
+            47,
+            68
+          ]
+        },
+        {
+          "view": "NW",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "Oben",
+          "visible_flagged_source_faces": []
+        },
+        {
+          "view": "Unten",
+          "visible_flagged_source_faces": [
+            33
+          ]
+        }
+      ],
+      "xray_views": [
+        "SW",
+        "NE"
+      ]
+    }
+  ]
+}
