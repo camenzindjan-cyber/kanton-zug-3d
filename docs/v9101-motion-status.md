@@ -1,0 +1,7 @@
+# V9.10.1 mobile motion | 2026-12-21
+Branch work/zug3d-v9. User reports physical iPhone movement lag in otherwise working V9.10.
+- Mobile only: cap render DPR at 0.9 during held gesture or 180ms motion settle; original resolution restored afterward. No CSS layout or measurement changes. Desktop retains original render DPR. Terrain construction postponed while moving; previous valid mesh retained, latest target rebuilt on settle. Obsolete in-flight geometry not committed during mobile motion. Touch lifecycle handles last pointer up/cancel/lost capture and resets on visibility/context loss. User sees transient lower render resolution; physical smoothness not yet verified.
+- Changed index.html and map-touch.mjs only; 117 files unchanged including all measured geometry, 2,500 native center records, profile and cache. Syntax, 16 terrain builds, 37,405 centers, 1,496,895 unchanged cells, 4 fallback cases, profile buffers and 10 switch cycles locally PASS. No browser performance claim yet.
+- ZIP 120 root-relative entries, CRC and runtime hashes verified, SHA256 513008721e4a277eb804f51eac1a4c4b25df2d46904368c67087d9f436e575c6. Rollback original V9.10. Not delivered until browser gate.
+- CI 50909592922 (in_progress): three profile/overview/fallback tests, two held-gesture tests measuring actual canvas pixel count/no rebuilds while held and full restore/cancel, two mobile camera/retry/LOD tests. Physical FPS not measured.
+- Next: review CI and deliver if green, user physical iPhone retest. Android deferred.
