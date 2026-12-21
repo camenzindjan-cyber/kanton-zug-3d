@@ -75,3 +75,7 @@ Chronologische Liste der tatsächlichen Repository-Änderungen. Nur abgeschlosse
 ### 2026-12-21 – E3 Attributprüfung
 - Ausgangscommit 90ce3636997fdce8fe3bd95fa5cc7b3bd5457481; Workflow `.github/workflows/zug3d-pilot-attributes.yml` implementiert in 15ac1b5351dca7eaba7259ecf3cd3e5376a376be. Originalartefakt aus B, SHA-Abgleich, Export aller Building_solid-Attribute, FID und 3D-Envelope; Anzahl und eindeutige FIDs geprüft im Workflow (Laufresultat noch nicht bestätigt).
 - Nächster Schritt: Artefakt auswerten und GELAENDEPUNKT bzw. vorhandene Höhenattribute gegen HTML-Unterkanten vergleichen. Keine Geometrieänderung, keine Browserprüfung oder Freigabe.
+
+
+### 2026-12-21 – E3 Attributvergleich
+- Run 50701369585 erfolgreich, Guard 50701369543 erfolgreich, Runner Diagnostics 50701369495 abgebrochen. Artefakt 17395973297 lokal ZIP-geprüft. Python/NumPy: 3459 Attribute per FID mit D-Reihenfolge verbunden; XY-Envelope-Abweichung maximal 0.05 m. Alle GELAENDEPUNKT-Werte vorhanden. Von 3299 um >5 cm angehobenen Unterkanten stimmen 0 innerhalb 5 cm mit GELAENDEPUNKT überein. Median HTML-Minimum minus GELAENDEPUNKT -1.81 m; direkter max(Quellminimum,GELAENDEPUNKT) stimmt nur bei 2/3459 innerhalb 5 cm überein. Keine Geometrieänderung. Nächster Schritt: systematische Offset-Hypothesen und eingebettetes Gelände prüfen; Herkunft nicht bewiesen. Browserprüfung und Release offen.
