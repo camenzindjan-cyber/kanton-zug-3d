@@ -152,6 +152,29 @@ jobs:
             }finally{await browser.close();}
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
+      - name: Print measured performance and package itch diagnostic
+        run: |
+          cat repair-report/v9-performance.json
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib
+          root=Path('repair-report')
+          files=[root/'index.html',root/'v9-building-overlay.mjs',root/'candidate-meshes.json',*sorted((root/'render').rglob('*')),*sorted((root/'terrain').rglob('*'))]
+          files += sorted(root.glob('v8-streaming.mjs'))
+          assert (root/'v8-streaming.mjs').is_file()
+          with zipfile.ZipFile('zug3d-v9-itch-test.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for p in files:
+                  if p.is_file():z.write(p,p.relative_to(root))
+                  elif not p.is_dir():raise FileNotFoundError(p)
+          with zipfile.ZipFile('zug3d-v9-itch-test.zip') as z:
+              assert z.testzip() is None
+              assert 'index.html' in z.namelist()
+          print('ZIP SHA256',hashlib.sha256(Path('zug3d-v9-itch-test.zip').read_bytes()).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v9-itch-test
+          path: zug3d-v9-itch-test.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:
