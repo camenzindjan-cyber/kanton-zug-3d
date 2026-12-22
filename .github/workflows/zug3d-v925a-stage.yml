@@ -1,0 +1,64 @@
+name: ZUG3D V9.25-A Lossless Spatial Staging
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - '.github/workflows/zug3d-v925a-stage.yml'
+      - 'tools/v925a-stage.py'
+      - 'tools/v925a-stage-test.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install GDAL
+        run: sudo apt-get update && sudo apt-get install -y python3-gdal
+      - name: Spatial staging regression tests
+        run: /usr/bin/python3 tools/v925a-stage-test.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v923b-originals
+          run-id: 51029218831
+          github-token: ${{ github.token }}
+          path: input/v923b
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v924c-originals
+          run-id: 51034297359
+          github-token: ${{ github.token }}
+          path: input/v924c
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v924a-scope
+          run-id: 51033568562
+          github-token: ${{ github.token }}
+          path: input/v924a
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v924e-border
+          run-id: 51104805864
+          github-token: ${{ github.token }}
+          path: input/v924e
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v924b-terrain-report
+          run-id: 51033903485
+          github-token: ${{ github.token }}
+          path: input/v924b
+      - name: Build and verify spatial staging chunks
+        run: /usr/bin/python3 tools/v925a-stage.py input/v923b input/v924c input/v924a input/v924e input/v924b artifacts/v925a
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: zug3d-v925a-stage
+          path: artifacts/v925a/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30

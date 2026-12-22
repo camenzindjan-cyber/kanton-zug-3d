@@ -1,0 +1,10 @@
+test_cell_boundary (__main__.Tests.test_cell_boundary) ... ok
+test_deterministic_gzip (__main__.Tests.test_deterministic_gzip) ... ok
+test_multiple_cells (__main__.Tests.test_multiple_cells) ... ok
+test_nonfinite (__main__.Tests.test_nonfinite) ... ok
+test_scope (__main__.Tests.test_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
