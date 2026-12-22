@@ -1,0 +1,16 @@
+{
+  "version": "V9.25-B",
+  "boundarySha256": "e51cb809ba27844de9984e324490adfee26f986da34fa994156b5d3b44c6cf40",
+  "tiles": 289,
+  "nativeSamples": 72250000,
+  "detailBlocks": 1156,
+  "bytesDetail": 289000000,
+  "bytesOverview": 3006756,
+  "verifiedEdgeAdjacencies": 532,
+  "verifiedDiagonalAdjacencies": 512,
+  "heightResampled": false,
+  "geometryChanged": false,
+  "releaseAllowed": false,
+  "format": "Float32 LE original absolute heights, north-to-south rows; seam vertices distinct 2m sample positions; no mesh generated",
+  "verificationRunId": 51105860000
+}
