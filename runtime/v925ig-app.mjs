@@ -45,8 +45,8 @@ try{
  controls.enabled=false;
  const nativeRatio=Math.min(devicePixelRatio,1.5);let interactive=false,qualityTimer=0;
  const setQuality=active=>{interactive=active;const ratio=active?Math.min(nativeRatio,1):nativeRatio;if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio)};
- const frustum=new T.Frustum(),projection=new T.Matrix4(),worldBox=new T.Box3();let culled=0;
- const updateVisibility=()=>{camera.updateMatrixWorld(true);projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(projection);culled=0;for(const mesh of buildingBridge.meshes.values()){mesh.updateWorldMatrix(true,false);worldBox.copy(mesh.geometry.boundingBox).expandByScalar(.001).applyMatrix4(mesh.matrixWorld);mesh.visible=frustum.intersectsBox(worldBox);if(!mesh.visible)culled++}};
+ const frustum=new T.Frustum(),projection=new T.Matrix4(),worldBox=new T.Box3();let culled=0,lastProjection=null;const worldBoxes=new Map();
+ const updateVisibility=()=>{camera.updateMatrixWorld(true);projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);if(lastProjection?.equals(projection))return;lastProjection=projection.clone();frustum.setFromProjectionMatrix(projection);culled=0;for(const mesh of buildingBridge.meshes.values()){let bounds=worldBoxes.get(mesh);if(!bounds){mesh.updateWorldMatrix(true,false);bounds=worldBox.copy(mesh.geometry.boundingBox).expandByScalar(.001).applyMatrix4(mesh.matrixWorld).clone();worldBoxes.set(mesh,bounds)}mesh.visible=frustum.intersectsBox(bounds);if(!mesh.visible)culled++}};
  const render=()=>{if(frameId)cancelAnimationFrame(frameId);frameId=0;if(closed||document.hidden)return;updateVisibility();renderer.render(scene,camera);status.dataset.calls=String(renderer.info.render.calls);status.dataset.triangles=String(renderer.info.render.triangles)};
  const invalidate=()=>{if(!closed&&!frameId)frameId=requestAnimationFrame(render)};
  function updateStatus(){status.dataset.detail=stream.active.join(',');status.dataset.meshes=String(bridge.meshes.size);status.dataset.buildingMeshes=String(buildingBridge.meshes.size);status.textContent='V9.25-I-G · '+visual.objects+' Gebäude · Diagnose';status.dataset.ready='true'}
@@ -68,7 +68,7 @@ try{
  installMapTouch(T,camera,controls,renderer.domElement,schedule,{near,onEnd:schedule});
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);invalidate()});
  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();status.dataset.error='WebGL context lost';dispose()});
- function dispose(){if(closed)return;closed=true;clearTimeout(timer);clearTimeout(qualityTimer);cancelAnimationFrame(frameId);controls.dispose();stream.close();buildings.close();bridge.close();buildingBridge.close();material.dispose();renderer.dispose();status.dataset.closed='true'}
+ function dispose(){if(closed)return;closed=true;clearTimeout(timer);clearTimeout(qualityTimer);cancelAnimationFrame(frameId);controls.dispose();stream.close();buildings.close();bridge.close();buildingBridge.close();worldBoxes.clear();material.dispose();renderer.dispose();status.dataset.closed='true'}
  addEventListener('pagehide',dispose,{once:true});
  // Only diagnostic/test API, no public release UI.
  window.zug3dIG={renderer,scene,camera,controls,near,stream,bridge,buildings,buildingBridge,adapter,focus,render,dispose,get quality(){return {interactive,ratio:renderer.getPixelRatio(),nativeRatio}},
