@@ -1,0 +1,388 @@
+{
+  "version": "V9.20-B",
+  "scope": "Exact rational arithmetic on original binary64 WKB and actual float32 render triangles; no geometry changes. Only transverse interior crossings are classified, not all contact types.",
+  "sourceSha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+  "positionsSha256": "28f00b75f52dd5d1483b0154273a245963f71f8f39c25b112db88419a5312d9b",
+  "fixtureChecks": 9,
+  "rows": [
+    {
+      "fid": 129,
+      "sourceWkbSha256": "890ea86d8902674acffe58974356bec9d2baf596c08d85541dcc00b42012a7d5",
+      "sourceTriangles": 136,
+      "renderTriangles": 136,
+      "source": {
+        "missingUniqueFaces": 1,
+        "addedUniqueFaces": 0,
+        "newVertices": 0,
+        "removedFaces": [
+          {
+            "removedFaceIndex": 135,
+            "areaM2Approx": 0.005334996481658412,
+            "unoriented": {
+              "projectionAxis": 2,
+              "projectedAreaExact": "768854020494071/144115188075855872",
+              "uncoveredProjectedAreaExact": "768854020494071/144115188075855872",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            },
+            "sameOrientation": {
+              "projectionAxis": 2,
+              "projectedAreaExact": "768854020494071/144115188075855872",
+              "uncoveredProjectedAreaExact": "768854020494071/144115188075855872",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            }
+          }
+        ],
+        "supportPreserved": false,
+        "orientedSupportPreserved": false
+      },
+      "render": {
+        "missingUniqueFaces": 1,
+        "addedUniqueFaces": 0,
+        "newVertices": 0,
+        "removedFaces": [
+          {
+            "removedFaceIndex": 135,
+            "areaM2Approx": 0.00526622683470218,
+            "unoriented": {
+              "projectionAxis": 1,
+              "projectedAreaExact": "706821/134217728",
+              "uncoveredProjectedAreaExact": "706821/134217728",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            },
+            "sameOrientation": {
+              "projectionAxis": 1,
+              "projectedAreaExact": "706821/134217728",
+              "uncoveredProjectedAreaExact": "706821/134217728",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            }
+          }
+        ],
+        "supportPreserved": false,
+        "orientedSupportPreserved": false
+      },
+      "decision": "BLOCKED"
+    },
+    {
+      "fid": 1871,
+      "sourceWkbSha256": "e5ae5f2cba3c5a083e1f1821e59deeeca7572e9aba6ee17c87769d52842e507d",
+      "sourceTriangles": 47,
+      "renderTriangles": 47,
+      "source": {
+        "missingUniqueFaces": 1,
+        "addedUniqueFaces": 0,
+        "newVertices": 0,
+        "removedFaces": [
+          {
+            "removedFaceIndex": 45,
+            "areaM2Approx": 0.001038932139337531,
+            "unoriented": {
+              "projectionAxis": 1,
+              "projectedAreaExact": "38295440522303907/36893488147419103232",
+              "uncoveredProjectedAreaExact": "38295440522303907/36893488147419103232",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            },
+            "sameOrientation": {
+              "projectionAxis": 1,
+              "projectedAreaExact": "38295440522303907/36893488147419103232",
+              "uncoveredProjectedAreaExact": "38295440522303907/36893488147419103232",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            }
+          }
+        ],
+        "supportPreserved": false,
+        "orientedSupportPreserved": false
+      },
+      "render": {
+        "missingUniqueFaces": 1,
+        "addedUniqueFaces": 0,
+        "newVertices": 0,
+        "removedFaces": [
+          {
+            "removedFaceIndex": 45,
+            "areaM2Approx": 0.0010384475235247319,
+            "unoriented": {
+              "projectionAxis": 2,
+              "projectedAreaExact": "139253/134217728",
+              "uncoveredProjectedAreaExact": "139253/134217728",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            },
+            "sameOrientation": {
+              "projectionAxis": 2,
+              "projectedAreaExact": "139253/134217728",
+              "uncoveredProjectedAreaExact": "139253/134217728",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            }
+          }
+        ],
+        "supportPreserved": false,
+        "orientedSupportPreserved": false
+      },
+      "decision": "BLOCKED"
+    },
+    {
+      "fid": 2741,
+      "sourceWkbSha256": "4167d2baf3de334daa8c202da36c57b92f3c63eea6c2268ad3c4ce606cc27d0a",
+      "sourceTriangles": 79,
+      "renderTriangles": 79,
+      "source": {
+        "missingUniqueFaces": 1,
+        "addedUniqueFaces": 0,
+        "newVertices": 0,
+        "removedFaces": [
+          {
+            "removedFaceIndex": 76,
+            "areaM2Approx": 0.002727464812503894,
+            "unoriented": {
+              "projectionAxis": 1,
+              "projectedAreaExact": "24667903366383381/9223372036854775808",
+              "uncoveredProjectedAreaExact": "24667903366383381/9223372036854775808",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            },
+            "sameOrientation": {
+              "projectionAxis": 1,
+              "projectedAreaExact": "24667903366383381/9223372036854775808",
+              "uncoveredProjectedAreaExact": "24667903366383381/9223372036854775808",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            }
+          }
+        ],
+        "supportPreserved": false,
+        "orientedSupportPreserved": false
+      },
+      "render": {
+        "missingUniqueFaces": 1,
+        "addedUniqueFaces": 0,
+        "newVertices": 0,
+        "removedFaces": [
+          {
+            "removedFaceIndex": 76,
+            "areaM2Approx": 0.002734041599264849,
+            "unoriented": {
+              "projectionAxis": 2,
+              "projectedAreaExact": "5749061/2147483648",
+              "uncoveredProjectedAreaExact": "5749061/2147483648",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            },
+            "sameOrientation": {
+              "projectionAxis": 2,
+              "projectedAreaExact": "5749061/2147483648",
+              "uncoveredProjectedAreaExact": "5749061/2147483648",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            }
+          }
+        ],
+        "supportPreserved": false,
+        "orientedSupportPreserved": false
+      },
+      "decision": "BLOCKED"
+    },
+    {
+      "fid": 3124,
+      "sourceWkbSha256": "9d41b6aaf8608597a46bc49f03963580a74309bfbc428dfbd6cfd6b86aa3f43e",
+      "sourceTriangles": 153,
+      "renderTriangles": 153,
+      "source": {
+        "missingUniqueFaces": 1,
+        "addedUniqueFaces": 0,
+        "newVertices": 0,
+        "removedFaces": [
+          {
+            "removedFaceIndex": 152,
+            "areaM2Approx": 0.00010000001788139368,
+            "unoriented": {
+              "projectionAxis": 2,
+              "projectedAreaExact": "7205760692283/72057594037927936",
+              "uncoveredProjectedAreaExact": "7205760692283/72057594037927936",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            },
+            "sameOrientation": {
+              "projectionAxis": 2,
+              "projectedAreaExact": "7205760692283/72057594037927936",
+              "uncoveredProjectedAreaExact": "7205760692283/72057594037927936",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            }
+          }
+        ],
+        "supportPreserved": false,
+        "orientedSupportPreserved": false
+      },
+      "render": {
+        "missingUniqueFaces": 1,
+        "addedUniqueFaces": 0,
+        "newVertices": 0,
+        "removedFaces": [
+          {
+            "removedFaceIndex": 152,
+            "areaM2Approx": 0.0001008063554763794,
+            "unoriented": {
+              "projectionAxis": 1,
+              "projectedAreaExact": "6765/67108864",
+              "uncoveredProjectedAreaExact": "6765/67108864",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            },
+            "sameOrientation": {
+              "projectionAxis": 1,
+              "projectedAreaExact": "6765/67108864",
+              "uncoveredProjectedAreaExact": "6765/67108864",
+              "uncoveredFractionExact": "1",
+              "uncoveredFractionApprox": 1.0,
+              "coveringFaceIndices": [],
+              "covered": false
+            }
+          }
+        ],
+        "supportPreserved": false,
+        "orientedSupportPreserved": false
+      },
+      "decision": "BLOCKED"
+    },
+    {
+      "fid": 3313,
+      "sourceWkbSha256": "093d2ccd538e4b0679b8b310d8e71dca688183534e564bdaeccf3ce8a9dc0330",
+      "sourceTriangles": 70,
+      "renderTriangles": 70,
+      "sourceCrossings": [
+        {
+          "faces": [
+            33,
+            47
+          ],
+          "witnessExact": [
+            "3782961653342232503608170270690543843230952218371113/1410133548181931948098990721837365896075542528",
+            "1728367892676706164485595375987170517762213932235229/1410133548181931948098990721837365896075542528",
+            "30165252690883/68719476736"
+          ],
+          "barycentric1Exact": [
+            "5216487317851062138056612185275766811/5253156826577827141057665354897699863",
+            "341665532078660954751/711433157928643083857225426",
+            "206158431/29535631102"
+          ],
+          "barycentric2Exact": [
+            "713209439444937140794214/1067149736892964625785838139",
+            "15539473465471745995739380338454208552/15759470479733481423172996064693099589",
+            "69821489603593497305859152079623041/5253156826577827141057665354897699863"
+          ],
+          "lengthSquaredExact": "1086837958545313598199632391011174103661820525681651384144270783676878168642645118705/124279788981760311935491407334144097108737719900032465739975548908510104080959803096039424",
+          "lengthMApprox": 0.0029572098590763397
+        },
+        {
+          "faces": [
+            47,
+            68
+          ],
+          "witnessExact": [
+            "512325149002640013861384443552345988517659/190973884162095321676460546123104256",
+            "234072248146760253916464638457019670051593/190973884162095321676460546123104256",
+            "60330711540197/137438953472"
+          ],
+          "barycentric1Exact": [
+            "713209439444937140794214/1067149736892964625785838139",
+            "2119402747024694904632972363/2134299473785929251571676278",
+            "4490102627448157552371829/711433157928643083857225426"
+          ],
+          "barycentric2Exact": [
+            "177858118649394731633828981/355716578964321541928612713",
+            "1/2",
+            "341665532078660954751/711433157928643083857225426"
+          ],
+          "lengthSquaredExact": "5377872439353843863283053993440708066594184674555901630582862308828241/597541264293190080001491223202626666552021127114601471549803886105616973824",
+          "lengthMApprox": 0.003000000295855462
+        }
+      ],
+      "renderCrossings": [
+        {
+          "faces": [
+            33,
+            47
+          ],
+          "witnessExact": [
+            "-39790642805372183779175/49579368681419702272",
+            "-15068963/131072",
+            "-385560619888612020078551/2181492221982466899968"
+          ],
+          "barycentric1Exact": [
+            "363595235204640865/366156226223863768",
+            "6577042/12999013995451",
+            "197/28168"
+          ],
+          "barycentric2Exact": [
+            "791238089/1181728545041",
+            "32821338896063891/33286929656714888",
+            "443303166160045/33286929656714888"
+          ],
+          "lengthSquaredExact": "10442426625389045874975400675604024801/1189727078642500160326398876847183029600256",
+          "lengthMApprox": 0.0029626274535858336
+        },
+        {
+          "faces": [
+            47,
+            68
+          ],
+          "witnessExact": [
+            "-1412621221649546809/1760130952904704",
+            "-7534383/65536",
+            "-1710989892863157871/9680720240975872"
+          ],
+          "barycentric1Exact": [
+            "791238089/1181728545041",
+            "1173464194101/1181728545041",
+            "7473112851/1181728545041"
+          ],
+          "barycentric2Exact": [
+            "12999000841367/25998027990902",
+            "1/2",
+            "6577042/12999013995451"
+          ],
+          "lengthSquaredExact": "54196095040355626724919273209/5997846040578556495683256714264576",
+          "lengthMApprox": 0.003005981760286035
+        }
+      ],
+      "decision": "BLOCKED_TRANSVERSE_CROSSING"
+    }
+  ]
+}

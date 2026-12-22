@@ -1,0 +1,61 @@
+name: ZUG3D V9.20-B Exact Surface Proof
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths: ['tools/v920b-*', 'qa/v920b/**', '.github/workflows/zug3d-v920b-proof.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct verified mobile package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/17456525396/zip" -o base.zip
+          python tools/v9-rebuild-mobile.py base.zip mobile-extracted
+          python tools/rebuild-v98-diagnosis.py mobile-extracted
+          python tools/optimize-v981.py mobile-extracted
+          node tools/test-v981-reuse.mjs mobile-extracted
+          python tools/build-v99-profile.py mobile-extracted
+          python tools/build-v910.py mobile-extracted
+          python tools/build-v9101.py mobile-extracted
+          python tools/build-v9102.py mobile-extracted
+          python tools/build-v911.py mobile-extracted
+          python tools/build-v912.py mobile-extracted
+          python tools/build-v913.py mobile-extracted
+          python tools/build-v914.py mobile-extracted
+          python tools/build-v915.py mobile-extracted
+          python tools/build-v916.py mobile-extracted
+          python tools/build-v9161.py mobile-extracted
+          python tools/build-v9162.py mobile-extracted
+          python tools/build-v917.py mobile-extracted
+          python tools/build-v918.py mobile-extracted
+          python tools/build-v919b.py mobile-extracted
+          python tools/build-v919fix1.py mobile-extracted
+          python tools/build-v919c.py mobile-extracted
+          base64 -d qa/v920b/source-subset.json.gz.b64 | gzip -d > source-subset.json
+          mkdir -p v920b-report
+          python tools/v920b-exact-proof.py source-subset.json mobile-extracted v920b-report/exact-proof.json
+          cmp qa/v920b/exact-proof.json v920b-report/exact-proof.json
+          node tools/test-v911-profile.mjs mobile-extracted
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          root=Path('mobile-extracted')
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          assert actual==json.loads(Path('tools/v919c-manifest.json').read_text())
+          print('All 121 runtime files unchanged')
+          PY
+          cp qa/v920b/README.md qa/v920b/index.html v920b-report/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v920b-exact-surface-proof
+          path: v920b-report/
+          if-no-files-found: error
