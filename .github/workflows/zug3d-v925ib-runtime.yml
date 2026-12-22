@@ -1,0 +1,99 @@
+name: ZUG3D V9.25-I-B Combined Runtime
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - '.github/workflows/zug3d-v925ib-runtime.yml'
+      - 'runtime/v925ib-*'
+      - 'tools/v925ib-prepare.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925d-terrain-pack
+          run-id: 51111069513
+          github-token: ${{ github.token }}
+          path: input/v925d
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925c-render
+          run-id: 51110861828
+          github-token: ${{ github.token }}
+          path: input/v925c
+      - name: Prepare diagnostic and verify unchanged camera/vendor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/17456525396/zip" -o base.zip
+          python tools/v925ib-prepare.py base.zip input/v925d input/v925c web/embed
+      - name: Browser fetch binding regression
+        run: node --test runtime/v925h-fetch-test.mjs
+      - name: Browser regression
+        run: |
+          npm install --prefix /tmp/v925ib playwright@1.56.1
+          /tmp/v925ib/node_modules/.bin/playwright install --with-deps chromium webkit
+          python -m http.server 8770 --bind 127.0.0.1 --directory web >/tmp/v925ib-http.log 2>&1 &
+          for i in {1..20}; do if curl --fail --silent http://127.0.0.1:8770/embed/index.html -o /dev/null; then break; fi; sleep 1; done
+          NODE_PATH=/tmp/v925ib/node_modules node runtime/v925ib-browser.cjs artifacts/v925ib
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zug3d-v925ib-browser-report
+          path: |
+            artifacts/v925ib/
+            /tmp/v925ib-http.log
+          if-no-files-found: warn
+          retention-days: 30
+
+  contact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925c-render
+          run-id: 51110861828
+          github-token: ${{ github.token }}
+          path: input/v925c
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925d-terrain-pack
+          run-id: 51111069513
+          github-token: ${{ github.token }}
+          path: input/v925d
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925i-contact-candidates
+          run-id: 51123468077
+          github-token: ${{ github.token }}
+          path: input/candidates
+      - name: Exact rendered triangle overlap tests and candidate refinement
+        run: |
+          node --test runtime/v925ib-contact-test.mjs
+          node --max-old-space-size=4096 runtime/v925ib-contact.mjs input/v925c input/v925d input/candidates artifacts/contact
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zug3d-v925ib-contact-report
+          path: artifacts/contact/
+          if-no-files-found: warn
+          retention-days: 30
