@@ -6,6 +6,9 @@ on:
       - '.github/workflows/zug3d-v925id-atlas.yml'
       - 'tools/v925id-atlas*'
   workflow_dispatch:
+concurrency:
+  group: zug3d-v925id-atlas-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read

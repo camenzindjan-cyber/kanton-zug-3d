@@ -100,7 +100,7 @@ def draw(tris,terrain,pts,w,low,ground,origin,row,path):
  ax=fig.add_subplot(221,projection='3d');ax.add_collection3d(Poly3DCollection(tf,facecolor='#809b70',edgecolor='#73896a',linewidth=.15,alpha=.45));ax.add_collection3d(Poly3DCollection(tris,facecolor='#d9b988',edgecolor='#775c3a',linewidth=.35,alpha=.95))
  ax.plot([w[0],w[0]],[w[1],w[1]],[ground,w[2]],color='#bf3f26',lw=2.2,marker='o',markersize=3)
  lo=pts.min(axis=(0,1));hi=pts.max(axis=(0,1));lo[2]=min(lo[2],tris[:,:,2].min())-.5;hi[2]=max(hi[2],tris[:,:,2].max())+.5
- ax.set(xlim=(lo[0],hi[0]),ylim=(lo[1],hi[1]),zlim=(lo[2],hi[2]));ax.set_box_aspect(hi-lo);ax.view_init(elev=23,azim=-55);ax.set_title('3D · Gelände transparent');ax.set_xlabel('Ost (m)');ax.set_ylabel('Nord (m)');ax.set_zlabel('Höhe lokal (m)');ax.zaxis.set_major_locator(MaxNLocator(4))
+ ax.set(xlim=(lo[0],hi[0]),ylim=(lo[1],hi[1]),zlim=(lo[2],hi[2]));ax.set_box_aspect(hi-lo);ax.set_proj_type('ortho');ax.view_init(elev=23,azim=-55);ax.set_title('3D · Gelände transparent');ax.set_xlabel('Ost (m)');ax.set_ylabel('Nord (m)');ax.set_zlabel('Höhe lokal (m)');ax.zaxis.set_major_locator(MaxNLocator(4))
  ax=fig.add_subplot(222);ax.add_collection(PolyCollection(tris[:,:,:2],facecolor='#d9b988',edgecolor='#775c3a',linewidth=.4,alpha=.6));ax.axvline(w[0],color='#376b91',lw=1);ax.axhline(w[1],color='#376b91',lw=1);ax.scatter(*w[:2],c='#bf3f26',s=35,marker='+',zorder=5);ax.set(xlim=(lo[0],hi[0]),ylim=(lo[1],hi[1]),aspect='equal',xlabel='Ost (m)',ylabel='Nord (m)',title='Draufsicht · Schnitte am Minimalabstand')
  sections=[]
  for axis in (0,1):
@@ -111,7 +111,7 @@ def draw(tris,terrain,pts,w,low,ground,origin,row,path):
    dots=z[np.linalg.norm(z[:,0]-z[:,1],axis=1)<1e-8,0]
    if len(dots):a.scatter(dots[:,0],dots[:,1],s=6,c='#805c33')
   a.plot([w[axis]]*2,[ty,sy],color='#bf3f26',lw=2.4,marker='o',markersize=3,label=f'{low:.3f} m');a.set(xlim=(lo[axis],hi[axis]),ylim=(lo[2],hi[2]),aspect='equal',xlabel=('Ost' if axis==0 else 'Nord')+' (m)',ylabel='Höhe lokal (m)',title='West–Ost' if axis==0 else 'Süd–Nord');a.legend(fontsize=8);a.grid(alpha=.14)
- fig.text(.5,.005,f"Lokaler Ursprung LV95: E {origin[0]:.3f}, N {origin[1]:.3f}, H {origin[2]:.3f} m · Keine Höhenüberhöhung",ha='center',fontsize=8)
+ fig.supxlabel(f"Lokaler Ursprung LV95: E {origin[0]:.3f}, N {origin[1]:.3f}, H {origin[2]:.3f} m · Keine Höhenüberhöhung",fontsize=9)
  fig.savefig(path);plt.close(fig)
  with Image.open(path) as im:require(im.size==(1500,1000),'atlas dimensions');im.verify()
  return sections
