@@ -1,0 +1,8 @@
+# V9.25-E Runtime-Datenadapter
+2026-12-22, work/zug3d-v9. Eingaben C/D aus Runs 51110861828 / 51111069513; Hash des A-Manifests und Grenze abgeglichen. V9.21-C unveränderte Rückfallversion.
+- Relative HTTP-Dateipfade (auch verschachtelte iframe-Installation). Web Crypto SHA-256, feste Puffergrössen, Streaming-Überlauf/Unterlauf-Abbruch, Identität, gegenseitige Zell-/Chunk-Referenzen, Objekt-BBox und Indexbereiche, native Terrainnative-Werte. HTTPS für Web Crypto in echten Browsern.
+- Gemeinsamer lokaler Ursprung aus V9.21-C, Achsen E,H,-N; Gebäude-Chunk mit Translation statt unnötiger Koordinatenkopie. Vollständige Objekte bei Zellenwechsel, keine Grenzabschneidung.
+- LRU ByteCache, 32 MiB Standardbudget für eigene residente Puffer und Reservierungen, maximal drei laufende Requests. Inflight-Deduplizierung; bei Sättigung expliziter Retry. Kein gemessener RAM-Wert; externe Referenzen, JS/HTTP-Overhead, GPU-Puffer und Manifest sind nicht im Cachebudget. Rückgabepuffer nur lesend verwenden.
+- Terrain: 2m-Pixelzentren, keine gleichgesetzten Randhöhen. Zipper-Dreiecke verbinden tatsächliche Randpunkte, gemischte Detail-/Übersichtsauflösung; vierfach vorhandene Kachelecken mit zwei Dreiecken. Test in lokaler 2D-Seam-Koordinate; tatsächliche Renderer-Winding, Mesh-Innenflächen, fehlende Nachbarn am Ausschnittsrand, dynamischer Austausch, Kollision und visuelle Nahtfreiheit noch nicht nachgewiesen.
+- Lokale Tests: data-adapter-tests.log. Vollkanton-Test über Node HTTP in GitHub Actions (kein Browser). Keine FPS/RAM-Messung, keine Veröffentlichung.
+- Nächster Schritt: Terrain-Mesh-Erzeugung inkl. LOD-Übergängen mit Topologietest, Abgleich Terrain-Sampler mit Mesh; Integration und Browserprüfung der bestehenden Kamera/Kollision.

@@ -1,0 +1,18 @@
+✔ relative nested paths, reject traversal/absolute (1.40185ms)
+✔ coordinate alignment with existing pilot origin (0.565418ms)
+✔ cache dedup, LRU, budget (12.509182ms)
+✔ cache limits pending reservations and recovers after failure (0.962673ms)
+✔ cache rejects wrong hash, short/oversize and HTTP errors (3.290204ms)
+✔ detail block boundaries bit exact (0.469333ms)
+✔ four mixed LOD seam combinations: no missing edge, overlap or invented point (20.776839ms)
+✔ corner covers four native samples (0.282393ms)
+✔ buffer bounds and bad index rejection (0.450605ms)
+✔ reject incomplete manifest (0.7612ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.000019

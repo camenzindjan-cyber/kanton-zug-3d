@@ -1,0 +1,51 @@
+name: ZUG3D V9.25-E Runtime Data Adapter
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - '.github/workflows/zug3d-v925e-data.yml'
+      - 'runtime/v925e-*.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Adapter and seam regression
+        run: node --test runtime/v925e-data-test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925a-stage
+          run-id: 51105397461
+          github-token: ${{ github.token }}
+          path: input/v925a
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925c-render
+          run-id: 51110861828
+          github-token: ${{ github.token }}
+          path: input/v925c
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925d-terrain-pack
+          run-id: 51111069513
+          github-token: ${{ github.token }}
+          path: input/v925d
+      - name: Test actual canton data through HTTP adapter
+        run: node runtime/v925e-full-audit.mjs input/v925c input/v925d input/v925a artifacts/v925e
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: zug3d-v925e-adapter-report
+          path: artifacts/v925e/
+          if-no-files-found: error
+          retention-days: 30
