@@ -1,0 +1,16 @@
+test_bad_zip (__main__.Tests.test_bad_zip) ... ok
+test_duplicate_fid (__main__.Tests.test_duplicate_fid) ... ok
+test_false_year_flag (__main__.Tests.test_false_year_flag) ... ok
+test_match (__main__.Tests.test_match) ... ok
+test_missing_fid (__main__.Tests.test_missing_fid) ... ok
+test_terrain_gap (__main__.Tests.test_terrain_gap) ... ok
+test_terrain_missing_row (__main__.Tests.test_terrain_missing_row) ... ok
+test_terrain_selection_rejected (__main__.Tests.test_terrain_selection_rejected) ... ok
+test_wrong_provenance (__main__.Tests.test_wrong_provenance) ... ok
+test_wrong_totals (__main__.Tests.test_wrong_totals) ... ok
+test_wrong_wkb_even_with_new_hash (__main__.Tests.test_wrong_wkb_even_with_new_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.136s
+
+OK
