@@ -1,0 +1,49 @@
+name: ZUG3D V9.25-I-D Original Candidate Atlas
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - '.github/workflows/zug3d-v925id-atlas.yml'
+      - 'tools/v925id-atlas*'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install numerical and plot tools
+        run: sudo apt-get update && sudo apt-get install -y python3-gdal python3-numpy python3-matplotlib python3-pil
+      - name: Original section and atlas regression
+        run: /usr/bin/python3 tools/v925id-atlas-test.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925a-stage
+          run-id: 51105397461
+          github-token: ${{ github.token }}
+          path: input/v925a
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925d-terrain-pack
+          run-id: 51111069513
+          github-token: ${{ github.token }}
+          path: input/v925d
+      - name: Build original candidate atlas and verify intersections
+        run: |
+          /usr/bin/python3 tools/v925id-atlas.py input/v925a input/v925d docs/v925ic-source-audit.json docs/v925ib-contact-report.json artifacts/v925id
+          (cd artifacts/v925id && zip -q -r ../ZUG3D-V9.25-I-D-PRUEFATLAS.zip index.html atlas.json images overview-*.jpg)
+          python -c "import zipfile; z=zipfile.ZipFile('artifacts/ZUG3D-V9.25-I-D-PRUEFATLAS.zip');assert 'index.html' in z.namelist() and len([n for n in z.namelist() if n.endswith('.png')])==17 and z.testzip() is None"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zug3d-v925id-atlas-report
+          path: |
+            artifacts/v925id/
+            artifacts/ZUG3D-V9.25-I-D-PRUEFATLAS.zip
+          if-no-files-found: warn
+          retention-days: 30
