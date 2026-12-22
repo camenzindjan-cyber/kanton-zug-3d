@@ -1,0 +1,36 @@
+name: ZUG3D V9.25-I-A.1 Contact Candidate Classification
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - '.github/workflows/zug3d-v925i-classify.yml'
+      - 'tools/v925i-classify.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925i-building-report
+          run-id: 51122934101
+          github-token: ${{ github.token }}
+          path: input/v925i
+      - name: Classify existing contact findings
+        run: node tools/v925i-classify.mjs input/v925i artifacts/v925i-classify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zug3d-v925i-contact-candidates
+          path: artifacts/v925i-classify/
+          if-no-files-found: error
+          retention-days: 30

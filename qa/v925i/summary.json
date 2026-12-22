@@ -1,0 +1,68 @@
+{
+  "version": "V9.25-I-A",
+  "objects": 24708,
+  "triangles": 1752383,
+  "vertices": 925500,
+  "colliderScalars": 15771447,
+  "probeCount": 290971,
+  "nativeProbes": 290971,
+  "overviewProbes": 290971,
+  "screeningThresholdM": 0.25,
+  "lowerVertexBandM": 0.1,
+  "nativeAbove": 33,
+  "nativeBelow": 24676,
+  "nativeBoth": 1,
+  "nativeMissing": 0,
+  "nativeNoFlag": 0,
+  "overviewAbove": 48,
+  "overviewBelow": 24679,
+  "overviewMissing": 0,
+  "streamTransitions": 4,
+  "wallWitnesses": 4,
+  "events": [
+    {
+      "objects": 1163,
+      "chunks": 15,
+      "bytes": 7642488,
+      "added": 15,
+      "removed": 0
+    },
+    {
+      "objects": 140,
+      "chunks": 5,
+      "bytes": 768720,
+      "added": 5,
+      "removed": 15
+    },
+    {
+      "objects": 4,
+      "chunks": 3,
+      "bytes": 9024,
+      "added": 3,
+      "removed": 5
+    },
+    {
+      "objects": 1046,
+      "chunks": 12,
+      "bytes": 6909768,
+      "added": 12,
+      "removed": 3
+    }
+  ],
+  "streamStats": {
+    "loads": 35,
+    "commits": 4,
+    "stale": 0,
+    "errors": 0,
+    "peakReservedBytes": 8411208
+  },
+  "sourceModified": false,
+  "browserTested": false,
+  "releaseAllowed": false,
+  "screeningOnly": true,
+  "verificationRunId": 51122934101,
+  "verificationJobId": 157873079819,
+  "conclusion": "success",
+  "notes": "Eight local and CI regression tests green. Lower-envelope screening is not contact certification; negative offsets may be subsurface bases. No automatic repair. Bounded building window only, no physical device/browser or FPS results.",
+  "next": "I-A.1 classify saved screening candidates, then V9.25-I-B integrate building renderer with H, stream/collision coverage and browser regression."
+}
