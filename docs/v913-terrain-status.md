@@ -8,3 +8,6 @@
 - Run 50927529531, job 157211302653: all steps passed. Actual WebGL terrain submissions at identical camera poses, iPhone XR max zoom 374,146 -> 95,620 (-74.44%, 17 terrain draws vs 1); desktop 374,146 -> 116,757 (-68.79%, 32 draws vs 1). Near pan responded; coarser LOD counts identical. Existing mobile camera, resolution, geometry, fallback, cache and building culling regressions passed. Hardware FPS/smoothness unmeasured; draw-call tradeoff remains.
 - CI artifacts 17491984868 (ZIP), 17492900605 (report). Private ZIP delivered, matching CI SHA256 27e0486c0194a832ffcea9d8f8e0709082de0ec018f73822aa3be9e9e47867da; 120 files, root index.html and CRC verified. No production publication. V9.12 rollback.
 - Next: physical iPhone maximum zoom pan/tilt/rotation and compare responsiveness vs V9.12. If still slow despite culling, investigate camera pivot relative to terrain and near-distance input sensitivity. Android hardware test deferred.
+
+## Physical iPhone feedback | 2026-12-22
+At very close view the camera still cannot move properly. User clarified the goal: zoom all the way to terrain and stand/move in the world. V9.14 replaces only near camera mechanics; V9.13 remains rollback. No hardware bottleneck or numerical FPS measured.
