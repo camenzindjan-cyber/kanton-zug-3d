@@ -1,0 +1,20 @@
+test_acquisition (__main__.Test.test_acquisition) ... ok
+test_fake_identity (__main__.Test.test_fake_identity) ... ok
+test_fake_quantization (__main__.Test.test_fake_quantization) ... ok
+test_fake_reference_approval (__main__.Test.test_fake_reference_approval) ... ok
+test_false_coverage (__main__.Test.test_false_coverage) ... ok
+test_forged_approval (__main__.Test.test_forged_approval) ... ok
+test_geometry_flag (__main__.Test.test_geometry_flag) ... ok
+test_hash_mismatch (__main__.Test.test_hash_mismatch) ... ok
+test_import_blocked (__main__.Test.test_import_blocked) ... ok
+test_malformed (__main__.Test.test_malformed) ... ok
+test_missing_block (__main__.Test.test_missing_block) ... ok
+test_pilot_unverified (__main__.Test.test_pilot_unverified) ... ok
+test_reference_review (__main__.Test.test_reference_review) ... ok
+test_tampered (__main__.Test.test_tampered) ... ok
+test_wrong_height_result (__main__.Test.test_wrong_height_result) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.006s
+
+OK

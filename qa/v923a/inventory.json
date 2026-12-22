@@ -1,0 +1,997 @@
+{
+  "version": "V9.23-A",
+  "reference": {
+    "sha256": "e5446241f2419e2b1f6c31df2c76e25e8ab16a2de81a3b68d94daf1b389cb6c1",
+    "declaredSource": "swissBUILDINGS3D 3.0 Beta, swisstopo",
+    "crs": "EPSG:2056",
+    "layerDeclaredInHTML": "Building_solid",
+    "sourceDate": null,
+    "originalFileHashesAvailable": false,
+    "buildingQuantizationCm": 10.0,
+    "buildings": 24649,
+    "triangles": 1748569,
+    "blocks": 26,
+    "uiTileCountClaim": 36,
+    "originalCoverageCertified": false,
+    "boundaryAreaKm2Diagnostic": 236.903,
+    "boundaryBoundsEN": [
+      [
+        2672521.7,
+        1215093.8
+      ],
+      [
+        2695705.7,
+        1233591.8
+      ]
+    ],
+    "referenceDecodedBlocks": [
+      {
+        "vertices": 3217,
+        "triangles": 6158,
+        "compressedPayloadBytes": 34719,
+        "positionSha256": "1464c091f03bca9bdd00eb77efde14622b6044b46ad8ee393076b40dc1df2711",
+        "indexSha256": "76cf9026a9fef33a0fbf463ff371b80a00c1a4e19a5e3dfcb0e4ea3b3d632376",
+        "block": "1111-33",
+        "buildings": 111,
+        "boundsENH": [
+          [
+            2672541.5,
+            1230004.6,
+            385.9
+          ],
+          [
+            2675673.7,
+            1232126.7,
+            445.2
+          ]
+        ],
+        "artSha256": "068d8f971064afaef33e80bcc10c723fc93708a7c409fd2cf917c6b9e2ed4d8e",
+        "endsSha256": "560bde89e5b36ec8c8e4dd9f783bacd422835aa914b2a31464989db8ba14ce7a",
+        "float32PositionsUint32IndicesBytes": 112500,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 2960,
+        "triangles": 5764,
+        "compressedPayloadBytes": 32006,
+        "positionSha256": "312ac56cf389332c94e449b1011e0109e40b8fa25f90339cc2a934481aab8dfb",
+        "indexSha256": "6a51b43bd3eef62bc85e989860a7e66500a1ffe0e9bdba4dad4ab3627f5471b3",
+        "block": "1111-43",
+        "buildings": 96,
+        "boundsENH": [
+          [
+            2681492.2,
+            1229987.4,
+            524.0
+          ],
+          [
+            2685579.6,
+            1230514.6,
+            614.4
+          ]
+        ],
+        "artSha256": "ceb07fddd649c6235f5815ccae37f4b83798aa7a1359687870b55dab793739e2",
+        "endsSha256": "17fb59b5cae6420a8bbad56020997246e2bb4d4eba5c4e4e2f8e7cce47c14fe9",
+        "float32PositionsUint32IndicesBytes": 104688,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 733,
+        "triangles": 1434,
+        "compressedPayloadBytes": 8131,
+        "positionSha256": "59dc0a2711e79afe383554cab4d796e024fbf6a590841d7122d6cd8a466d0d80",
+        "indexSha256": "7e751c8c3aca5499f72301b66a82cddc97f7abcbd9886a3808a4939233405e43",
+        "block": "1111-44",
+        "buildings": 19,
+        "boundsENH": [
+          [
+            2685595.9,
+            1229992.2,
+            535.9
+          ],
+          [
+            2686759.1,
+            1230228.6,
+            567.4
+          ]
+        ],
+        "artSha256": "7a046206802fade62f4bbce26e784bed2dbfb854cf7c3de1f73fae7e11b323fc",
+        "endsSha256": "88493101729cd5bc95d0318a043da1c791cb285b267d1bd94dabe60c4e8cfc0b",
+        "float32PositionsUint32IndicesBytes": 26004,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 36120,
+        "triangles": 72369,
+        "compressedPayloadBytes": 410669,
+        "positionSha256": "8840ec157bbc185c20c699f2a077be3cf39b9d838e7b95214b3891bc16bd424e",
+        "indexSha256": "c9f8a771a752e31756c20426c15df6216de97b2196e69446874d232776c524fd",
+        "block": "1131-11",
+        "buildings": 1187,
+        "boundsENH": [
+          [
+            2673203.9,
+            1226992.9,
+            390.0
+          ],
+          [
+            2676904.9,
+            1230021.8,
+            461.3
+          ]
+        ],
+        "artSha256": "6e4ed0a6c5edc07b4620f30c99e96febb8c144bd5d8dedf084d393bbcb9f286d",
+        "endsSha256": "93ea7cb9962114656b5627cf091ed42db4e4201be3d65e4b9f171ad2fb20ae95",
+        "float32PositionsUint32IndicesBytes": 1301868,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 62893,
+        "triangles": 127426,
+        "compressedPayloadBytes": 727455,
+        "positionSha256": "59973eec9658c05dc71d84d03f3d4f0e904ce4d06e52b27970467bd98e2fcabe",
+        "indexSha256": "85cfb13962c220d5faf539a2e50e973793bbc8533750003d56fc945b85b7be27",
+        "block": "1131-12",
+        "buildings": 1759,
+        "boundsENH": [
+          [
+            2676874.1,
+            1226955.6,
+            414.3
+          ],
+          [
+            2681259.4,
+            1229808.4,
+            538.0
+          ]
+        ],
+        "artSha256": "b698fa6ab8335439a0592e37d6984079d70c3a30b0b0ffcdd9cb3b425e3abb0e",
+        "endsSha256": "98d5df5b7962b375e9ed6cf562d35cdb80950c0b0ecfd2dbc941d56deac30fee",
+        "float32PositionsUint32IndicesBytes": 2283828,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 76798,
+        "triangles": 156479,
+        "compressedPayloadBytes": 893975,
+        "positionSha256": "e17562eaaed827a93c0f90998dd8955fded56d2caf6a833896a54019e4287065",
+        "indexSha256": "49430d8f12a8e45fa0dab652a8337d31841011c3cbd9b1dd8fff14cf88ab0cb0",
+        "block": "1131-13",
+        "buildings": 2140,
+        "boundsENH": [
+          [
+            2672943.8,
+            1223983.9,
+            394.8
+          ],
+          [
+            2676889.0,
+            1227011.6,
+            509.2
+          ]
+        ],
+        "artSha256": "94e8fe9347d5fe8522b66b79cae8f94943b4f8cd4e84045e1f7341242c4ab592",
+        "endsSha256": "50904d4d47e4859f5c64fcab175a3b280259bad123c219e70d49ab9fd594747a",
+        "float32PositionsUint32IndicesBytes": 2799324,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 80367,
+        "triangles": 162560,
+        "compressedPayloadBytes": 931748,
+        "positionSha256": "85eada4ea050b390f60fc28f131f133eef73c370b293e1b4e37b67fc960df43b",
+        "indexSha256": "66e50292b713089cdfe4676c4a411153f01dd423f8b6f6f0fa7182e9ab6a713a",
+        "block": "1131-14",
+        "buildings": 2220,
+        "boundsENH": [
+          [
+            2676853.2,
+            1224045.7,
+            407.2
+          ],
+          [
+            2681295.1,
+            1227024.7,
+            502.9
+          ]
+        ],
+        "artSha256": "56a288ae53b305238f0458bfd53c3e5858d423a4678f319a819e4c7db141e0b8",
+        "endsSha256": "a09052920b6176b460ccd05d6f9c871f1b695904e06db3d375bec38d5f0a5748",
+        "float32PositionsUint32IndicesBytes": 2915124,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 97860,
+        "triangles": 198072,
+        "compressedPayloadBytes": 1148435,
+        "positionSha256": "a23020c3b90e0df67fc84d047e1c45ddc4b510b5081c9c7877f97eecde6d50ba",
+        "indexSha256": "a530b7aec4ae900c298fa89022b0b9f8f9e49159932b3ed47be5c0ebaad37cef",
+        "block": "1131-21",
+        "buildings": 2765,
+        "boundsENH": [
+          [
+            2681239.5,
+            1226990.9,
+            425.3
+          ],
+          [
+            2685628.3,
+            1230021.4,
+            673.8
+          ]
+        ],
+        "artSha256": "18085c48c69d5cd8f382e3151d32248ac0b9309797708d54eac4531a95a6bc82",
+        "endsSha256": "2d22d89e98fa0bf899ba4d943fa79f0194c3cada0d175aee7637ad9933bc32c8",
+        "float32PositionsUint32IndicesBytes": 3551184,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 26465,
+        "triangles": 52644,
+        "compressedPayloadBytes": 301758,
+        "positionSha256": "05217fad291bf63e9a6a65cf0035af81e27e42557e36b08d5c65cdbb62c0d221",
+        "indexSha256": "a9edec60d309e6d9a5353bc9708ce69e77fcd9c787f79ce02e13f1dd8dcfdd09",
+        "block": "1131-22",
+        "buildings": 856,
+        "boundsENH": [
+          [
+            2685600.9,
+            1226984.8,
+            539.2
+          ],
+          [
+            2689623.1,
+            1230017.3,
+            751.5
+          ]
+        ],
+        "artSha256": "b454e86c1e59e2087130ec565e025a9db537081756ed211a715508144c321f8d",
+        "endsSha256": "6e1dfa57a66d4e4946c455aef6eda8e3afa10581d7437f7ed3aec1092449c7d3",
+        "float32PositionsUint32IndicesBytes": 949308,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 133462,
+        "triangles": 271551,
+        "compressedPayloadBytes": 1579572,
+        "positionSha256": "1db23b465c6ddd77ba64acc3fd9f1bf8b3d1d1d74941b3f983cd2aac70e0ab8c",
+        "indexSha256": "3c914db52930783186fe67897f234ea94fa0a0a8fd54347c5ea95191f6fd076f",
+        "block": "1131-23",
+        "buildings": 3459,
+        "boundsENH": [
+          [
+            2681214.1,
+            1223981.6,
+            412.79999999999995
+          ],
+          [
+            2685626.0,
+            1227028.7,
+            781.7
+          ]
+        ],
+        "artSha256": "3a4e30aec1edf8e08a28fe8e20d07f0588e292639e4a7e3f913cc9d0ee8c1037",
+        "endsSha256": "17404d195b9619134ae38a7d92995d698b68e2923bfe1a68f8b7fed7b4230e90",
+        "float32PositionsUint32IndicesBytes": 4860156,
+        "state": "REFERENCE_WITH_SEPARATE_VERIFIED_PILOT"
+      },
+      {
+        "vertices": 36728,
+        "triangles": 74273,
+        "compressedPayloadBytes": 419618,
+        "positionSha256": "212fa9cd2e9027af4a8f2d1af2a1ef1d77b72bde9dfcbd8f0a8db93755d3ed0a",
+        "indexSha256": "767f1a193a03cfee4058a93afb6d67640df1970fabc2c5aa084888013a08932a",
+        "block": "1131-24",
+        "buildings": 1074,
+        "boundsENH": [
+          [
+            2685622.7,
+            1224008.6,
+            668.4
+          ],
+          [
+            2689990.8,
+            1227001.6,
+            930.9
+          ]
+        ],
+        "artSha256": "3b6c2d5693a85d72941950be20ec8bd7cdd0c508ac987b4363369f96d0a1105a",
+        "endsSha256": "9581a927e627a28cbf1b29b5109fd15ebf187dd62b6afd0c329cb033752baf71",
+        "float32PositionsUint32IndicesBytes": 1332012,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 44766,
+        "triangles": 90795,
+        "compressedPayloadBytes": 520102,
+        "positionSha256": "f1383bac0084fbca452105e900c33acfe5f4cd2470ad161da9c14b57e87ea844",
+        "indexSha256": "9b377023299f88ae328e1d0623715de6983da713dae485765ad3d1f211ff7f2b",
+        "block": "1131-31",
+        "buildings": 1137,
+        "boundsENH": [
+          [
+            2673976.6,
+            1220980.0,
+            401.3
+          ],
+          [
+            2676894.1,
+            1224020.3,
+            499.3
+          ]
+        ],
+        "artSha256": "c1f14d1ec6d185ba4c188ee76340d9aa08e71e3fe912d1b14816442be72be1d1",
+        "endsSha256": "14a0a80c04ea525ebd09a849c58dc8e8aa9f2f75e9d29753811a5ca23217515d",
+        "float32PositionsUint32IndicesBytes": 1626732,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 22053,
+        "triangles": 44694,
+        "compressedPayloadBytes": 254095,
+        "positionSha256": "09c709f57db508fabfca73f63cca1da6abed1a932123b0c37b3190134ae063d5",
+        "indexSha256": "bf1c479bbf84db8505e8399f622b5893978d7fd4a12ee7fda513da254b420707",
+        "block": "1131-32",
+        "buildings": 658,
+        "boundsENH": [
+          [
+            2676870.1,
+            1220994.2,
+            411.0
+          ],
+          [
+            2681261.6,
+            1223870.7,
+            500.1
+          ]
+        ],
+        "artSha256": "643e3a98b689fa1b30e939ff9685d4f1aa222305f0082779fad7602a09607175",
+        "endsSha256": "831aa00b1491aa80c911dc2c216097c5352f5170e97471b5b787f68c275c1bc0",
+        "float32PositionsUint32IndicesBytes": 800964,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 9214,
+        "triangles": 18712,
+        "compressedPayloadBytes": 104398,
+        "positionSha256": "aec5467b52dc24ac6a0e8c456ac7255b90f0ec5d909c4fb1948f95aa03c0370f",
+        "indexSha256": "4aded4fd3d71d16379c07d429465e954af4fb601f078b61eeefebfd915e34a5e",
+        "block": "1131-33",
+        "buildings": 272,
+        "boundsENH": [
+          [
+            2674099.9,
+            1219737.8,
+            445.6
+          ],
+          [
+            2676871.9,
+            1221008.2,
+            599.2
+          ]
+        ],
+        "artSha256": "07155ee15d3a841369102cebbeb8bd7b859f6ccea4a11c153edc88eda5ae3ee5",
+        "endsSha256": "23a458dd330a45eab308a76aa1bcb42d55faca578967aac9dcc03622c9a83782",
+        "float32PositionsUint32IndicesBytes": 335112,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 11656,
+        "triangles": 23054,
+        "compressedPayloadBytes": 131158,
+        "positionSha256": "92faa69becb56120a7ba4621a5ecce0ced117d6b889c4e01ac9cac405549c208",
+        "indexSha256": "909c65c6fddec6eba8ad80cb5e7a91549abab36aeedfff99ef03a3dcbebc3acf",
+        "block": "1131-34",
+        "buildings": 370,
+        "boundsENH": [
+          [
+            2676918.0,
+            1217994.0,
+            411.4
+          ],
+          [
+            2681249.3,
+            1220980.0,
+            756.8
+          ]
+        ],
+        "artSha256": "bdfde1a1fed0acafdeb2d17ef9289296ee76e0a5135534b7a19d4b18d92ce633",
+        "endsSha256": "6797ad195ac408850ba1f3d2b89a375473a190820da328c605fada2b2151867e",
+        "float32PositionsUint32IndicesBytes": 416520,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 33550,
+        "triangles": 66975,
+        "compressedPayloadBytes": 383239,
+        "positionSha256": "6dbd8ade63948d2cf87a568268739f431ae510b3b00db89020cdf4925fd037f6",
+        "indexSha256": "044d4fc00d234f7289aa8f0c3642fb9327f5994e67e5982d928be5ae25e4515b",
+        "block": "1131-41",
+        "buildings": 933,
+        "boundsENH": [
+          [
+            2681240.3,
+            1221104.6,
+            412.8
+          ],
+          [
+            2685627.8,
+            1224005.1,
+            1006.7
+          ]
+        ],
+        "artSha256": "f5d8bebf2d9fa93301f5eb58f45c0ff3a202e8c135344e44d8a2db38cd332407",
+        "endsSha256": "a11107dd5994d19484474288f6938c9a96dc792279e3e6d44faf3adae66d1c92",
+        "float32PositionsUint32IndicesBytes": 1206300,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 89600,
+        "triangles": 181501,
+        "compressedPayloadBytes": 1038106,
+        "positionSha256": "ac0bc5e13895c0a3efe720f8491e6ae65f577feff2fb88fef87fbaeb63662d3c",
+        "indexSha256": "e19c807d581f07a77d0c47316a01054fb5d4016d6bb10db4fa08fa568e220c82",
+        "block": "1131-42",
+        "buildings": 2404,
+        "boundsENH": [
+          [
+            2685622.8,
+            1220985.7,
+            707.1
+          ],
+          [
+            2690004.9,
+            1224004.6,
+            1095.9
+          ]
+        ],
+        "artSha256": "00b1fda86450f4bffc63fbbe4ba07ffcb7cd71cc13836097d0ab7420ef5abe3a",
+        "endsSha256": "07caf0d3cc9edbae3d4e2b35c810b2aaaf99fbb5d5fbb1576e97ac8b6a969bf1",
+        "float32PositionsUint32IndicesBytes": 3253212,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 8386,
+        "triangles": 16228,
+        "compressedPayloadBytes": 92973,
+        "positionSha256": "37193faec8a608440d3876f678b35cdb9ff19b91616502362e135a3a4e74b090",
+        "indexSha256": "b460825ae4f84d24e30ec0713149827f4efa646a1bb3a846549fe2dd29b05677",
+        "block": "1131-43",
+        "buildings": 340,
+        "boundsENH": [
+          [
+            2681245.7,
+            1217989.9,
+            494.79999999999995
+          ],
+          [
+            2685633.7,
+            1220936.1,
+            1116.5
+          ]
+        ],
+        "artSha256": "8fde6b1a436239597f33c98d959bf959d8434693021e7fd662b7402ba5fd808f",
+        "endsSha256": "2828b673c96f86566be128a59dc24b3685a18de9d6f7c32b47c65c5badc5f283",
+        "float32PositionsUint32IndicesBytes": 295368,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 25161,
+        "triangles": 50232,
+        "compressedPayloadBytes": 284846,
+        "positionSha256": "02c9144af95b9cafcafd9d167886be2414473af9f55ba5a33db568d3c5d27fe7",
+        "indexSha256": "13c9659ce748eb610ad8db389fef37519e061c3ea30e6684d9a1280cbf0ab1a1",
+        "block": "1131-44",
+        "buildings": 804,
+        "boundsENH": [
+          [
+            2685641.9,
+            1218095.6,
+            721.6
+          ],
+          [
+            2689995.6,
+            1221013.3,
+            1122.9
+          ]
+        ],
+        "artSha256": "9d5ecf73c10f2b788fd7280bc8d5f4b05615eed0296801604cf5a90a61d9302b",
+        "endsSha256": "6d43b36ab2e59a37beb199f27f9ede151eb977f146f30738f182bbcb991f4a55",
+        "float32PositionsUint32IndicesBytes": 904716,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 4237,
+        "triangles": 8426,
+        "compressedPayloadBytes": 47730,
+        "positionSha256": "ef4aa6f17895cb894e7534400739453d19bef408f2764d7213259be04527432e",
+        "indexSha256": "9ecad6accafc8c5ef615fad2f343d8488f675e11b4febf5c41095e5055ab9e40",
+        "block": "1132-13",
+        "buildings": 140,
+        "boundsENH": [
+          [
+            2689997.4,
+            1224050.2,
+            665.2
+          ],
+          [
+            2692437.1,
+            1225135.6,
+            934.7
+          ]
+        ],
+        "artSha256": "7a86c3525daa086f0c42e93efdd06638111a8cfa1a7ce949f7df683fce4038bd",
+        "endsSha256": "8ce934204167e8033e0deaa699ff4c62a6b94a7cde55e5f129fe502dea10e1e9",
+        "float32PositionsUint32IndicesBytes": 151956,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 12048,
+        "triangles": 24104,
+        "compressedPayloadBytes": 137209,
+        "positionSha256": "9dc3399104c5495ea808c581ebb3bfc29e1902d97e1066f1e55428093e9a68d2",
+        "indexSha256": "c9bedba4d82e0f706f0a8d7c36160a829850bd300935622350f9855509882b33",
+        "block": "1132-31",
+        "buildings": 406,
+        "boundsENH": [
+          [
+            2690003.7,
+            1220993.7,
+            803.6
+          ],
+          [
+            2694363.5,
+            1223943.0,
+            1179.4
+          ]
+        ],
+        "artSha256": "06dd504ceb28a7901d8694e5fdda8d1aa46ba42989184b0593127e6960b75375",
+        "endsSha256": "78012d5a9dc603e995cd33e8476b4c699f06d6b64056acfc9a5f6b18a25189e2",
+        "float32PositionsUint32IndicesBytes": 433824,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 11302,
+        "triangles": 22164,
+        "compressedPayloadBytes": 126497,
+        "positionSha256": "f72f6d5baacf5f4dae4cf07bec6fc1093d26a43babf8f9e44eb9d715f97c4456",
+        "indexSha256": "2da22fa9a10c81ba98f5f7dacb7d866be0353480c4a2cb444691e0c43d97886e",
+        "block": "1132-33",
+        "buildings": 390,
+        "boundsENH": [
+          [
+            2690000.0,
+            1218017.8,
+            721.1
+          ],
+          [
+            2693958.2,
+            1221008.2,
+            1152.7
+          ]
+        ],
+        "artSha256": "f51e737cd1e873b48842590aa5bc78b05ce6ab72b7125383234b0c113984ed39",
+        "endsSha256": "5df903a5f3d1507d049a64ed4c9bd9bc1c7c5acca4d3d9a25147d05c594bc1d1",
+        "float32PositionsUint32IndicesBytes": 401592,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 1365,
+        "triangles": 2676,
+        "compressedPayloadBytes": 15068,
+        "positionSha256": "03b59f8855e984b936c66236a89397e82fc99597b25320241d35cb9fea2477bf",
+        "indexSha256": "28075306d12ce421d0ecc2f00514ad37f4afaa3ebdffcf1a2566ce2e6e909f41",
+        "block": "1151-12",
+        "buildings": 42,
+        "boundsENH": [
+          [
+            2680844.5,
+            1217539.8,
+            410.7
+          ],
+          [
+            2681258.5,
+            1218002.0,
+            491.4
+          ]
+        ],
+        "artSha256": "3d14169c3b7817371513e429816c03fe22b09834754b515856c88e86c2a9babd",
+        "endsSha256": "9e4128297e00266435a17f9944713590e8061dded1436aac2d3e47af36af9521",
+        "float32PositionsUint32IndicesBytes": 48492,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 28520,
+        "triangles": 57630,
+        "compressedPayloadBytes": 331663,
+        "positionSha256": "97a8f8f515ee6be3ab7baa4b750cec9a033a9f94421e108d2202726865322afe",
+        "indexSha256": "ea70bf5395862f56896f3458a8150d188046187dfd4645d31427266bcc3f35f8",
+        "block": "1151-21",
+        "buildings": 824,
+        "boundsENH": [
+          [
+            2681251.2,
+            1216116.0,
+            411.2
+          ],
+          [
+            2685583.7,
+            1218016.9,
+            1199.1
+          ]
+        ],
+        "artSha256": "809f748f1618d32b8bce58144dc480de211b5ee8eec4fa56f931c3bb191d14e1",
+        "endsSha256": "0f80edad72d2cb1b03cf69b5f8b3e7a19e3958974a30e81f1ccc1419dc957017",
+        "float32PositionsUint32IndicesBytes": 1033800,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 662,
+        "triangles": 1192,
+        "compressedPayloadBytes": 7142,
+        "positionSha256": "14718a90e0a8ea97f1cdcb7e74f18882b11fdcdb53079a2bd972383395daa9ce",
+        "indexSha256": "ebe7d30e30488e12aba58b9bf6fe72fff6de717abf7140ba88a94f2551f9c559",
+        "block": "1151-22",
+        "buildings": 42,
+        "boundsENH": [
+          [
+            2685698.5,
+            1215593.8,
+            827.0
+          ],
+          [
+            2689656.9,
+            1217986.2,
+            1382.5
+          ]
+        ],
+        "artSha256": "bf0f5f0c9aabdfdc804016b1ae8c5fbd2f58fc43a9f264a18bde40745106aacc",
+        "endsSha256": "dac6e8e51661b5ef6c593b167c5224b1160f2b619b02be568c8c86eb59f25f3f",
+        "float32PositionsUint32IndicesBytes": 22248,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      },
+      {
+        "vertices": 5769,
+        "triangles": 11456,
+        "compressedPayloadBytes": 65187,
+        "positionSha256": "2557e593dd8d24b1212fd1a4c907def5cd8493899766b64257449f0e240fd197",
+        "indexSha256": "b90afe24e44383661074a27d798be97dbbc71ba837d3f6e837c6888a2bbce401",
+        "block": "1152-11",
+        "buildings": 201,
+        "boundsENH": [
+          [
+            2690029.0,
+            1216487.5,
+            722.5
+          ],
+          [
+            2691966.6,
+            1217972.1,
+            930.6
+          ]
+        ],
+        "artSha256": "077df8ddd42c05db5a266c47d61a8a6673ceea1d5c62523cb63628e52659f3f7",
+        "endsSha256": "d5a00d3159b2e105e3aa689c4afb6ba243ab6a20b3e3c5b802ad52b00e44c500",
+        "float32PositionsUint32IndicesBytes": 206700,
+        "state": "REFERENCE_ONLY_ORIGINAL_SOURCE_UNVERIFIED"
+      }
+    ],
+    "referenceAuxLayers": [
+      {
+        "vertices": 93802,
+        "triangles": 184168,
+        "compressedPayloadBytes": 1100844,
+        "positionSha256": "0ff2e9007971298d9b06df8ad7768d2c657cc085423a93ce6ed970cb2d147214",
+        "indexSha256": "e638512ee88fa7f1b6cf272a7a7df759a999a3d7969b84f598f7d34ce3de2595",
+        "layer": "gelaende",
+        "quantizationCm": 100.0,
+        "boundsSceneXYZ": [
+          [
+            -11592.0,
+            387.0,
+            -8899.0
+          ],
+          [
+            11408.0,
+            1575.0,
+            9201.0
+          ]
+        ],
+        "state": "REFERENCE_ONLY_PROVENANCE_UNVERIFIED"
+      },
+      {
+        "vertices": 59785,
+        "triangles": 58838,
+        "compressedPayloadBytes": 489673,
+        "positionSha256": "5c7fb83f7963a68d61db6c44dcbe43c0a4a136161f8975ba112cdc842a1737a3",
+        "indexSha256": "3d6c349ca2cd629938c21cda595876a0fe1ef0bb02c4c593abb262a8b3072784",
+        "layer": "wald",
+        "quantizationCm": 50,
+        "boundsSceneXYZ": [
+          [
+            -11186.0,
+            387.5,
+            -9193.0
+          ],
+          [
+            11571.0,
+            1575.5,
+            9249.0
+          ]
+        ],
+        "state": "REFERENCE_ONLY_PROVENANCE_UNVERIFIED"
+      },
+      {
+        "vertices": 400174,
+        "triangles": 401913,
+        "compressedPayloadBytes": 2445493,
+        "positionSha256": "0e0e4c700b8763a3a8d076030c6d24e7302a2886b597f542b60ebd1472edea0e",
+        "indexSha256": "b6bd2f618821bdf00f72ba0e87c2f7fd53d99e6c7a0acd481f372d7f2e1073a6",
+        "layer": "strassen",
+        "quantizationCm": 50,
+        "boundsSceneXYZ": [
+          [
+            -11578.0,
+            388.0,
+            -9199.5
+          ],
+          [
+            11445.0,
+            1576.0,
+            9212.0
+          ]
+        ],
+        "state": "REFERENCE_ONLY_PROVENANCE_UNVERIFIED"
+      },
+      {
+        "vertices": 4590,
+        "triangles": 4470,
+        "compressedPayloadBytes": 31607,
+        "positionSha256": "58f47df66f03d5ce196703b58e66a8152ec3f45451ce948560937530f031e766",
+        "indexSha256": "cdf6e92a75b94a5667b1a8d877a4111b3d01b89d0e24db7173deef0d938f3f48",
+        "layer": "bahn",
+        "quantizationCm": 25,
+        "boundsSceneXYZ": [
+          [
+            -10119.75,
+            405.0,
+            -5430.75
+          ],
+          [
+            -416.0,
+            917.75,
+            8119.25
+          ]
+        ],
+        "state": "REFERENCE_ONLY_PROVENANCE_UNVERIFIED"
+      },
+      {
+        "vertices": 6834,
+        "triangles": 12184,
+        "compressedPayloadBytes": 60033,
+        "positionSha256": "5a3f72c22ac52a839ee1e4b13d138dc9f58a4f3695c4f9c7f0ac8c14020cc002",
+        "indexSha256": "4a41b5f908ede465256384cb641bf5b0f7324749707d1e115484a3d8c511989b",
+        "layer": "bruecken",
+        "quantizationCm": 50,
+        "boundsSceneXYZ": [
+          [
+            -11222.0,
+            388.0,
+            -7553.5
+          ],
+          [
+            10544.0,
+            1403.5,
+            9074.5
+          ]
+        ],
+        "state": "REFERENCE_ONLY_PROVENANCE_UNVERIFIED"
+      },
+      {
+        "vertices": 308,
+        "triangles": 270,
+        "compressedPayloadBytes": 1698,
+        "positionSha256": "2fbd891b9434efc7364c3721cdcf6f4157a2b4bb8ff09d862eec91045d47c7a5",
+        "indexSha256": "99d82cad7b54fb3b61c80ac46a9d8b261bdf1034d51b61f2077e2646f415f928",
+        "layer": "stege",
+        "quantizationCm": 50,
+        "boundsSceneXYZ": [
+          [
+            -6755.0,
+            413.5,
+            -1090.5
+          ],
+          [
+            6788.0,
+            725.0,
+            6817.5
+          ]
+        ],
+        "state": "REFERENCE_ONLY_PROVENANCE_UNVERIFIED"
+      },
+      {
+        "vertices": 62392,
+        "triangles": 31196,
+        "compressedPayloadBytes": 345309,
+        "positionSha256": "1f94cf6666a7b3b6139100c402c85921f18ad8c9c6216c061d2b19027dbde69b",
+        "indexSha256": "d6ff7fbf6fc35a05c0d4397d459f6d6cb2551547b0b4e524652c9373a0dfbe3a",
+        "layer": "schwellen",
+        "quantizationCm": 25,
+        "boundsSceneXYZ": [
+          [
+            -10127.0,
+            405.25,
+            -5428.25
+          ],
+          [
+            -418.25,
+            917.75,
+            8117.0
+          ]
+        ],
+        "state": "REFERENCE_ONLY_PROVENANCE_UNVERIFIED"
+      },
+      {
+        "vertices": 19899,
+        "triangles": 18023,
+        "compressedPayloadBytes": 121604,
+        "positionSha256": "fa4b6b9366772aaa645ec64377204b94737fe804149432e9b1d8ace8dc5d6de8",
+        "indexSha256": "d0cb858706c6bfb20d81af79ca16067d7ccf985d1362ada8150e014ec4336bd7",
+        "layer": "schienen",
+        "quantizationCm": 25,
+        "boundsSceneXYZ": [
+          [
+            -10126.0,
+            405.5,
+            -5429.5
+          ],
+          [
+            -417.25,
+            918.0,
+            8118.25
+          ]
+        ],
+        "state": "REFERENCE_ONLY_PROVENANCE_UNVERIFIED"
+      },
+      {
+        "vertices": 9244,
+        "triangles": 5372,
+        "compressedPayloadBytes": 50651,
+        "positionSha256": "7d6822d999363877548878b2cec0ca6bd2e519c2838d0072be2d45e7b9a936a8",
+        "indexSha256": "8555ed95c4269cb262d5fda127bdf0a9e8a795871accc6b7f72202668e0ceee9",
+        "layer": "damm",
+        "quantizationCm": 25,
+        "boundsSceneXYZ": [
+          [
+            -10126.5,
+            402.25,
+            -5431.25
+          ],
+          [
+            -415.5,
+            919.25,
+            8119.75
+          ]
+        ],
+        "state": "REFERENCE_ONLY_PROVENANCE_UNVERIFIED"
+      },
+      {
+        "vertices": 274,
+        "triangles": 170,
+        "compressedPayloadBytes": 1925,
+        "positionSha256": "b5d9705d70065d549d18a71ac49a33b3ab63236f9b0c34573f15c862bfad9cdc",
+        "indexSha256": "4333f2a9711bbf6e8f26c3773df9583e4d5565fe1ef5464c80397b74a933ee1d",
+        "layer": "platten",
+        "quantizationCm": 25,
+        "boundsSceneXYZ": [
+          [
+            -10111.0,
+            404.25,
+            -3756.75
+          ],
+          [
+            -1595.25,
+            597.0,
+            7562.0
+          ]
+        ],
+        "state": "REFERENCE_ONLY_PROVENANCE_UNVERIFIED"
+      },
+      {
+        "vertices": 4304,
+        "triangles": 3872,
+        "compressedPayloadBytes": 27707,
+        "positionSha256": "e55a8413332732a23ef260a25b734c24081692281fbc6781efa74c18e97d6f35",
+        "indexSha256": "6fc101bc8ca707e11c3affd8b6b7b12572abd49aaf74a122ddde39710a6ebc5b",
+        "layer": "beton",
+        "quantizationCm": 25,
+        "boundsSceneXYZ": [
+          [
+            -10126.5,
+            402.25,
+            -5431.25
+          ],
+          [
+            -415.5,
+            919.25,
+            8119.75
+          ]
+        ],
+        "state": "REFERENCE_ONLY_PROVENANCE_UNVERIFIED"
+      }
+    ],
+    "waterPolygonCount": 15,
+    "buildingGeometryBuffersBytesEstimate": 31373532
+  },
+  "pilot": {
+    "buildingCount": 3459,
+    "originalArchiveSha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+    "datasetSha256": "5a4b3bf464d42bfb05da633315be3159b22c5b6c2f57a74a332b7d2851310b3c",
+    "terrainSourceSha256": "78580ab782a1bbcfe27eadf04633b0d5e5854e311e3468c5859cc0a1bed4b294",
+    "originalWkbVerified": 3459,
+    "runtimeFilesVerified": 122,
+    "terrainTiles": 100,
+    "terrainGridNodes": 6250000,
+    "terrainCellSpacingM": 2,
+    "terrainBoundsEN": [
+      2681001,
+      1223001,
+      2685999,
+      1227999
+    ],
+    "terrainFootprintKm2": 24.980004,
+    "triangles": 271570
+  },
+  "referenceVsPilot": {
+    "orderedHypothesisOnly": true,
+    "referenceFidsAvailable": false,
+    "sameOrdinalCount": 3459,
+    "equalTriangleCount": 3455,
+    "within0_1mBidirectionalVertexDistance": 164,
+    "maxBidirectionalVertexDistanceM": 14.483486,
+    "bboxAlignedWithin0_1m": 3459,
+    "alignedBottomRaisedOver0_1m": 3290,
+    "alignedBottomLoweredOver0_1m": 0,
+    "alignedTopWithin0_1m": 3459,
+    "maxAlignedBottomRaiseM": 14.4834,
+    "largestBottomRaiseExample": {
+      "pilotFid": "479",
+      "referenceOrdinal": 479,
+      "pilotTriangles": 152,
+      "referenceTriangles": 152,
+      "maxBidirectionalVertexDistanceM": 14.483486,
+      "within0_1m": false,
+      "horizontalBboxMaxDifferenceM": 0.046,
+      "bottomHeightDifferenceM": 14.4834,
+      "topHeightDifferenceM": 0.0149,
+      "bboxAlignedWithin0_1m": true,
+      "originalBottomH": 424.8166,
+      "referenceBottomH": 439.3,
+      "renderVsOriginalBoundsMaxDifferenceM": 2.5e-05
+    },
+    "maxRenderVsOriginalBoundsDifferenceM": 0.000121,
+    "noIdMappingApproved": true
+  },
+  "coverageSampling": {
+    "spacingM": 100.0,
+    "boundarySampleCount": 23691,
+    "referenceTerrainCoveredSamples": 23002,
+    "referenceTerrainMissingSamples": 689,
+    "pilotTerrainCoveredSamples": 2500,
+    "referenceTerrainSampleCoveragePercent": 97.0917,
+    "pilotTerrainSampleCoveragePercent": 10.5525,
+    "notExactAreaOrOfficialBoundaryVerification": true
+  },
+  "releaseGate": {
+    "wholeCantonApproved": false,
+    "referenceAsOriginalApproved": false,
+    "geometryChanges": 0,
+    "blockers": [
+      "No full-canton original WKB archive with per-tile provenance and complete official coverage manifest",
+      "Reference quantized; no stable source FID or exact equivalence",
+      "Original full-canton native terrain tiles not verified",
+      "Reference source date not stated; original full-canton source hashes and licence/provenance documentation not verified",
+      "Metadata says 36 tiles while 26 non-empty encoded blocks are present; empty/missing tile list unverified"
+    ]
+  }
+}
