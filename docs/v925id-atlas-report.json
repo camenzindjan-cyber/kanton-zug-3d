@@ -1,0 +1,472 @@
+{
+  "version": "V9.25-I-D",
+  "sourceRunId": 51105397461,
+  "terrainRunId": 51111069513,
+  "sourceAuditRunId": 51127765867,
+  "candidateCount": 17,
+  "above25cm": 17,
+  "sourceGeometryChanged": false,
+  "releaseAllowed": false,
+  "visualization": "Orthographic 3D and exact 2D intersections at minimum clearance; isolated source object, native terrain only, no physical support determination.",
+  "rows": [
+    {
+      "tile": "1131-11",
+      "fid": 1209,
+      "wkbSha256": "99448e7c7960e83c4c9bb45ecd6cd91be2c9b846b8d61cc64ddb6645a5f4e237",
+      "topologyClass": "flat_source_surface",
+      "sourceDoubleMinimumGapM": 12.776344455007063,
+      "sourceDoubleMaximumGapM": 12.984848007192568,
+      "renderMinimumGapM": 12.776342992670834,
+      "sourceRenderGapDifferenceM": 1.462336228996719e-06,
+      "precisionBoundM": 1.8747300739742058e-05,
+      "trianglesChecked": 23,
+      "projectedAreaMaxErrorM2": 1.6653345369377348e-16,
+      "overlapIntersections": 73,
+      "witnessENH": [
+        2676418.2410000004,
+        1228641.6572000012,
+        450.0868999999948
+      ],
+      "terrainHeightAtWitnessM": 437.3105555449877,
+      "sectionGapsM": [
+        12.776344455007063,
+        12.776344455007063
+      ],
+      "image": "images/1131-11-1209.png",
+      "imageSha256": "253a879f2c09a9f062a1d097b7f75752c2fcc267ede3a463ff577119f7dd62e2",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-22",
+      "fid": 492,
+      "wkbSha256": "03d9db15944504646528e59c8933d63a539de654f0586efc6541106d3092bbf7",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 1.285923804705476,
+      "sourceDoubleMaximumGapM": 12.741280916045788,
+      "renderMinimumGapM": 1.2859186362475157,
+      "sourceRenderGapDifferenceM": 5.168457960280648e-06,
+      "precisionBoundM": 5.851396988669876e-05,
+      "trianglesChecked": 30,
+      "projectedAreaMaxErrorM2": 4.263256414560601e-14,
+      "overlapIntersections": 1117,
+      "witnessENH": [
+        2687715.1900000013,
+        1229131.4759999998,
+        561.4658999999956
+      ],
+      "terrainHeightAtWitnessM": 560.1799761952901,
+      "sectionGapsM": [
+        1.285923804705476,
+        1.285923804705476
+      ],
+      "image": "images/1131-22-492.png",
+      "imageSha256": "d0cdc4ccbd86fe7651242a7519650041a18d9cb65350b5492374e5577956edba",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-41",
+      "fid": 931,
+      "wkbSha256": "9ff1d32b81f0d0ada843c7fe9e35c4cc96ffc534bd94f3095f02a5971331363c",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.754589965677269,
+      "sourceDoubleMaximumGapM": 7.6196801169928055,
+      "renderMinimumGapM": 0.7545868072193116,
+      "sourceRenderGapDifferenceM": 3.1584579573973315e-06,
+      "precisionBoundM": 3.612199205032084e-05,
+      "trianglesChecked": 60,
+      "projectedAreaMaxErrorM2": 3.552713678800501e-15,
+      "overlapIntersections": 614,
+      "witnessENH": [
+        2681350.102000002,
+        1223519.1059999987,
+        414.99950000000536
+      ],
+      "terrainHeightAtWitnessM": 414.2449100343281,
+      "sectionGapsM": [
+        0.754589965677269,
+        0.754589965677269
+      ],
+      "image": "images/1131-41-931.png",
+      "imageSha256": "f0da4fd86d2ba1206938530ba96063681375863a4e85afe0a9259b562884e12c",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-14",
+      "fid": 2171,
+      "wkbSha256": "c673d47e82068ca06b52ce00ca20b8e71f9c988cc25812974be23d7404895e84",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.7466691530384947,
+      "sourceDoubleMaximumGapM": 7.025943398680383,
+      "renderMinimumGapM": 0.74667063916948,
+      "sourceRenderGapDifferenceM": 1.4861309852731708e-06,
+      "precisionBoundM": 3.0375295321173325e-05,
+      "trianglesChecked": 28,
+      "projectedAreaMaxErrorM2": 1.7763568394002505e-15,
+      "overlapIntersections": 294,
+      "witnessENH": [
+        2676887.0,
+        1224992.201637203,
+        414.75629999999364
+      ],
+      "terrainHeightAtWitnessM": 414.00963084695513,
+      "sectionGapsM": [
+        0.7466691530384947,
+        0.7466691530384947
+      ],
+      "image": "images/1131-14-2171.png",
+      "imageSha256": "77dd6051a19329371ae0048b800da55c7a678c45a9cec277b325766c0e1d2b38",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-42",
+      "fid": 2392,
+      "wkbSha256": "d6f0a3c731dd22017657390060132526164035f0d6dcd9eb6de5c49a8891d06d",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.6687205750165504,
+      "sourceDoubleMaximumGapM": 3.3746051757771056,
+      "renderMinimumGapM": 0.6687159771099687,
+      "sourceRenderGapDifferenceM": 4.597906581693678e-06,
+      "precisionBoundM": 2.689062025889143e-05,
+      "trianglesChecked": 20,
+      "projectedAreaMaxErrorM2": 1.7763568394002505e-15,
+      "overlapIntersections": 188,
+      "witnessENH": [
+        2688672.7349999994,
+        1221116.7690000013,
+        725.0136000000057
+      ],
+      "terrainHeightAtWitnessM": 724.3448794249891,
+      "sectionGapsM": [
+        0.6687205750165504,
+        0.6687205750165504
+      ],
+      "image": "images/1131-42-2392.png",
+      "imageSha256": "f73330d10155e460624f4e711192adfddbc8146bf4bc66915e9ade0588e1d51f",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-32",
+      "fid": 651,
+      "wkbSha256": "2852f74dbda5c5fcb15dfbcea7e07ffb255df08846e76af1772d095481cb80b3",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.6075109865771513,
+      "sourceDoubleMaximumGapM": 2.7546497558651026,
+      "renderMinimumGapM": 0.6075138056421849,
+      "sourceRenderGapDifferenceM": 2.819065033632384e-06,
+      "precisionBoundM": 1.4650820528695477e-05,
+      "trianglesChecked": 18,
+      "projectedAreaMaxErrorM2": 1.7763568394002505e-15,
+      "overlapIntersections": 152,
+      "witnessENH": [
+        2677399.9743681597,
+        1223593.0,
+        414.35319999999774
+      ],
+      "terrainHeightAtWitnessM": 413.7456890134206,
+      "sectionGapsM": [
+        0.6075109865771513,
+        0.607510986576157
+      ],
+      "image": "images/1131-32-651.png",
+      "imageSha256": "5bad1c407cfbfab246ed4463dabbea5d9d336444d4df15804cb7208fbed5211c",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-42",
+      "fid": 2399,
+      "wkbSha256": "bab5d39aeb15348afb891fcff8d8a0a2f37f59b18aa238616b674eb2ba62897e",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.594072241744371,
+      "sourceDoubleMaximumGapM": 4.4554684570321115,
+      "renderMinimumGapM": 0.5940787248653976,
+      "sourceRenderGapDifferenceM": 6.483121026579219e-06,
+      "precisionBoundM": 3.3469627876693266e-05,
+      "trianglesChecked": 22,
+      "projectedAreaMaxErrorM2": 1.7763568394002505e-15,
+      "overlapIntersections": 182,
+      "witnessENH": [
+        2688126.6237897766,
+        1221348.6237897766,
+        725.0896999999968
+      ],
+      "terrainHeightAtWitnessM": 724.4956277582525,
+      "sectionGapsM": [
+        0.594072241744371,
+        0.594072241744371
+      ],
+      "image": "images/1131-42-2399.png",
+      "imageSha256": "21c9b8ad4be9085c6d3d24df19c4be0d3ff6e992c3f1496a710696746c42c5ca",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-14",
+      "fid": 2170,
+      "wkbSha256": "241562c7b12ce1d822933c7d23bdcabc4f13b9798edb2391fff0c3503efdf652",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.5361561278051135,
+      "sourceDoubleMaximumGapM": 6.401455999770519,
+      "renderMinimumGapM": 0.536152880215468,
+      "sourceRenderGapDifferenceM": 3.2475896454275954e-06,
+      "precisionBoundM": 3.3915932160889496e-05,
+      "trianglesChecked": 54,
+      "projectedAreaMaxErrorM2": 2.842170943040401e-14,
+      "overlapIntersections": 1486,
+      "witnessENH": [
+        2678075.8511290187,
+        1225969.8511290187,
+        415.07600000000093
+      ],
+      "terrainHeightAtWitnessM": 414.53984387219583,
+      "sectionGapsM": [
+        0.5361561278051135,
+        0.5361561278051135
+      ],
+      "image": "images/1131-14-2170.png",
+      "imageSha256": "46302e19317f4febfec76d53fd0d7d2adcb83c42580a80c05ae0eb762821faca",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-14",
+      "fid": 2169,
+      "wkbSha256": "3d4501474dbaab6b5a49196c9b3df99d0d63836454ed1f62c8bab9efd081c91c",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.4860794782525497,
+      "sourceDoubleMaximumGapM": 3.962241479496811,
+      "renderMinimumGapM": 0.48608221792432005,
+      "sourceRenderGapDifferenceM": 2.7396717703354057e-06,
+      "precisionBoundM": 3.998945535637176e-05,
+      "trianglesChecked": 20,
+      "projectedAreaMaxErrorM2": 3.552713678800501e-15,
+      "overlapIntersections": 271,
+      "witnessENH": [
+        2678061.0,
+        1225920.175282311,
+        414.7189000000071
+      ],
+      "terrainHeightAtWitnessM": 414.23282052175455,
+      "sectionGapsM": [
+        0.4860794782525497,
+        0.4860794782525497
+      ],
+      "image": "images/1131-14-2169.png",
+      "imageSha256": "7c66d81eeabf426df83183d0f3aa65550c134eea93a3396b3d4c1415883a74f5",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-42",
+      "fid": 2398,
+      "wkbSha256": "73b70def683da8719acf3dee66e82a2d57d6e1190d9d49ba52a8db8a97619217",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.45994045057868793,
+      "sourceDoubleMaximumGapM": 3.696117518207476,
+      "renderMinimumGapM": 0.4599487100774411,
+      "sourceRenderGapDifferenceM": 8.259498753160344e-06,
+      "precisionBoundM": 3.093855243856524e-05,
+      "trianglesChecked": 22,
+      "projectedAreaMaxErrorM2": 8.881784197001252e-16,
+      "overlapIntersections": 172,
+      "witnessENH": [
+        2688145.0,
+        1221351.5174592219,
+        724.8797999999952
+      ],
+      "terrainHeightAtWitnessM": 724.4198595494165,
+      "sectionGapsM": [
+        0.45994045057562327,
+        0.45994045057868793
+      ],
+      "image": "images/1131-42-2398.png",
+      "imageSha256": "f72c0fe609b682605162936ccf182cf9f08847f67a1e1893ce039c3a6adc3aec",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-14",
+      "fid": 2168,
+      "wkbSha256": "f4d7351b65d89bc6a7b217750c29fd7fadd419fc133c09c9421a79d38cee607f",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.44495712890056893,
+      "sourceDoubleMaximumGapM": 4.899487646485795,
+      "renderMinimumGapM": 0.44495391845703125,
+      "sourceRenderGapDifferenceM": 3.210443537682295e-06,
+      "precisionBoundM": 1.757002089812886e-05,
+      "trianglesChecked": 28,
+      "projectedAreaMaxErrorM2": 3.552713678800501e-15,
+      "overlapIntersections": 232,
+      "witnessENH": [
+        2679281.5089999996,
+        1225698.7780000009,
+        414.1738999999943
+      ],
+      "terrainHeightAtWitnessM": 413.72894287109375,
+      "sectionGapsM": [
+        0.44495712890056893,
+        0.44495712890056893
+      ],
+      "image": "images/1131-14-2168.png",
+      "imageSha256": "d2ab00f8c0fafe2c819b33c59f0f8161de9188547e6c92f83f12399cb4dc5d12",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-42",
+      "fid": 2383,
+      "wkbSha256": "c951d61bd535f9f53d4a1b547e718738fec189077bd9f46dde2a5a6e6a8f00f4",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.419631996734297,
+      "sourceDoubleMaximumGapM": 4.485471582025639,
+      "renderMinimumGapM": 0.4196299594623838,
+      "sourceRenderGapDifferenceM": 2.0372719132244477e-06,
+      "precisionBoundM": 2.8035058928944635e-05,
+      "trianglesChecked": 32,
+      "projectedAreaMaxErrorM2": 5.684341886080802e-14,
+      "overlapIntersections": 1111,
+      "witnessENH": [
+        2687323.0,
+        1221247.0,
+        725.0720978170468
+      ],
+      "terrainHeightAtWitnessM": 724.6524658203125,
+      "sectionGapsM": [
+        0.419631996734297,
+        0.419631996734297
+      ],
+      "image": "images/1131-42-2383.png",
+      "imageSha256": "553bb95750abdade9714606ebb9a95ad07001666cb04f3375171e96a092b2670",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-42",
+      "fid": 2393,
+      "wkbSha256": "defac02b22b34f00b34dfb1882fa354e99f810ef3b8ff42c29660c9ae8b1c4ff",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.32894409805714986,
+      "sourceDoubleMaximumGapM": 3.9096172180285294,
+      "renderMinimumGapM": 0.3289428623393178,
+      "sourceRenderGapDifferenceM": 1.2357178320598905e-06,
+      "precisionBoundM": 3.6793946858560957e-05,
+      "trianglesChecked": 30,
+      "projectedAreaMaxErrorM2": 1.7763568394002505e-15,
+      "overlapIntersections": 145,
+      "witnessENH": [
+        2688225.0260000005,
+        1221362.232999999,
+        724.6558999999979
+      ],
+      "terrainHeightAtWitnessM": 724.3269559019408,
+      "sectionGapsM": [
+        0.32894409805714986,
+        0.32894409805714986
+      ],
+      "image": "images/1131-42-2393.png",
+      "imageSha256": "b58a2c01b6556d2ccf5667873a8ce594b58842b6eb389fdf342535fa2a2b99a6",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-42",
+      "fid": 2401,
+      "wkbSha256": "b04c6e950442fba9140a97d49bd82c8be1133c8cb2ab56d0fb2d5c7a5f3a5707",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.3170281885025789,
+      "sourceDoubleMaximumGapM": 3.895510351561825,
+      "renderMinimumGapM": 0.31703533011059903,
+      "sourceRenderGapDifferenceM": 7.141608020122536e-06,
+      "precisionBoundM": 2.3539286827679574e-05,
+      "trianglesChecked": 64,
+      "projectedAreaMaxErrorM2": 3.552713678800501e-15,
+      "overlapIntersections": 428,
+      "witnessENH": [
+        2687675.998107688,
+        1221343.0,
+        724.815300000002
+      ],
+      "terrainHeightAtWitnessM": 724.4982718114994,
+      "sectionGapsM": [
+        0.31702818850257897,
+        0.31702818850257897
+      ],
+      "image": "images/1131-42-2401.png",
+      "imageSha256": "ea016cde44086b2576067d68c37e5c911c6c55e778542ff2cdb64f23ec691705",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-42",
+      "fid": 2395,
+      "wkbSha256": "b05104080a5b0c4ffe9af61b295ac5e9b04e8638fcea4517fc704b029b896241",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.31550284397173134,
+      "sourceDoubleMaximumGapM": 4.264373798064206,
+      "renderMinimumGapM": 0.3154978512994546,
+      "sourceRenderGapDifferenceM": 4.992672276715737e-06,
+      "precisionBoundM": 3.624300623210729e-05,
+      "trianglesChecked": 46,
+      "projectedAreaMaxErrorM2": 2.6645352591003757e-15,
+      "overlapIntersections": 283,
+      "witnessENH": [
+        2688215.0,
+        1221363.0528768783,
+        724.7608999999939
+      ],
+      "terrainHeightAtWitnessM": 724.4453971560221,
+      "sectionGapsM": [
+        0.3155028439717314,
+        0.31550284397173134
+      ],
+      "image": "images/1131-42-2395.png",
+      "imageSha256": "0eae4da7477c724a51ca00d7b5b1a304590cf352dbad81f4281c4040bf0a951e",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-42",
+      "fid": 2384,
+      "wkbSha256": "f12a3ef627c8c5cdcb9e6a8ff83d309b07e2d5b12b54b41f45824a9d3d729a07",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.31396407012141425,
+      "sourceDoubleMaximumGapM": 4.375471582025057,
+      "renderMinimumGapM": 0.3139708400233019,
+      "sourceRenderGapDifferenceM": 6.769901887637708e-06,
+      "precisionBoundM": 3.1537883640121435e-05,
+      "trianglesChecked": 30,
+      "projectedAreaMaxErrorM2": 8.526512829121202e-14,
+      "overlapIntersections": 915,
+      "witnessENH": [
+        2687321.0,
+        1221206.0605106712,
+        724.9600000000064
+      ],
+      "terrainHeightAtWitnessM": 724.646035929885,
+      "sectionGapsM": [
+        0.31396407012141425,
+        0.31396407012141425
+      ],
+      "image": "images/1131-42-2384.png",
+      "imageSha256": "3b49a9fce5c4708fa14d2c76a82ca4d8300eb16f61af513a062df9d10f88ecd8",
+      "repairAuthorized": false
+    },
+    {
+      "tile": "1131-42",
+      "fid": 2396,
+      "wkbSha256": "0cfd17a84e52ff25b8fd0787b72c9c39bd218d9292106487c810354e356afbee",
+      "topologyClass": "edge_closed_consistent_orientation",
+      "sourceDoubleMinimumGapM": 0.27019120015288456,
+      "sourceDoubleMaximumGapM": 4.290132055765753,
+      "renderMinimumGapM": 0.2701900036827851,
+      "sourceRenderGapDifferenceM": 1.196470099440461e-06,
+      "precisionBoundM": 3.49348604484112e-05,
+      "trianglesChecked": 26,
+      "projectedAreaMaxErrorM2": 1.7763568394002505e-15,
+      "overlapIntersections": 188,
+      "witnessENH": [
+        2688219.0,
+        1221362.4274409001,
+        724.6839000000036
+      ],
+      "terrainHeightAtWitnessM": 724.4137087998507,
+      "sectionGapsM": [
+        0.2701912001523519,
+        0.27019120015288456
+      ],
+      "image": "images/1131-42-2396.png",
+      "imageSha256": "a2e62531d4f1c8f639c71bd3f30fdbe473193cfe3a34fa7c0896c4ff0a79bcc7",
+      "repairAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "version": "V9.25-I-B",
+  "scope": "Actual canton terrain and bounded buildings, Chromium desktop / WebKit iPhone emulation; no physical device performance or release claim",
+  "profiles": [
+    {
+      "name": "Chromium desktop",
+      "errors": [],
+      "requestFailures": [],
+      "start": {
+        "terrain": {
+          "meshes": 27,
+          "created": 29,
+          "disposed": 2,
+          "swaps": 2,
+          "rejected": 0,
+          "preflightCalls": 2,
+          "rendererGeometries": 59
+        },
+        "buildings": {
+          "meshes": 32,
+          "created": 32,
+          "disposed": 0,
+          "swaps": 1,
+          "rejected": 0,
+          "preflightCalls": 1,
+          "rendererGeometries": 59
+        },
+        "objects": 3140,
+        "collision": {
+          "indexed": 3140,
+          "cells": 5886,
+          "queries": 0,
+          "blocks": 0,
+          "terrainBlocks": 0,
+          "sweeps": 1,
+          "sweepBlocks": 0,
+          "lastSweepFID": null,
+          "volumeBlocks": 0,
+          "sectionScans": 0,
+          "topologyChecks": 0,
+          "stationarySweeps": 1,
+          "coverageBlocks": 0,
+          "lastMissing": [],
+          "residentObjects": 3140
+        },
+        "calls": 37,
+        "triangles": 1132758,
+        "active": [
+          "2681-1224"
+        ],
+        "mode": "orbit"
+      },
+      "meshes": {
+        "exact": true,
+        "pixels": 3535
+      },
+      "collision": {
+        "wall": "[\"1131-14\",942]",
+        "blocked": true,
+        "coverageBlocks": 1,
+        "validCamera": true
+      },
+      "transition": {
+        "failed": {
+          "status": "error",
+          "error": "injected upload rejection"
+        },
+        "preserved": true,
+        "next": {
+          "status": "committed",
+          "names": [
+            "inside_2682-1224_001.bin",
+            "inside_2682-1224_002.bin",
+            "inside_2682-1224_003.bin",
+            "inside_2682-1224_004.bin",
+            "inside_2694-1222_000.bin",
+            "inside_2694-1223_000.bin",
+            "inside_2695-1222_000.bin",
+            "inside_2695-1223_000.bin",
+            "inside_2695-1224_000.bin"
+          ],
+          "required": [
+            "inside_2682-1224_001.bin",
+            "inside_2682-1224_002.bin",
+            "inside_2682-1224_003.bin",
+            "inside_2682-1224_004.bin"
+          ],
+          "bytes": 3620064,
+          "radius": 1500,
+          "omittedCandidates": 0,
+          "objects": 496,
+          "added": 5,
+          "removed": 28
+        },
+        "restore": {
+          "building": {
+            "status": "committed",
+            "names": [
+              "inside_2680-1225_000.bin",
+              "inside_2680-1225_001.bin",
+              "inside_2680-1225_002.bin",
+              "inside_2681-1223_000.bin",
+              "inside_2681-1223_001.bin",
+              "inside_2681-1223_002.bin",
+              "inside_2681-1223_003.bin",
+              "inside_2681-1224_000.bin",
+              "inside_2681-1224_001.bin",
+              "inside_2681-1224_002.bin",
+              "inside_2681-1224_003.bin",
+              "inside_2681-1224_004.bin",
+              "inside_2681-1224_005.bin",
+              "inside_2681-1224_006.bin",
+              "inside_2681-1225_000.bin",
+              "inside_2681-1225_001.bin",
+              "inside_2681-1225_002.bin",
+              "inside_2681-1225_003.bin",
+              "inside_2681-1225_004.bin",
+              "inside_2681-1225_005.bin",
+              "inside_2681-1226_001.bin",
+              "inside_2682-1223_000.bin",
+              "inside_2682-1224_000.bin",
+              "inside_2682-1224_001.bin",
+              "inside_2682-1224_002.bin",
+              "inside_2682-1224_003.bin",
+              "inside_2682-1224_004.bin",
+              "inside_2682-1225_000.bin",
+              "inside_2682-1225_001.bin",
+              "inside_2682-1225_002.bin",
+              "inside_2682-1225_003.bin",
+              "inside_2682-1226_003.bin"
+            ],
+            "required": [
+              "inside_2682-1224_001.bin",
+              "inside_2682-1224_002.bin",
+              "inside_2682-1224_003.bin",
+              "inside_2682-1224_004.bin"
+            ],
+            "bytes": 24673440,
+            "radius": 1961.504524593303,
+            "omittedCandidates": 15,
+            "objects": 3140,
+            "added": 28,
+            "removed": 5
+          },
+          "terrain": {
+            "status": "unchanged",
+            "active": [
+              "2681-1224"
+            ]
+          }
+        },
+        "valid": true
+      },
+      "end": {
+        "error": 0,
+        "terrain": {
+          "meshes": 0,
+          "created": 29,
+          "disposed": 29,
+          "swaps": 2,
+          "rejected": 0,
+          "preflightCalls": 2,
+          "rendererGeometries": 0
+        },
+        "buildings": {
+          "meshes": 0,
+          "created": 70,
+          "disposed": 70,
+          "swaps": 3,
+          "rejected": 1,
+          "preflightCalls": 4,
+          "rendererGeometries": 0
+        },
+        "closed": "true"
+      },
+      "passed": true
+    },
+    {
+      "name": "WebKit iPhone emulation",
+      "errors": [],
+      "requestFailures": [],
+      "start": {
+        "terrain": {
+          "meshes": 27,
+          "created": 29,
+          "disposed": 2,
+          "swaps": 2,
+          "rejected": 0,
+          "preflightCalls": 2,
+          "rendererGeometries": 59
+        },
+        "buildings": {
+          "meshes": 32,
+          "created": 32,
+          "disposed": 0,
+          "swaps": 1,
+          "rejected": 0,
+          "preflightCalls": 1,
+          "rendererGeometries": 59
+        },
+        "objects": 3140,
+        "collision": {
+          "indexed": 3140,
+          "cells": 5886,
+          "queries": 0,
+          "blocks": 0,
+          "terrainBlocks": 0,
+          "sweeps": 1,
+          "sweepBlocks": 0,
+          "lastSweepFID": null,
+          "volumeBlocks": 0,
+          "sectionScans": 0,
+          "topologyChecks": 0,
+          "stationarySweeps": 1,
+          "coverageBlocks": 0,
+          "lastMissing": [],
+          "residentObjects": 3140
+        },
+        "calls": 24,
+        "triangles": 916857,
+        "active": [
+          "2681-1224"
+        ],
+        "mode": "orbit"
+      },
+      "meshes": {
+        "exact": true,
+        "pixels": 5315
+      },
+      "collision": {
+        "wall": "[\"1131-14\",942]",
+        "blocked": true,
+        "coverageBlocks": 1,
+        "validCamera": true
+      },
+      "transition": {
+        "failed": {
+          "status": "error",
+          "error": "injected upload rejection"
+        },
+        "preserved": true,
+        "next": {
+          "status": "committed",
+          "names": [
+            "inside_2682-1224_001.bin",
+            "inside_2682-1224_002.bin",
+            "inside_2682-1224_003.bin",
+            "inside_2682-1224_004.bin",
+            "inside_2694-1222_000.bin",
+            "inside_2694-1223_000.bin",
+            "inside_2695-1222_000.bin",
+            "inside_2695-1223_000.bin",
+            "inside_2695-1224_000.bin"
+          ],
+          "required": [
+            "inside_2682-1224_001.bin",
+            "inside_2682-1224_002.bin",
+            "inside_2682-1224_003.bin",
+            "inside_2682-1224_004.bin"
+          ],
+          "bytes": 3620064,
+          "radius": 1500,
+          "omittedCandidates": 0,
+          "objects": 496,
+          "added": 5,
+          "removed": 28
+        },
+        "restore": {
+          "building": {
+            "status": "committed",
+            "names": [
+              "inside_2680-1225_000.bin",
+              "inside_2680-1225_001.bin",
+              "inside_2680-1225_002.bin",
+              "inside_2681-1223_000.bin",
+              "inside_2681-1223_001.bin",
+              "inside_2681-1223_002.bin",
+              "inside_2681-1223_003.bin",
+              "inside_2681-1224_000.bin",
+              "inside_2681-1224_001.bin",
+              "inside_2681-1224_002.bin",
+              "inside_2681-1224_003.bin",
+              "inside_2681-1224_004.bin",
+              "inside_2681-1224_005.bin",
+              "inside_2681-1224_006.bin",
+              "inside_2681-1225_000.bin",
+              "inside_2681-1225_001.bin",
+              "inside_2681-1225_002.bin",
+              "inside_2681-1225_003.bin",
+              "inside_2681-1225_004.bin",
+              "inside_2681-1225_005.bin",
+              "inside_2681-1226_001.bin",
+              "inside_2682-1223_000.bin",
+              "inside_2682-1224_000.bin",
+              "inside_2682-1224_001.bin",
+              "inside_2682-1224_002.bin",
+              "inside_2682-1224_003.bin",
+              "inside_2682-1224_004.bin",
+              "inside_2682-1225_000.bin",
+              "inside_2682-1225_001.bin",
+              "inside_2682-1225_002.bin",
+              "inside_2682-1225_003.bin",
+              "inside_2682-1226_003.bin"
+            ],
+            "required": [
+              "inside_2682-1224_001.bin",
+              "inside_2682-1224_002.bin",
+              "inside_2682-1224_003.bin",
+              "inside_2682-1224_004.bin"
+            ],
+            "bytes": 24673440,
+            "radius": 1961.504524593303,
+            "omittedCandidates": 15,
+            "objects": 3140,
+            "added": 28,
+            "removed": 5
+          },
+          "terrain": {
+            "status": "unchanged",
+            "active": [
+              "2681-1224"
+            ]
+          }
+        },
+        "valid": true
+      },
+      "end": {
+        "error": 0,
+        "terrain": {
+          "meshes": 0,
+          "created": 29,
+          "disposed": 29,
+          "swaps": 2,
+          "rejected": 0,
+          "preflightCalls": 2,
+          "rendererGeometries": 0
+        },
+        "buildings": {
+          "meshes": 0,
+          "created": 70,
+          "disposed": 70,
+          "swaps": 3,
+          "rejected": 1,
+          "preflightCalls": 4,
+          "rendererGeometries": 0
+        },
+        "closed": "true"
+      },
+      "passed": true
+    }
+  ],
+  "releaseAllowed": false,
+  "browserTested": true
+}
