@@ -1,0 +1,9 @@
+test_cross (__main__.Tests.test_cross) ... ok
+test_inside (__main__.Tests.test_inside) ... ok
+test_outside (__main__.Tests.test_outside) ... ok
+test_vertical (__main__.Tests.test_vertical) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

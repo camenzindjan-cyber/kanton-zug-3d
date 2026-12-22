@@ -1,0 +1,39 @@
+{
+  "version": "V9.24-C",
+  "boundarySha256": "e51cb809ba27844de9984e324490adfee26f986da34fa994156b5d3b44c6cf40",
+  "candidateTiles": 4,
+  "verifiedTiles": 4,
+  "sourceFeatures": 5538,
+  "buildingScope": {
+    "inside_bbox": 31,
+    "outside_bbox": 5507,
+    "boundary_review": 0
+  },
+  "buildingScopeByTile": {
+    "1111-31": {
+      "inside_bbox": 0,
+      "outside_bbox": 2066,
+      "boundary_review": 0
+    },
+    "1111-34": {
+      "inside_bbox": 0,
+      "outside_bbox": 1762,
+      "boundary_review": 0
+    },
+    "1132-14": {
+      "inside_bbox": 1,
+      "outside_bbox": 1140,
+      "boundary_review": 0
+    },
+    "1132-32": {
+      "inside_bbox": 30,
+      "outside_bbox": 539,
+      "boundary_review": 0
+    }
+  },
+  "geometryChanged": false,
+  "coverageCertified": false,
+  "releaseAllowed": false,
+  "verificationRunId": 51034297359,
+  "rawArtifactId": 17534809729
+}

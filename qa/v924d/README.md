@@ -1,0 +1,2 @@
+# V9.24-D — Gemeinsame Identitätsprüfung und Grenzfälle
+30 vorher verifizierte Quellarchive, 38'676 Objekte. Alle kombinierten Tile/FID/WKB-Hashes mit den konservativen BBox-Registern abgleichen; kachelübergreifende exakte WKB-Dubletten sichtbar machen, keine automatische Entfernung. 11 Grenzfälle: Projektion jeder Quellfläche auf die administrative Ebene, vertikale degenerierte Projektionen als Linien/Punkte, ungültige Projektion separat. Diagnose nur; keine Messdatenbeschneidung, kein Release. 4 lokale Regressionstests grün.

@@ -1,0 +1,24 @@
+{
+  "version": "V9.24-B",
+  "boundarySha256": "e51cb809ba27844de9984e324490adfee26f986da34fa994156b5d3b44c6cf40",
+  "requested2026": 289,
+  "verified2026": 289,
+  "missing2026": [],
+  "failed": [],
+  "pilotCrossCheck": {
+    "nativeSamples": 6250000,
+    "matchingRuntimeBlocks": 100,
+    "differentRuntimeBlocks": [],
+    "coarseMatch": true
+  },
+  "scope2026Verified": 289,
+  "geometryChanged": false,
+  "releaseAllowed": false,
+  "terrainEdition": 2026,
+  "verticalReference": "LN02 per native asset identifier 5728",
+  "source": "swissALTI3D",
+  "attribution": "©swisstopo",
+  "verificationRunId": 51033903485,
+  "rawArtifactId": 17535493122,
+  "reportArtifactId": 17536307118
+}
