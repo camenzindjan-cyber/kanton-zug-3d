@@ -1,0 +1,289 @@
+{
+  "version": "V9.23-C",
+  "acquisitionCommit": "6545485ecd83da29cba5834a00b1d0c922d25425",
+  "gdal": "3120200",
+  "sourceTileCount": 26,
+  "sourceFeatures": 33138,
+  "referenceFeatures": 24649,
+  "crossTileRepeatedExactGeometryHashes": 0,
+  "terrain": {
+    "rectangleTiles": 456,
+    "withAnyCandidate": 456,
+    "with2026": 439,
+    "missing2026": [
+      {
+        "key": "2672-1215",
+        "availableYears": [
+          2019,
+          2022
+        ]
+      },
+      {
+        "key": "2672-1216",
+        "availableYears": [
+          2019,
+          2022
+        ]
+      },
+      {
+        "key": "2672-1217",
+        "availableYears": [
+          2019,
+          2022
+        ]
+      },
+      {
+        "key": "2672-1218",
+        "availableYears": [
+          2019,
+          2022
+        ]
+      },
+      {
+        "key": "2672-1219",
+        "availableYears": [
+          2020,
+          2022
+        ]
+      },
+      {
+        "key": "2672-1220",
+        "availableYears": [
+          2020,
+          2022
+        ]
+      },
+      {
+        "key": "2672-1221",
+        "availableYears": [
+          2020,
+          2021,
+          2022
+        ]
+      },
+      {
+        "key": "2672-1222",
+        "availableYears": [
+          2020,
+          2021
+        ]
+      },
+      {
+        "key": "2672-1223",
+        "availableYears": [
+          2020,
+          2021
+        ]
+      },
+      {
+        "key": "2672-1224",
+        "availableYears": [
+          2020,
+          2021
+        ]
+      },
+      {
+        "key": "2672-1232",
+        "availableYears": [
+          2020,
+          2021
+        ]
+      },
+      {
+        "key": "2672-1233",
+        "availableYears": [
+          2020,
+          2021
+        ]
+      },
+      {
+        "key": "2673-1217",
+        "availableYears": [
+          2019,
+          2022
+        ]
+      },
+      {
+        "key": "2673-1218",
+        "availableYears": [
+          2020,
+          2022
+        ]
+      },
+      {
+        "key": "2673-1219",
+        "availableYears": [
+          2020,
+          2022
+        ]
+      },
+      {
+        "key": "2673-1220",
+        "availableYears": [
+          2020,
+          2022
+        ]
+      },
+      {
+        "key": "2674-1218",
+        "availableYears": [
+          2020,
+          2022
+        ]
+      }
+    ],
+    "withoutCandidate": [],
+    "pilotTiles": [
+      {
+        "key": "2681-1223",
+        "has2026": true
+      },
+      {
+        "key": "2681-1224",
+        "has2026": true
+      },
+      {
+        "key": "2681-1225",
+        "has2026": true
+      },
+      {
+        "key": "2681-1226",
+        "has2026": true
+      },
+      {
+        "key": "2681-1227",
+        "has2026": true
+      },
+      {
+        "key": "2682-1223",
+        "has2026": true
+      },
+      {
+        "key": "2682-1224",
+        "has2026": true
+      },
+      {
+        "key": "2682-1225",
+        "has2026": true
+      },
+      {
+        "key": "2682-1226",
+        "has2026": true
+      },
+      {
+        "key": "2682-1227",
+        "has2026": true
+      },
+      {
+        "key": "2683-1223",
+        "has2026": true
+      },
+      {
+        "key": "2683-1224",
+        "has2026": true
+      },
+      {
+        "key": "2683-1225",
+        "has2026": true
+      },
+      {
+        "key": "2683-1226",
+        "has2026": true
+      },
+      {
+        "key": "2683-1227",
+        "has2026": true
+      },
+      {
+        "key": "2684-1223",
+        "has2026": true
+      },
+      {
+        "key": "2684-1224",
+        "has2026": true
+      },
+      {
+        "key": "2684-1225",
+        "has2026": true
+      },
+      {
+        "key": "2684-1226",
+        "has2026": true
+      },
+      {
+        "key": "2684-1227",
+        "has2026": true
+      },
+      {
+        "key": "2685-1223",
+        "has2026": true
+      },
+      {
+        "key": "2685-1224",
+        "has2026": true
+      },
+      {
+        "key": "2685-1225",
+        "has2026": true
+      },
+      {
+        "key": "2685-1226",
+        "has2026": true
+      },
+      {
+        "key": "2685-1227",
+        "has2026": true
+      }
+    ],
+    "candidateCountsByYear": {
+      "2019": 157,
+      "2020": 299,
+      "2021": 27,
+      "2022": 86,
+      "2026": 439
+    },
+    "terrainRastersVerified": 0,
+    "selectionMade": false
+  },
+  "additionalBuildingCatalogueCandidates": [
+    "swissbuildings3d_3_0_2025_1110-24",
+    "swissbuildings3d_3_0_2025_1111-11",
+    "swissbuildings3d_3_0_2025_1111-12",
+    "swissbuildings3d_3_0_2025_1111-13",
+    "swissbuildings3d_3_0_2025_1111-14",
+    "swissbuildings3d_3_0_2025_1111-21",
+    "swissbuildings3d_3_0_2025_1111-22",
+    "swissbuildings3d_3_0_2025_1111-23",
+    "swissbuildings3d_3_0_2025_1111-24",
+    "swissbuildings3d_3_0_2025_1111-31",
+    "swissbuildings3d_3_0_2025_1111-32",
+    "swissbuildings3d_3_0_2025_1111-34",
+    "swissbuildings3d_3_0_2025_1111-41",
+    "swissbuildings3d_3_0_2025_1111-42",
+    "swissbuildings3d_3_0_2025_1112-11",
+    "swissbuildings3d_3_0_2025_1112-12",
+    "swissbuildings3d_3_0_2025_1112-13",
+    "swissbuildings3d_3_0_2025_1112-14",
+    "swissbuildings3d_3_0_2025_1112-21",
+    "swissbuildings3d_3_0_2025_1112-23",
+    "swissbuildings3d_3_0_2025_1112-31",
+    "swissbuildings3d_3_0_2025_1112-32",
+    "swissbuildings3d_3_0_2025_1112-33",
+    "swissbuildings3d_3_0_2025_1112-34",
+    "swissbuildings3d_3_0_2025_1112-41",
+    "swissbuildings3d_3_0_2025_1112-43",
+    "swissbuildings3d_3_0_2025_1132-11",
+    "swissbuildings3d_3_0_2025_1132-12",
+    "swissbuildings3d_3_0_2025_1132-14",
+    "swissbuildings3d_3_0_2025_1132-32"
+  ],
+  "scope": "unclipped source tiles, not canton extent",
+  "geometryChanged": false,
+  "boundaryCertified": false,
+  "releaseAllowed": false,
+  "validationRunId": 51030440620,
+  "validationCommit": "f8a3aaa7e6870cbfc992dc30a923ce8b27437fb2",
+  "reportArtifactId": 17535410688,
+  "localTestsPassed": 11,
+  "githubConclusion": "success"
+}
