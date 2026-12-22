@@ -115,7 +115,7 @@
   "terrain/coarse.bin": "c672eda879b329c6b9f9d03ed3c39af6d6cbfce03607eaf8ebbb470ec87b3a82",
   "terrain/manifest.json": "cf1fdb32c4a0ad8a48055b4c92b854db46da92a4c906d2d9795c8668f5102fc4",
   "terrain/overview-centers.bin": "a4b1f40a61b32c4a27b16298c8b2fdaa12eba96646d57c1317f4fecbb58c77bb",
-  "v8-streaming.mjs": "983a6510f1883ad849fd5a61c76180827a9b7933fe697bc21ea61eaacfa4c7c8",
+  "v8-streaming.mjs": "493fd554100d40d05fa29c346d7da989f5b4ef1b347ff37475012ad7bb27aeee",
   "v9-building-overlay.mjs": "d669db0ed518b0e6d8a06214796988293327dd2907c90f9cbbe88ee302c77ab2",
   "v921c-local-terrain.mjs": "daec11f4aee8f7236342f7db916582baa419145804250f7c9bdaf6e403e78e6e",
   "vendor/three/LICENSE": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d",

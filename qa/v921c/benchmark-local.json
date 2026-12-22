@@ -1,0 +1,20 @@
+{
+  "scope": "Local Node CPU mesh build, warmed stores, 16 alternating paired builds per pose; not browser/device FPS",
+  "rows": [
+    {
+      "d": 8000,
+      "baselineMs": 6.366426000000047,
+      "refinedMs": 12.716776000000038
+    },
+    {
+      "d": 2000,
+      "baselineMs": 6.588678000000073,
+      "refinedMs": 7.6337539999999535
+    },
+    {
+      "d": 80,
+      "baselineMs": 13.411186999999927,
+      "refinedMs": 17.14043300000003
+    }
+  ]
+}

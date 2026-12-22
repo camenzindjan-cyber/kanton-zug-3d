@@ -20,18 +20,23 @@ for c in cells:
  data[str(c)]=v
 module=(d/'v921c-local-template.mjs').read_text()+'\nconst heights='+json.dumps(data,separators=(',',':'))+';\nexport function localHeight(id,x,y){const i=x-id%250*10,j=y-Math.floor(id/250)*10;if(i<0||i>10||j<0||j>10)throw Error("Refinement out of bounds");return heights[id][j*11+i];}\n'
 (root/'v921c-local-terrain.mjs').write_text(module)
-p=root/'v8-streaming.mjs';replace(p,'// Exact native samples;','import {localPlan,localSampleCell,localHeight} from "./v921c-local-terrain.mjs";\n// Exact native samples;')
+p=root/'v8-streaming.mjs';replace(p,'// Exact native samples;','import {localPlan,localSampleCell,localHeight,localCellIds} from "./v921c-local-terrain.mjs";\n// Exact native samples;')
 replace(p,'    const positions=new Float32Array((nx*ny+fans.size)*3),indices=new Uint32Array((nx-1)*(ny-1)*6+fans.size*6);','''    // Three native cells plus shared edge stitches in adjacent cells.
     // If a regular LOD axis splits the cell, use exact native triangles in its subcells.
     const specs=new Map(),localPatches=new Map(),extra=new Map(),vertexKey=(X,Y)=>Y*2500+X;let extraTriangles=0;
-    for(let y=0;y<ny-1;y++)for(let x=0;x<nx-1;x++){
-      const k=y*(nx-1)+x,t=localPlan(xs[x],ys[y],xs[x+1],ys[y+1],fans.has(k));if(!t)continue;
+    // Search only three small 3x3 coarse-cell neighborhoods, not the global mesh.
+    for(const cell of localCellIds){
+      const cx=cell%250,cy=Math.floor(cell/250),x0=xs.indexOf((cx-1)*10),x1=xs.indexOf((cx+2)*10),y0=ys.indexOf((cy-1)*10),y1=ys.indexOf((cy+2)*10);
+      if(x0<0||x1<0||y0<0||y1<0)throw Error("Missing local refinement neighborhood");
+      for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+      const k=y*(nx-1)+x;if(specs.has(k))continue;const t=localPlan(xs[x],ys[y],xs[x+1],ys[y+1],fans.has(k));if(!t)continue;
       const fan=fans.get(k),mx=Math.floor((xs[x]+xs[x+1])/2),my=Math.floor((ys[y]+ys[y+1])/2);fans.delete(k);specs.set(k,t);extraTriangles+=t.length-2;
       for(const tri of t)for(const [X,Y] of tri){
         if((X===xs[x]||X===xs[x+1])&&(Y===ys[y]||Y===ys[y+1]))continue;
         const id=localSampleCell(X,Y),h=id!==null?localHeight(id,X,Y):X===mx&&Y===my?fan:undefined;if(!Number.isFinite(h))throw Error("Missing local terrain sample");
         const k=vertexKey(X,Y),old=extra.get(k);if(old&&old.h!==h)throw Error("Inconsistent shared height");if(!old)extra.set(k,{X,Y,h,index:-1});
       }
+    }
     }
     const positions=new Float32Array((nx*ny+fans.size+extra.size)*3),indices=new Uint32Array((nx-1)*(ny-1)*6+fans.size*6+extraTriangles*3);''')
 replace(p,'    for(let y=0;y<ny-1;y++)for(let x=0;x<nx-1;x++){\n      const a=y*nx+x,bl=a+nx,tr=a+1,br=a+nx+1,id=y*(nx-1)+x;', """    for(const e of extra.values()){e.index=p/3;positions[p++]=2681001+2*e.X-origin[0];positions[p++]=e.h-origin[2];positions[p++]=-(1227999-2*e.Y-origin[1]);}
