@@ -65,3 +65,28 @@ jobs:
           path: artifacts/v925ih/
           if-no-files-found: warn
           retention-days: 30
+      - name: Package private iPhone diagnostic build
+        if: success()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          root=Path('web/embed')
+          files=sorted(p for p in root.rglob('*') if p.is_file())
+          assert (root/'index.html').is_file()
+          size=sum(p.stat().st_size for p in files)
+          print('Files:',len(files),'Uncompressed bytes:',size)
+          with zipfile.ZipFile('ZUG3D-V925IK-IPHONE-TEST.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              for p in files:
+                  z.write(p,p.relative_to(root))
+          with zipfile.ZipFile('ZUG3D-V925IK-IPHONE-TEST.zip') as z:
+              assert z.testzip() is None and 'index.html' in z.namelist()
+          print('ZIP bytes:',Path('ZUG3D-V925IK-IPHONE-TEST.zip').stat().st_size)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: ZUG3D-V925IK-IPHONE-TEST
+          path: ZUG3D-V925IK-IPHONE-TEST.zip
+          compression-level: 0
+          retention-days: 30
