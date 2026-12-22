@@ -31,7 +31,7 @@ def clip_clearance(s,t):
  def gap(q):
   u=area(a,q,c)/det;v=area(a,b,q)/det;return q[2]-(a[2]+u*(b[2]-a[2])+v*(c[2]-a[2]))
  vals=[gap(q) for q in p];i=int(np.argmin(vals));covered=sum(abs(area(p[0],p[i],p[i+1]))/2 for i in range(1,len(p)-1))
- return min(vals),max(vals),p[i],covered
+ return float(min(vals)),float(max(vals)),p[i],float(covered)
 def section(tris,axis,fixed):
  other=1-axis;out=[]
  for tri in tris:
@@ -93,7 +93,7 @@ def lower(lines,coordinate):
   if min(a[0],b[0])-1e-8<=coordinate<=max(a[0],b[0])+1e-8:
    if abs(a[0]-b[0])<1e-8:ys.extend([a[1],b[1]])
    else:ys.append(a[1]+(b[1]-a[1])*(coordinate-a[0])/(b[0]-a[0]))
- return min(ys,default=math.inf)
+ return float(min(ys,default=math.inf))
 def draw(tris,terrain,pts,w,low,ground,origin,row,path):
  tf=terrain.reshape(-1,3,3);fig=plt.figure(figsize=(12,8),dpi=125,layout='constrained');flat=row['topologyClass']=='flat_source_surface'
  fig.suptitle(f"{row['tile']} · FID {row['fid']}  |  {'Flache Originalfläche' if flat else 'Kantengeschlossene Originalhülle'}\nMinimaler vertikaler Abstand: {low:.3f} m · Originaldaten unverändert",fontsize=16,weight='bold')
@@ -146,7 +146,7 @@ def main(stage,terrain,audit,contact,out):
  finally:cdt.close()
  require(len(rows)==17 and len({source.key(r) for r in rows})==17,'atlas coverage')
  rows.sort(key=lambda r:-r['sourceDoubleMinimumGapM'])
- report={'version':'V9.25-I-D','sourceRunId':51105397461,'terrainRunId':51111069513,'sourceAuditRunId':51127765867,'candidateCount':len(rows),'above25cm':sum(x['sourceDoubleMinimumGapM']>.25 for x in rows),'sourceGeometryChanged':False,'releaseAllowed':False,'visualization':'Orthographic 3D and exact 2D intersections at minimum clearance; isolated source object, native terrain only, no physical support determination.','rows':rows}
+ report={'version':'V9.25-I-D','sourceRunId':51105397461,'terrainRunId':51111069513,'sourceAuditRunId':51127765867,'candidateCount':len(rows),'above25cm':sum(int(x['sourceDoubleMinimumGapM']>.25) for x in rows),'sourceGeometryChanged':False,'releaseAllowed':False,'visualization':'Orthographic 3D and exact 2D intersections at minimum clearance; isolated source object, native terrain only, no physical support determination.','rows':rows}
  (out/'atlas.json').write_text(json.dumps(report,indent=2)+'\n')
  cards=''.join(f'<article><h2>{html.escape(r["tile"])} · FID {r["fid"]} – {r["sourceDoubleMinimumGapM"]:.3f} m</h2><a href="{r["image"]}"><img src="{r["image"]}" alt="3D und Schnitte FID {r["fid"]}" loading="lazy"></a></article>' for r in rows)
  (out/'index.html').write_text('<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZUG3D V9.25-I-D Prüfatlas</title><style>body{font:16px system-ui;background:#eff1ec;color:#17271d;margin:16px auto;max-width:1100px;padding:0 12px}article{background:white;padding:12px;margin:14px 0;border-radius:12px}img{max-width:100%;height:auto}h2{font-size:1.15rem}</style><h1>V9.25-I-D · Prüfatlas</h1><p>17 Originalobjekte und natives 2-m-Gelände. Keine Geometrieänderung. Diagnose, kein Release.</p>'+cards+'</html>')

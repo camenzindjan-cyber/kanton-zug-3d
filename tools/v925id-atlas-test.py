@@ -1,4 +1,4 @@
-import importlib.util,unittest,tempfile
+import importlib.util,unittest,tempfile,json
 from pathlib import Path
 import numpy as np
 s=importlib.util.spec_from_file_location('atlas',Path(__file__).with_name('v925id-atlas.py'));a=importlib.util.module_from_spec(s);s.loader.exec_module(a)
@@ -11,6 +11,8 @@ class Test(unittest.TestCase):
  def test_exact_separation(self):
   pts,t,s=self.fixture();lo,hi,w,checked,err,hits=a.check_gap(s,t)
   self.assertAlmostEqual(lo,2);self.assertAlmostEqual(hi,2);self.assertEqual(checked,1);self.assertLess(err,1e-8);self.assertGreater(hits,0)
+ def test_json_numeric_summary(self):
+  _,t,s=self.fixture();lo,hi,w,n,err,hits=a.check_gap(s,t);values={"above25cm":sum(int(x>.25) for x in [lo]),"min":lo,"max":hi,"error":err,"hits":hits,"witness":w.tolist()};self.assertEqual(json.loads(json.dumps(values))["above25cm"],1)
  def test_vertical_wall(self):
   _,t,_=self.fixture();s=np.array([[[1,1,2],[1,1,4],[1,1.5,3]]]);lo,hi,*_=a.check_gap(s,t);self.assertAlmostEqual(lo,1);self.assertAlmostEqual(hi,3)
  def test_no_overlap(self):
