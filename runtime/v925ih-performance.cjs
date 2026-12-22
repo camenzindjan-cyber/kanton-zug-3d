@@ -42,6 +42,8 @@ const report={version:'V9.25-I-H',scope:'Actual canton terrain and full visual b
    h.render();return {failed,preserved,next,restore,valid:h.near.validPose()};
   });
   assert.equal(r.transition.failed.status,'error');assert.ok(r.transition.preserved);assert.equal(r.transition.next.status,'committed',JSON.stringify(r.transition.next));assert.ok(['committed','unchanged'].includes(r.transition.restore.building.status)&&r.transition.valid);
+  r.quality=await page.evaluate(async()=>{const h=window.zug3dIG;h.controls.dispatchEvent({type:'change'});const moving=h.quality;await new Promise(r=>setTimeout(r,400));return {moving,idle:h.quality}});
+  assert.ok(r.quality.moving.interactive&&r.quality.moving.ratio<=1&&!r.quality.idle.interactive&&r.quality.idle.ratio===r.quality.idle.nativeRatio);
   r.performance=await page.evaluate(async()=>{const h=window.zug3dIG;
    const measure=async()=>{const times=[];let last=performance.now();for(let i=0;i<60;i++){await new Promise(requestAnimationFrame);h.render();const now=performance.now();times.push(now-last);last=now}const sorted=[...times].sort((a,b)=>a-b);return {frames:times.length,meanMs:times.reduce((a,b)=>a+b,0)/times.length,p95Ms:sorted[Math.ceil(sorted.length*.95)-1],calls:h.stats.calls,triangles:h.stats.triangles}};
    const initial=await measure(),p=h.controls.target.clone(),originalDistance=h.camera.position.distanceTo(h.controls.target);h.setView(p.x,p.z,12000);const overviewDistance=h.camera.position.distanceTo(h.controls.target),overview=await measure();
