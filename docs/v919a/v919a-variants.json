@@ -1,0 +1,510 @@
+{
+  "candidateSHA256": "0deb565cec2524b5849d43399f8f7fb5ab622ca148c303bdbd52dd47c6e4ba52",
+  "variants": [
+    {
+      "fid": 1135,
+      "before": {
+        "id": "1135",
+        "triangles": 40,
+        "vertices": 21,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "degenerate": 2,
+        "duplicate": 0,
+        "nonfinite": 0,
+        "components": 1,
+        "vertexLinkFailures": 0,
+        "zeroVolumeComponents": 0,
+        "intersectionPairs": 0,
+        "screenedPairs": 50,
+        "sharedPairsSkipped": 209,
+        "closedSections": 3,
+        "classification": "SAMPLED_SECTION_CANDIDATE",
+        "sections": [
+          {
+            "ratio": 0.173,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 14,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.431,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 14,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.719,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 15,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          }
+        ],
+        "volume": -1280.645398
+      },
+      "after": {
+        "id": "1135",
+        "triangles": 38,
+        "vertices": 21,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "degenerate": 0,
+        "duplicate": 0,
+        "nonfinite": 0,
+        "components": 1,
+        "vertexLinkFailures": 0,
+        "zeroVolumeComponents": 0,
+        "intersectionPairs": 0,
+        "screenedPairs": 50,
+        "sharedPairsSkipped": 209,
+        "closedSections": 3,
+        "classification": "CLOSED_TOPOLOGY_CANDIDATE",
+        "sections": [
+          {
+            "ratio": 0.173,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 14,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.431,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 14,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.719,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 15,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          }
+        ],
+        "volume": -1280.645398
+      }
+    },
+    {
+      "fid": 1179,
+      "before": {
+        "id": "1179",
+        "triangles": 84,
+        "vertices": 40,
+        "boundary": 3,
+        "nonmanifold": 0,
+        "winding": 0,
+        "degenerate": 9,
+        "duplicate": 0,
+        "nonfinite": 0,
+        "components": 1,
+        "vertexLinkFailures": 3,
+        "zeroVolumeComponents": 0,
+        "intersectionPairs": 1,
+        "screenedPairs": 151,
+        "sharedPairsSkipped": 476,
+        "closedSections": 0,
+        "classification": "SURFACE_ONLY",
+        "sections": [
+          {
+            "ratio": 0.173,
+            "state": "OPEN_OR_AMBIGUOUS",
+            "segments": 40,
+            "irregular": 2,
+            "duplicateSegments": 0,
+            "crossing": 1,
+            "loops": 2
+          },
+          {
+            "ratio": 0.431,
+            "state": "OPEN_OR_AMBIGUOUS",
+            "segments": 36,
+            "irregular": 2,
+            "duplicateSegments": 0,
+            "crossing": 1,
+            "loops": 1
+          },
+          {
+            "ratio": 0.719,
+            "state": "OPEN_OR_AMBIGUOUS",
+            "segments": 38,
+            "irregular": 2,
+            "duplicateSegments": 0,
+            "crossing": 1,
+            "loops": 1
+          }
+        ],
+        "volume": -9611.450613
+      },
+      "after": {
+        "id": "1179",
+        "triangles": 76,
+        "vertices": 40,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "degenerate": 0,
+        "duplicate": 0,
+        "nonfinite": 0,
+        "components": 1,
+        "vertexLinkFailures": 0,
+        "zeroVolumeComponents": 0,
+        "intersectionPairs": 0,
+        "screenedPairs": 150,
+        "sharedPairsSkipped": 485,
+        "closedSections": 3,
+        "classification": "CLOSED_TOPOLOGY_CANDIDATE",
+        "sections": [
+          {
+            "ratio": 0.173,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 40,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 2
+          },
+          {
+            "ratio": 0.431,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 37,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.719,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 39,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          }
+        ],
+        "volume": -9611.450613
+      }
+    },
+    {
+      "fid": 1519,
+      "before": {
+        "id": "1519",
+        "triangles": 84,
+        "vertices": 40,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "degenerate": 8,
+        "duplicate": 4,
+        "nonfinite": 0,
+        "components": 1,
+        "vertexLinkFailures": 0,
+        "zeroVolumeComponents": 0,
+        "intersectionPairs": 0,
+        "screenedPairs": 128,
+        "sharedPairsSkipped": 474,
+        "closedSections": 3,
+        "classification": "SAMPLED_SECTION_CANDIDATE",
+        "sections": [
+          {
+            "ratio": 0.173,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 28,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.431,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 36,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.719,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 35,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          }
+        ],
+        "volume": -2357.424069
+      },
+      "after": {
+        "id": "1519",
+        "triangles": 76,
+        "vertices": 40,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "degenerate": 0,
+        "duplicate": 0,
+        "nonfinite": 0,
+        "components": 1,
+        "vertexLinkFailures": 0,
+        "zeroVolumeComponents": 0,
+        "intersectionPairs": 0,
+        "screenedPairs": 128,
+        "sharedPairsSkipped": 474,
+        "closedSections": 3,
+        "classification": "CLOSED_TOPOLOGY_CANDIDATE",
+        "sections": [
+          {
+            "ratio": 0.173,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 28,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.431,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 36,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.719,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 35,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          }
+        ],
+        "volume": -2357.424069
+      }
+    },
+    {
+      "fid": 1830,
+      "before": {
+        "id": "1830",
+        "triangles": 350,
+        "vertices": 177,
+        "boundary": 3,
+        "nonmanifold": 0,
+        "winding": 0,
+        "degenerate": 1,
+        "duplicate": 0,
+        "nonfinite": 0,
+        "components": 1,
+        "vertexLinkFailures": 3,
+        "zeroVolumeComponents": 0,
+        "intersectionPairs": 1,
+        "screenedPairs": 793,
+        "sharedPairsSkipped": 2250,
+        "closedSections": 0,
+        "classification": "SURFACE_ONLY",
+        "sections": [
+          {
+            "ratio": 0.173,
+            "state": "OPEN_OR_AMBIGUOUS",
+            "segments": 75,
+            "irregular": 2,
+            "duplicateSegments": 0,
+            "crossing": 1,
+            "loops": 1
+          },
+          {
+            "ratio": 0.431,
+            "state": "OPEN_OR_AMBIGUOUS",
+            "segments": 76,
+            "irregular": 2,
+            "duplicateSegments": 0,
+            "crossing": 1,
+            "loops": 1
+          },
+          {
+            "ratio": 0.719,
+            "state": "OPEN_OR_AMBIGUOUS",
+            "segments": 71,
+            "irregular": 2,
+            "duplicateSegments": 0,
+            "crossing": 1,
+            "loops": 1
+          }
+        ],
+        "volume": -6411.593762
+      },
+      "after": {
+        "id": "1830",
+        "triangles": 350,
+        "vertices": 177,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "degenerate": 0,
+        "duplicate": 0,
+        "nonfinite": 0,
+        "components": 1,
+        "vertexLinkFailures": 0,
+        "zeroVolumeComponents": 0,
+        "intersectionPairs": 0,
+        "screenedPairs": 795,
+        "sharedPairsSkipped": 2260,
+        "closedSections": 3,
+        "classification": "CLOSED_TOPOLOGY_CANDIDATE",
+        "sections": [
+          {
+            "ratio": 0.173,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 75,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.431,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 76,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.719,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 71,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          }
+        ],
+        "volume": -6411.593762
+      }
+    },
+    {
+      "fid": 3135,
+      "before": {
+        "id": "3135",
+        "triangles": 91,
+        "vertices": 47,
+        "boundary": 0,
+        "nonmanifold": 3,
+        "winding": 0,
+        "degenerate": 0,
+        "duplicate": 1,
+        "nonfinite": 0,
+        "components": 1,
+        "vertexLinkFailures": 3,
+        "zeroVolumeComponents": 0,
+        "intersectionPairs": 0,
+        "screenedPairs": 145,
+        "sharedPairsSkipped": 596,
+        "closedSections": 3,
+        "classification": "SAMPLED_SECTION_CANDIDATE",
+        "sections": [
+          {
+            "ratio": 0.173,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 39,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.431,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 37,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.719,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 38,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          }
+        ],
+        "volume": -3443.36407
+      },
+      "after": {
+        "id": "3135",
+        "triangles": 90,
+        "vertices": 47,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "winding": 0,
+        "degenerate": 0,
+        "duplicate": 0,
+        "nonfinite": 0,
+        "components": 1,
+        "vertexLinkFailures": 0,
+        "zeroVolumeComponents": 0,
+        "intersectionPairs": 0,
+        "screenedPairs": 143,
+        "sharedPairsSkipped": 582,
+        "closedSections": 3,
+        "classification": "CLOSED_TOPOLOGY_CANDIDATE",
+        "sections": [
+          {
+            "ratio": 0.173,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 39,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.431,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 37,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          },
+          {
+            "ratio": 0.719,
+            "state": "LOOPS_CANDIDATE",
+            "segments": 38,
+            "irregular": 0,
+            "duplicateSegments": 0,
+            "crossing": 0,
+            "loops": 1
+          }
+        ],
+        "volume": -3443.362867
+      }
+    }
+  ]
+}

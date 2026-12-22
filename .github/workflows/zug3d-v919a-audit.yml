@@ -1,0 +1,60 @@
+name: ZUG3D V9.19-A Collision Audit (not a release)
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths: ['tools/v919a-audit.mjs', 'tools/test-v919a-path-audit.mjs', 'docs/v919a/**', '.github/workflows/zug3d-v919a-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct unchanged V9.18 baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/17456525396/zip" -o base.zip
+          python tools/v9-rebuild-mobile.py base.zip mobile-extracted
+          python tools/rebuild-v98-diagnosis.py mobile-extracted
+          python tools/optimize-v981.py mobile-extracted
+          node tools/test-v981-reuse.mjs mobile-extracted
+          python tools/build-v99-profile.py mobile-extracted
+          python tools/build-v910.py mobile-extracted
+          python tools/build-v9101.py mobile-extracted
+          python tools/build-v9102.py mobile-extracted
+          python tools/build-v911.py mobile-extracted
+          python tools/build-v912.py mobile-extracted
+          python tools/build-v913.py mobile-extracted
+          python tools/build-v914.py mobile-extracted
+          python tools/build-v915.py mobile-extracted
+          python tools/build-v916.py mobile-extracted
+          python tools/build-v9161.py mobile-extracted
+          python tools/build-v9162.py mobile-extracted
+          python tools/build-v917.py mobile-extracted
+          python tools/build-v918.py mobile-extracted
+      - name: Full FID audit and baseline regressions
+        run: |
+          set -euo pipefail
+          mkdir -p audit-results
+          node tools/v919a-audit.mjs mobile-extracted audit-results
+          node tools/test-v919a-path-audit.mjs mobile-extracted audit-results
+          node tools/test-v917-collision.mjs mobile-extracted | tee audit-results/collision.log
+          node tools/test-v918-terrain-move.mjs mobile-extracted | tee audit-results/terrain.log
+          node tools/test-v9162-gesture.mjs mobile-extracted | tee audit-results/gestures.log
+          cmp docs/v919a/v919a-summary.json audit-results/v919a-summary.json
+          cmp docs/v919a/v919a-fid-audit.csv audit-results/v919a-fid-audit.csv
+          cmp docs/v919a/v919a-variants.json audit-results/v919a-variants.json
+          (cd audit-results && sha256sum -c ../docs/v919a/report-hashes.sha256)
+          echo 'Audit reproducible; release gate remains BLOCKED (known baseline failures).'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v919a-collision-audit-NOT-A-RELEASE
+          path: audit-results/
+          if-no-files-found: error

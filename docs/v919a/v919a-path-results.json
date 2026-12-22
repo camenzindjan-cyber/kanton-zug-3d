@@ -1,0 +1,95 @@
+{
+  "baseline": "V9.18",
+  "releaseGate": "BLOCKED",
+  "results": [
+    {
+      "name": "near-pan",
+      "before": [
+        0,
+        10.806046117362797,
+        16.829416185267387
+      ],
+      "after": [
+        0,
+        10.806046117362797,
+        7.709593935369821
+      ],
+      "plane": 12,
+      "axis": "z",
+      "collisionQueries": 0,
+      "result": "KNOWN_FAILURE_REPRODUCED"
+    },
+    {
+      "name": "near-zoom",
+      "before": [
+        0,
+        10.806046117362797,
+        16.829416185267387
+      ],
+      "after": [
+        0,
+        4.190083994855051,
+        9.079819927494409
+      ],
+      "plane": 12,
+      "axis": "z",
+      "collisionQueries": 0,
+      "result": "KNOWN_FAILURE_REPRODUCED"
+    },
+    {
+      "name": "near-rotate",
+      "before": [
+        8.068451919016084,
+        10.806046117362797,
+        14.769202170986237
+      ],
+      "after": [
+        -8.068455525895967,
+        10.806046117362797,
+        14.769202170986238
+      ],
+      "plane": 0,
+      "axis": "x",
+      "collisionQueries": 0,
+      "result": "KNOWN_FAILURE_REPRODUCED"
+    },
+    {
+      "name": "near-tilt",
+      "before": [
+        0,
+        10.806046117362797,
+        16.829416185267387
+      ],
+      "after": [
+        0,
+        3.39934276034731,
+        19.708991069082504
+      ],
+      "plane": 7,
+      "axis": "y",
+      "collisionQueries": 0,
+      "result": "KNOWN_FAILURE_REPRODUCED"
+    },
+    {
+      "name": "ground-open-section-interior-disagreement",
+      "entry": {
+        "x": 1.6653345369377348e-15,
+        "z": 0
+      },
+      "inside": {
+        "x": 1.6653345369377348e-15,
+        "z": 1.0000000000000002
+      },
+      "result": "KNOWN_FAILURE_REPRODUCED",
+      "note": "synthetic open shell; not proof of a real building or that an opening should be closed"
+    },
+    {
+      "name": "ground-wall-positive-control",
+      "end": {
+        "x": -0.35294117647058787,
+        "z": 0
+      },
+      "result": "PASS"
+    }
+  ]
+}

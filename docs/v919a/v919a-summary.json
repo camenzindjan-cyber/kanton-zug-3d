@@ -1,0 +1,49 @@
+{
+  "version": "V9.19-A",
+  "scope": "Original rendered data; no geometry changes; numerical candidate classification only, no certified volumes",
+  "buildings": 3459,
+  "triangles": 271570,
+  "sourceSha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+  "positionsSha256": "28f00b75f52dd5d1483b0154273a245963f71f8f39c25b112db88419a5312d9b",
+  "indexSha256": "bb8ac9995c1d273de907a77557e6f7d8dda738dc4c89642d2515f89000b9230b",
+  "classes": {
+    "CLOSED_TOPOLOGY_CANDIDATE": 3449,
+    "SAMPLED_SECTION_CANDIDATE": 7,
+    "SURFACE_ONLY": 3
+  },
+  "totals": {
+    "boundary": 6,
+    "nonmanifold": 14,
+    "winding": 11,
+    "degenerate": 20,
+    "duplicate": 12,
+    "nonfinite": 0,
+    "components": 3459,
+    "vertexLinkFailures": 21,
+    "zeroVolumeComponents": 0,
+    "intersectionPairs": 3,
+    "screenedPairs": 446261,
+    "sharedPairsSkipped": 1714514,
+    "closedSections": 10370
+  },
+  "affected": {
+    "boundary": 2,
+    "nonmanifold": 5,
+    "winding": 4,
+    "degenerate": 4,
+    "duplicate": 6,
+    "nonfinite": 0,
+    "vertexLinkFailures": 7,
+    "zeroVolumeComponents": 0,
+    "intersectionPairs": 3
+  },
+  "limitations": [
+    "exact Float32 vertex identity; no welding",
+    "nonadjacent triangle intersection numerical screen; shared-vertex pairs excluded; near-coplanar uncertainty",
+    "three relative-height section samples, not continuous or at verified terrain body heights",
+    "no cross-FID intersection audit",
+    "candidate classes do not authorize volume collision or interior access"
+  ],
+  "variantCount": 5,
+  "auditFixtureChecks": 5
+}
