@@ -1,0 +1,18 @@
+test_approved_boundary_asset (__main__.Tests.test_approved_boundary_asset) ... ok
+test_boundary_identity (__main__.Tests.test_boundary_identity) ... ok
+test_cross (__main__.Tests.test_cross) ... ok
+test_degenerate (__main__.Tests.test_degenerate) ... ok
+test_hole (__main__.Tests.test_hole) ... ok
+test_inside (__main__.Tests.test_inside) ... ok
+test_outside (__main__.Tests.test_outside) ... ok
+test_support_and_no_selection (__main__.Tests.test_support_and_no_selection) ... Warning 1: OGR_G_Area() called against non-surface geometry type.
+Warning 1: OGR_G_Area() called against non-surface geometry type.
+Warning 1: OGR_G_Area() called against non-surface geometry type.
+Warning 1: OGR_G_Area() called against non-surface geometry type.
+ok
+test_touch (__main__.Tests.test_touch) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.029s
+
+OK

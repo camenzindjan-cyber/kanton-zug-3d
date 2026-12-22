@@ -1,0 +1,40 @@
+name: ZUG3D V9.24-A Administrative Scope
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - 'tools/v924a-scope.py'
+      - 'tools/v924a-scope-test.py'
+      - '.github/workflows/zug3d-v924a-scope.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install GDAL
+        run: sudo apt-get update && sudo apt-get install -y python3-gdal
+      - name: Regression tests
+        run: /usr/bin/python3 tools/v924a-scope-test.py
+      - name: Retrieve validated original package
+        uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v923b-originals
+          run-id: 51029218831
+          github-token: ${{ github.token }}
+          path: input/v923b
+      - name: Approved administrative boundary and non-mutating scope plan
+        run: /usr/bin/python3 tools/v924a-scope.py input/v923b artifacts/v924a
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zug3d-v924a-scope
+          path: artifacts/v924a/
+          if-no-files-found: error
+          retention-days: 30
