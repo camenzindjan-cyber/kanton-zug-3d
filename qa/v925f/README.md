@@ -1,0 +1,8 @@
+# V9.25-F – Native Terrain-Mesh
+2026-12-22, work/zug3d-v9. V9.25-D Run 51111069513, E Adapter unverändert.
+- Tile-Mesh aus nativen Pixelzentren. Detail 500x500, Übersicht 51x51 (letzte Achsenstrecke 18m). Original Float32-Höhen bitgleich in Positionspuffer; lokale X/Z, Translation mit gemeinsamem V9.21-C-Ursprung. LOD ist reine Renderableitung, keine Originaldatenänderung.
+- Echte 2m-Zwischenstreifen per monotonic zipper, alle 4 LOD-Kombinationen; vierfach belegte Ecklücken mit zwei Dreiecken, keine Extrapolation bei fehlenden Kacheln. Kein Kantonsgrenz-Clipping; keine künstlichen Skirts/Sockel.
+- Aufwärts orientierte Indizes, flächengewichtete Normalen; über identische Randpositionen normalisiert, keine Messwertänderung. Bei LOD-Wechsel Region als zusammenhängenden Snapshot aus Mesh und Sampler neu bilden; dynamischer Austausch noch nicht integriert. 
+- Höhenabfrage über tatsächlich erzeugte Dreiecke, baryzentrische Interpolation mit ursprünglicher Höhe minus gemeinsamem Vertikalursprung. Kein Fallback auf unbekanntes Gelände. CPU-Übereinstimmung geprüft, GPU-Rundungs- und visuelle Prüfung offen.
+- Vollkanton-Audit: jede native Kachel einzeln (kein gleichzeitiger Voll-Detail-Render), alle Original-Hashes, alle Vertices und regelmäßige Zelltriangulation, Normalen, ausgewählte Samplerpunkte pro Patch; alle realen Naht-/Eckvarianten; vollständige Übersicht und ein gemischtes 2x2-Gebiet mit gemeinsam berechneten Normalen. 
+- Lokale synthetische Regression: terrain-mesh-tests.log. GitHub Vollprüfung separat. Keine iPhone-/Browser-/FPS-/RAM-Prüfung, keine Veröffentlichung, Kamera/Kollision unverändert. Bodenkontakt an Gebäuden erst bei kombinierter Runtime prüfen.

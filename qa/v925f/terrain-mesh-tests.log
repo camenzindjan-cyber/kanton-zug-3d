@@ -1,0 +1,17 @@
+✔ native detail mesh preserves all height bits and topology (144.009609ms)
+✔ overview last 18m interval and centre samples (2.304162ms)
+✔ all four LOD seams in both directions positive exact area (140.330571ms)
+✔ missing neighbours are not fabricated; full corner area only for 4 tiles (10.235298ms)
+✔ mixed region height agrees with triangle centroid on tiles, seams, corner (66.478228ms)
+✔ shared normal bits match, all normals upward unit (93.822272ms)
+✔ no data outside active mesh or missing tile (0.84771ms)
+✔ reject mismatched shared heights, nonadjacent seams, corrupted native values (1.830092ms)
+✔ corners keep native measurements bit exact (0.929714ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 557.089789

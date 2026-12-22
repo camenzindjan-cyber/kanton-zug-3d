@@ -1,0 +1,39 @@
+name: ZUG3D V9.25-F Native Terrain Mesh
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - '.github/workflows/zug3d-v925f-terrain.yml'
+      - 'runtime/v925f-*.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  terrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Terrain geometry and sampler regression
+        run: node --test runtime/v925f-terrain-test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925d-terrain-pack
+          run-id: 51111069513
+          github-token: ${{ github.token }}
+          path: input/v925d
+      - name: Audit full canton data and mixed LOD mesh
+        run: node runtime/v925f-terrain-audit.mjs input/v925d artifacts/v925f
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: zug3d-v925f-terrain-report
+          path: artifacts/v925f/
+          if-no-files-found: error
+          retention-days: 30
