@@ -1,0 +1,10 @@
+[
+  [
+    "V9.19-B",
+    "V9.19-B.1"
+  ],
+  [
+    "panel.append(activeText);\n",
+    "panel.append(activeText);\nconst poseButton=document.createElement('button'),poseText=document.createElement('p');poseButton.textContent='Kameraposition prüfen';poseButton.type='button';poseText.style.cssText='font:12px monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0';poseButton.onclick=()=>{const d=overlay.collision.inspectPose(camera.position.toArray());poseText.textContent='V9.19-B.1 | '+nearCamera.mode+' | '+d.position.map(x=>x.toFixed(2)).join(', ')+'\\nNächste FID: '+(d.nearest?.fid??'keine')+' | Abstand: '+(d.nearest?.distance.toFixed(2)??'–')+' m\\nGeschlossener Schnitt: '+(d.closedSection?'innen':'nicht bestätigt')+' | letzter Kontakt: '+(d.lastSweepFID??'–');};panel.append(poseButton,poseText);\n\n"
+  ]
+]
