@@ -1,0 +1,102 @@
+{
+  "environment": "v24.24.0",
+  "scope": "Paired Node timing; warm caches; native 2m terrain and real FIDs; not iPhone FPS",
+  "exactComparisons": 10484,
+  "timings": {
+    "walk": {
+      "baseline": {
+        "count": 720,
+        "p50": 0.14258200000017496,
+        "p95": 10.6359309999998,
+        "total": 1426.445601999999
+      },
+      "candidate": {
+        "count": 720,
+        "p50": 0.0845560000000205,
+        "p95": 0.9925419999999576,
+        "total": 171.49789099999805
+      }
+    },
+    "wall": {
+      "baseline": {
+        "count": 320,
+        "p50": 1.0319930000000568,
+        "p95": 1.5640720000001238,
+        "total": 360.8526340000035
+      },
+      "candidate": {
+        "count": 320,
+        "p50": 0.10552700000016557,
+        "p95": 0.25289500000008047,
+        "total": 40.40876300000036
+      }
+    },
+    "near": {
+      "baseline": {
+        "count": 2880,
+        "p50": 0.0031650000000809086,
+        "p95": 0.010755999999673804,
+        "total": 22.47519800000009
+      },
+      "candidate": {
+        "count": 2880,
+        "p50": 0.0030150000002322486,
+        "p95": 0.010596000000077765,
+        "total": 21.78513500000372
+      }
+    },
+    "stationary": {
+      "baseline": {
+        "count": 2880,
+        "p50": 0.003163999999742373,
+        "p95": 0.10824000000002343,
+        "total": 84.5949880000012
+      },
+      "candidate": {
+        "count": 2880,
+        "p50": 0.0027039999999942665,
+        "p95": 0.03971899999987727,
+        "total": 68.38758900001494
+      }
+    },
+    "classification": {
+      "baseline": {
+        "count": 1920,
+        "p50": 0.006088999999974476,
+        "p95": 0.5314389999998639,
+        "total": 204.56079199999704
+      },
+      "candidate": {
+        "count": 1920,
+        "p50": 0.005317999999988388,
+        "p95": 0.33702000000039334,
+        "total": 161.5148730000028
+      }
+    }
+  },
+  "baselineStats": {
+    "indexed": 3459,
+    "cells": 6591,
+    "queries": 43356,
+    "blocks": 7326,
+    "terrainBlocks": 816,
+    "sweeps": 41736,
+    "sweepBlocks": 7794,
+    "lastSweepFID": "3442",
+    "volumeBlocks": 168
+  },
+  "candidateStats": {
+    "indexed": 3459,
+    "cells": 6591,
+    "queries": 43356,
+    "blocks": 7326,
+    "terrainBlocks": 816,
+    "sweeps": 41736,
+    "sweepBlocks": 7794,
+    "lastSweepFID": "3442",
+    "volumeBlocks": 168,
+    "sectionScans": 35724,
+    "topologyChecks": 648,
+    "stationarySweeps": 3456
+  }
+}
