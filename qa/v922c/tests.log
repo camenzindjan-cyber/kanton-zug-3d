@@ -1,0 +1,28 @@
+test_01_trusted_integrity (__main__.GateTests.test_01_trusted_integrity) ... ok
+test_02_all_review (__main__.GateTests.test_02_all_review) ... ok
+test_03_preserve (__main__.GateTests.test_03_preserve) ... ok
+test_04_clarify (__main__.GateTests.test_04_clarify) ... ok
+test_05_geometry_actions_blocked (__main__.GateTests.test_05_geometry_actions_blocked) ... ok
+test_06_unknown_fid (__main__.GateTests.test_06_unknown_fid) ... ok
+test_07_wrong_wkb (__main__.GateTests.test_07_wrong_wkb) ... ok
+test_08_wrong_terrain (__main__.GateTests.test_08_wrong_terrain) ... ok
+test_09_wrong_archive (__main__.GateTests.test_09_wrong_archive) ... ok
+test_10_wrong_crs (__main__.GateTests.test_10_wrong_crs) ... ok
+test_11_stale_revision (__main__.GateTests.test_11_stale_revision) ... ok
+test_12_forged_approval (__main__.GateTests.test_12_forged_approval) ... ok
+test_13_wrong_key (__main__.GateTests.test_13_wrong_key) ... ok
+test_14_duplicate (__main__.GateTests.test_14_duplicate) ... ok
+test_15_batch_atomic (__main__.GateTests.test_15_batch_atomic) ... ok
+test_16_tampered_registry (__main__.GateTests.test_16_tampered_registry) ... ok
+test_17_no_self_authorization (__main__.GateTests.test_17_no_self_authorization) ... ok
+test_18_malformed (__main__.GateTests.test_18_malformed) ... ok
+test_19_missing_evidence (__main__.GateTests.test_19_missing_evidence) ... ok
+test_20_bad_expected_digest (__main__.GateTests.test_20_bad_expected_digest) ... ok
+test_21_no_input_mutation (__main__.GateTests.test_21_no_input_mutation) ... ok
+test_22_expected_counts (__main__.GateTests.test_22_expected_counts) ... ok
+test_23_all_geometry_blocked (__main__.GateTests.test_23_all_geometry_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.029s
+
+OK

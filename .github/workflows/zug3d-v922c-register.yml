@@ -1,0 +1,19 @@
+name: ZUG3D V9.22-C Repair Register
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - 'tools/v922c-*'
+      - 'qa/v922c/**'
+      - '.github/workflows/zug3d-v922c-register.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify review-only register and deny geometry changes
+        run: python3 tools/v922c-register-test.py qa/v922c
