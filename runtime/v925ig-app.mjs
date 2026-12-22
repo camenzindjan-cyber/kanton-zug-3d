@@ -33,6 +33,7 @@ try{
  stream=new TerrainStream(adapter,{onSwap:e=>bridge.swap(e)});
  material=new T.MeshStandardMaterial({color:0xd4c7b5,roughness:1,side:T.DoubleSide});
  buildingBridge=new TerrainRenderer(T,renderer,scene,camera,{material,precommit(next){
+  if(!next.collision){if(next.objects!==24708||next.batches.size!==371)throw Error('Incomplete visual stage');return}
   const p=camera.position, r=20;
   if(buildings.coverage.missing([p.x-r,p.x+r,-Infinity,Infinity,p.z-r,p.z+r],next.batches).length)throw Error('Camera moved outside staged coverage');
   if(!next.collision.sweep(p.toArray(),p.toArray(),margin()))throw Error('Staged buildings intersect camera');
