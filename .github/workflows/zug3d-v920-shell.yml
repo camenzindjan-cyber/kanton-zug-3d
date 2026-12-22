@@ -1,0 +1,61 @@
+name: ZUG3D V9.20-A Shell Geometry Audit
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths: ['tools/*v920*', 'qa/v920/**', '.github/workflows/zug3d-v920-shell.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct verified mobile package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/17456525396/zip" -o base.zip
+          python tools/v9-rebuild-mobile.py base.zip mobile-extracted
+          python tools/rebuild-v98-diagnosis.py mobile-extracted
+          python tools/optimize-v981.py mobile-extracted
+          node tools/test-v981-reuse.mjs mobile-extracted
+          python tools/build-v99-profile.py mobile-extracted
+          python tools/build-v910.py mobile-extracted
+          python tools/build-v9101.py mobile-extracted
+          python tools/build-v9102.py mobile-extracted
+          python tools/build-v911.py mobile-extracted
+          python tools/build-v912.py mobile-extracted
+          python tools/build-v913.py mobile-extracted
+          python tools/build-v914.py mobile-extracted
+          python tools/build-v915.py mobile-extracted
+          python tools/build-v916.py mobile-extracted
+          python tools/build-v9161.py mobile-extracted
+          python tools/build-v9162.py mobile-extracted
+          python tools/build-v917.py mobile-extracted
+          python tools/build-v918.py mobile-extracted
+          python tools/build-v919b.py mobile-extracted
+          python tools/build-v919fix1.py mobile-extracted
+          python tools/build-v919c.py mobile-extracted
+          node tools/v919a-audit.mjs mobile-extracted prior-audit
+          python tools/v920-shell-audit.py mobile-extracted v920-report --prior-csv prior-audit/v919a-fid-audit.csv
+          cp qa/v920/README.md v920-report/README.md
+          python tools/v920-report.py v920-report
+          cmp qa/v920/shell-audit.json v920-report/shell-audit.json
+          echo '409d5c45fdbd1d318805f3587def75e2429d1716a01f635560ece75a3bfd3a82  v920-report/fid-audit.csv' | sha256sum -c -
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          root=Path('mobile-extracted')
+          actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
+          assert actual==json.loads(Path('tools/v919c-manifest.json').read_text())
+          print('All 121 runtime files unchanged')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v920-a-shell-audit
+          path: v920-report/
+          if-no-files-found: error
