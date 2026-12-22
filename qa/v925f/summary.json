@@ -1,0 +1,34 @@
+{
+  "version": "V9.25-F",
+  "tiles": 289,
+  "detailVertices": 72250000,
+  "detailTriangles": 143922578,
+  "coarseVertices": 751689,
+  "coarseTriangles": 1445000,
+  "seams": 532,
+  "seamVariants": 2128,
+  "seamTriangles": 1168272,
+  "corners": 244,
+  "cornerVariants": 3904,
+  "normalVertices": 75504172,
+  "samplerChecks": 75463,
+  "maxSamplerErrorM": 6.821210263296962e-12,
+  "maxNormalLengthError": 4.9890693687437704e-8,
+  "coarseRegion": {
+    "patches": 1065,
+    "sharedVertices": 53264
+  },
+  "mixedRegion": {
+    "patches": 9,
+    "sharedVertices": 2200
+  },
+  "sourceHeightBitsPreserved": true,
+  "geometryChanged": false,
+  "browserTested": false,
+  "releaseAllowed": false,
+  "verificationRunId": 51116111377,
+  "verificationJobId": 157849045705,
+  "conclusion": "success",
+  "notes": "Node 22 CI, detail tiles tested individually. Normal count includes multiple LOD/region variants. No GPU/browser measurement; no building ground-contact certification. Original data and V9.21-C runtime unchanged.",
+  "next": "V9.25-G bounded terrain streaming/controller: coarse startup, local detail request prioritization, atomic mesh+sampler LOD swap, patch reuse, CPU/GPU budget and disposal, avoid 1065 individual render submissions. Then integrate full-canton buildings and collision and run browser/itch gates."
+}
