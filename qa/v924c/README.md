@@ -1,0 +1,2 @@
+# V9.24-C — Zusätzliche Gebäudequellen (gleiche freigegebene Edition)
+Vier Katalogkandidaten aus grünem V9.24-A, Quelle swissBUILDINGS3D 3.0 Beta 2025: 1111-31, 1111-34, 1132-14, 1132-32. Vollständige Roharchive, unveränderte native WKB, unabhängiger Re-Read, SHA256, FID, LV95, konservative Verwaltungsgrenz-BBox-Zuordnung. Keine Beschneidung, keine weitere Quelle, kein neues Datenjahr. 4 lokale Regressionstests bestanden; GitHub-Liveprüfung separat. Katalogmetadaten beweisen keine vollständige Gebäudeabdeckung.

@@ -1,0 +1,36 @@
+{
+  "version": "V9.24-A",
+  "boundaryAsset": "https://data.geo.admin.ch/ch.swisstopo.swissboundaries3d/swissboundaries3d_2026-01/swissboundaries3d_2026-01_2056_5728.gdb.zip",
+  "boundarySha256": "e51cb809ba27844de9984e324490adfee26f986da34fa994156b5d3b44c6cf40",
+  "boundaryAreaKm2": 238.7326331330901,
+  "boundaryBoundsEN": [
+    2672418.846000001,
+    2695750.153999999,
+    1215060.6609999985,
+    1233505.8790000007
+  ],
+  "sourceBoundaryFeatures": 1,
+  "buildingScope": {
+    "inside_bbox": 24669,
+    "outside_bbox": 8458,
+    "boundary_review": 11
+  },
+  "catalogue2025Items": 39,
+  "newBuildingCandidates": [
+    "1111-31",
+    "1111-34",
+    "1132-14",
+    "1132-32"
+  ],
+  "terrainScopeTiles": 289,
+  "terrainCantonTiles": 289,
+  "terrainSupportOnlyTiles": 0,
+  "terrainMissing2026": [],
+  "catalogueFootprintsOnly": true,
+  "geometryChanged": false,
+  "boundaryApprovedForScopeOnly": true,
+  "coverageCertified": false,
+  "releaseAllowed": false,
+  "validationRunId": 51033568562,
+  "artifactId": 17536970655
+}
