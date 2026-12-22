@@ -1,0 +1,47 @@
+name: ZUG3D V9.25-I-A Building Streaming and Contact
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - '.github/workflows/zug3d-v925i-buildings.yml'
+      - 'runtime/v925i-*.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  building-stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Building streaming and collision regression
+        run: |
+          echo "944aca4e37f0b8a84b798173ad6ef438e7cd729677931ebf495199b90993e2dc  runtime/v925i-building-collision.mjs" | sha256sum -c -
+          node --test runtime/v925i-buildings-test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925c-render
+          run-id: 51110861828
+          github-token: ${{ github.token }}
+          path: input/v925c
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925d-terrain-pack
+          run-id: 51111069513
+          github-token: ${{ github.token }}
+          path: input/v925d
+      - name: Full canton indexed collider and terrain contact audit
+        run: node --max-old-space-size=4096 runtime/v925i-audit.mjs input/v925c input/v925d artifacts/v925i
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: zug3d-v925i-building-report
+          path: artifacts/v925i/
+          if-no-files-found: error
+          retention-days: 30

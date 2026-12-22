@@ -1,0 +1,16 @@
+✔ same indexed render world vertices for collider, no added vertex rounding (1.267839ms)
+✔ missing chunk fails closed, actual wall blocks sweep after loading (2.003843ms)
+✔ collision boundary coverage mandatory even if visual target elsewhere (0.59425ms)
+✔ coverage does not treat broad phase AABB as solid building (0.211797ms)
+✔ mandatory budget failure before fetching (0.400115ms)
+✔ missing guard prevents unsafe ground move and spawn (0.308412ms)
+✔ stale request, reuse, rollback on hook failure (0.582563ms)
+✔ collision entries retain unique tile and FID identities (0.142864ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.770279
