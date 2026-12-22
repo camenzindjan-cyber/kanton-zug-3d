@@ -1,0 +1,18 @@
+[
+  {
+    "fid": "994",
+    "sourceNativeMinM": -4.459917,
+    "sourceNativeMaxM": -0.088934,
+    "sourceOverviewMinM": -3.240447,
+    "sourceOverviewMaxM": 0.465103,
+    "matchesRenderClassification": true
+  },
+  {
+    "fid": "3176",
+    "sourceNativeMinM": 0.130528,
+    "sourceNativeMaxM": 4.313416,
+    "sourceOverviewMinM": 0.134736,
+    "sourceOverviewMaxM": 3.645377,
+    "matchesRenderClassification": true
+  }
+]

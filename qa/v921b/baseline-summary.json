@@ -1,0 +1,143 @@
+{
+  "version": "V9.21-B",
+  "offlineTrial": "",
+  "scope": "Original float32 triangles vs complete native 2m terrain and static overview 20m terrain with verified native fans; not interior or independent survey verification. Threshold 0.25m is a screening rule, not source accuracy.",
+  "crs": "EPSG:2056",
+  "sourceArchiveSha256": "8526e85f9cbf59442a72a0b09516422d469a2a677f26cd4d326832f031fbed29",
+  "terrainSourceSha256": "78580ab782a1bbcfe27eadf04633b0d5e5854e311e3468c5859cc0a1bed4b294",
+  "buildings": 3459,
+  "triangles": 271570,
+  "coarseSamplesVerified": 63001,
+  "centersVerified": 2500,
+  "fixtures": 6,
+  "thresholdM": 0.25,
+  "profiles": {
+    "native": {
+      "counts": {
+        "SURFACE_CROSSING": 3457,
+        "BELOW_WITHIN_25CM": 1,
+        "ABOVE_WITHIN_25CM": 1
+      },
+      "points": 12039867,
+      "patches": 3319030,
+      "strictCrossings": 347275
+    },
+    "overview": {
+      "counts": {
+        "SURFACE_CROSSING": 3458,
+        "ABOVE_WITHIN_25CM": 1
+      },
+      "points": 1691732,
+      "patches": 493345,
+      "strictCrossings": 126367
+    }
+  },
+  "lowerEnvelope": {
+    "samples": 964160,
+    "buildingsSampled": 3459,
+    "fallbackBuildings": 0,
+    "nativeAboveSamples": 1290,
+    "overviewAboveSamples": 1280,
+    "overviewOnlyAboveSamples": 10,
+    "nativeOnlyAboveSamples": 20,
+    "nativeAboveBuildings": 42,
+    "overviewOnlyAboveBuildings": 4
+  },
+  "classificationChanges": 1,
+  "exceptional": [
+    {
+      "fid": "994",
+      "native": {
+        "min": -4.459921,
+        "max": -0.088934,
+        "points": 652,
+        "patches": 176,
+        "crossings": 0,
+        "strictCrossings": 0,
+        "minPoint": [
+          1489,
+          63.622021,
+          1235.571412,
+          68.081942
+        ],
+        "maxPoint": [
+          1485.608032,
+          66.799637,
+          1230.078979,
+          66.888571
+        ],
+        "classification": "BELOW_WITHIN_25CM"
+      },
+      "overview": {
+        "min": -3.240448,
+        "max": 0.465107,
+        "points": 128,
+        "patches": 36,
+        "crossings": 12,
+        "strictCrossings": 12,
+        "minPoint": [
+          1484.089966,
+          63.621941,
+          1232.520996,
+          66.862388
+        ],
+        "maxPoint": [
+          1491.655029,
+          66.799637,
+          1233.83606,
+          66.334529
+        ],
+        "classification": "SURFACE_CROSSING"
+      }
+    },
+    {
+      "fid": "3176",
+      "native": {
+        "min": 0.130526,
+        "max": 4.313418,
+        "points": 332,
+        "patches": 90,
+        "crossings": 0,
+        "strictCrossings": 0,
+        "minPoint": [
+          -502.741462,
+          -109.025658,
+          -747.258538,
+          -109.156183
+        ],
+        "maxPoint": [
+          -501,
+          -105.686058,
+          -748.223771,
+          -109.999476
+        ],
+        "classification": "ABOVE_WITHIN_25CM"
+      },
+      "overview": {
+        "min": 0.134739,
+        "max": 3.645379,
+        "points": 88,
+        "patches": 27,
+        "crossings": 0,
+        "strictCrossings": 0,
+        "minPoint": [
+          -501.786987,
+          -109.025658,
+          -746.028015,
+          -109.160397
+        ],
+        "maxPoint": [
+          -499.545013,
+          -105.686058,
+          -749.35199,
+          -109.331437
+        ],
+        "classification": "ABOVE_WITHIN_25CM"
+      }
+    }
+  ],
+  "nativeAboveAndOverviewAbove": 0,
+  "overviewOnlyAbove": 0,
+  "nativeAbove": [],
+  "nativeBelow": []
+}

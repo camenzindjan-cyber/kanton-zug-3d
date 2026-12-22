@@ -1,0 +1,43 @@
+{
+  "buildingsNativeUnchanged": 3459,
+  "newOverviewOnlyGaps": [],
+  "removedOverviewOnlyGaps": [
+    {
+      "fid": "1524",
+      "x": -1722,
+      "y": -119.84766387939453,
+      "z": 926,
+      "nativeGap": -3.420204,
+      "overviewGap": 0.268037,
+      "cell": 42788,
+      "alreadyFan": false
+    },
+    {
+      "fid": "1524",
+      "x": -1723,
+      "y": -119.84766387939453,
+      "z": 925,
+      "nativeGap": -3.455574,
+      "overviewGap": 1.001811,
+      "cell": 42788,
+      "alreadyFan": false
+    },
+    {
+      "fid": "1524",
+      "x": -1722,
+      "y": -119.84766387939453,
+      "z": 925,
+      "nativeGap": -3.397758,
+      "overviewGap": 0.409378,
+      "cell": 42788,
+      "alreadyFan": false
+    }
+  ],
+  "changedFids": [
+    "1524",
+    "1528",
+    "1531",
+    "1536"
+  ],
+  "remainingOverviewOnlyAboveSamples": 7
+}
