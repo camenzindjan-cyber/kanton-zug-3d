@@ -1,0 +1,103 @@
+{
+  "scope": "Actual rendered triangle barycentric points, current and old sampler; overview and native/transitional LODs. No physical FPS claims.",
+  "tested": 458140,
+  "regular": 457420,
+  "irregular": 720,
+  "unchangedRegular": 457420,
+  "oldFailures": 504,
+  "newFailures": 0,
+  "maxOld": 0.8738484700521099,
+  "maxNew": 5.552660553576061e-10,
+  "boundaryFans": [
+    {
+      "id": 10749,
+      "samples": 80,
+      "oldMax": 0.25860392252604925,
+      "newMax": 6.019718057359569e-11
+    },
+    {
+      "id": 33499,
+      "samples": 80,
+      "oldMax": 0.3741794162326073,
+      "newMax": 7.844391802791506e-11
+    },
+    {
+      "id": 60749,
+      "samples": 40,
+      "oldMax": 0.33193291558160354,
+      "newMax": 6.95479229761986e-11
+    },
+    {
+      "id": 62306,
+      "samples": 80,
+      "oldMax": 0.35406697591145786,
+      "newMax": 1.0155076779483352e-10
+    },
+    {
+      "id": 62387,
+      "samples": 80,
+      "oldMax": 0.24713812934027146,
+      "newMax": 6.8098415795248e-11
+    },
+    {
+      "id": 62400,
+      "samples": 80,
+      "oldMax": 0.8738484700521099,
+      "newMax": 1.0174971976084635e-10
+    },
+    {
+      "id": 62407,
+      "samples": 80,
+      "oldMax": 0.8112589518229356,
+      "newMax": 9.447376214666292e-11
+    },
+    {
+      "id": 62439,
+      "samples": 80,
+      "oldMax": 0.5880025227864962,
+      "newMax": 6.849631972727366e-11
+    },
+    {
+      "id": 62450,
+      "samples": 80,
+      "oldMax": 0.5239440917968352,
+      "newMax": 6.0992988437647e-11
+    },
+    {
+      "id": 62488,
+      "samples": 40,
+      "oldMax": 0.3087836371527999,
+      "newMax": 4.709477252617944e-11
+    }
+  ],
+  "builds": [
+    {
+      "cx": 1240,
+      "cy": 1240,
+      "d": 8000,
+      "fans": 2500,
+      "checks": 111620
+    },
+    {
+      "cx": 2460,
+      "cy": 420,
+      "d": 80,
+      "fans": 2281,
+      "checks": 122000
+    },
+    {
+      "cx": 1340,
+      "cy": 2460,
+      "d": 80,
+      "fans": 2185,
+      "checks": 118300
+    },
+    {
+      "cx": 2420,
+      "cy": 2420,
+      "d": 1400,
+      "fans": 2163,
+      "checks": 106220
+    }
+  ]
+}
