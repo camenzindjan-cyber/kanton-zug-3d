@@ -1,0 +1,6 @@
+# V9.16.2 – POV-Touch neu strukturiert – 2026-12-22
+Branch work/zug3d-v9. Rückfall V9.16.1. Nutzer: Boden-POV zu empfindlich, Steuerung unzuverlässig.
+- Reproduziert: alter Controller verlässt Ground durch versehentliche Spanänderung bei versetzten horizontalen Fingerbewegungen (Negativtest mit alter Gain-Konstante: near !== ground). Neue Steuerung trennt und sperrt Pan, Tilt, Twist und Pinch; versetzte Kontakte zusammengefasst; nach Kontaktverlust 8 CSS-Pixel Wiederanlauf-Toleranz; keine ungeplante Änderung des Zoommodus im Pan-Test.
+- Touch-Translation 0.035 statt 0.072m/CSS px (ca. 51% weniger), Neigung 0.0025 statt 0.004 rad/px, Twistfaktor 0.65. Sanfter Übergang bis 12m; Maus, Fernansicht, Gelände, Augenhöhe und Messgeometrie unverändert. 117/120 Laufzeitdateien bytegleich.
+- Lokal: 280 Gestenprüfungen (inklusive verspäteter Kontakte, Rauschen, Release, Cancel), 21 Gelände-/Übergangsprüfungen, 20 Tilt-Regressionen, 96 Frustumproben, Gebäudeprofile und gemockter Start bestanden. ZIP 121 Einträge, Root-index.html, CRC, Hashes verifiziert. SHA256 70db9e25991d42b5268183153b21ea28799813efc340c7757b303fa4b2e676e3.
+- Browser-CI und physischer iPhone-Test ausstehend; kein Produktionsrelease. Gebäudekollisionsschutz bleibt V9.17 nach Freigabe. Android physisch zurückgestellt.
