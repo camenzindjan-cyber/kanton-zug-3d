@@ -1,0 +1,8 @@
+{
+  "cases": 23,
+  "terrainBlocks": 6,
+  "wallSlide": 17,
+  "segmentsAtBodyHeight": 1924,
+  "actualTriangleCrossings": [],
+  "unsafeEndpoints": []
+}
