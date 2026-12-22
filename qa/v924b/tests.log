@@ -1,0 +1,10 @@
+test_bad_grid (__main__.Tests.test_bad_grid) ... ok
+test_crs (__main__.Tests.test_crs) ... ok
+test_native (__main__.Tests.test_native) ... ok
+test_nodata (__main__.Tests.test_nodata) ... ok
+test_pilot_hashes (__main__.Tests.test_pilot_hashes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.161s
+
+OK

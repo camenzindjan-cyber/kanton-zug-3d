@@ -29,8 +29,15 @@ jobs:
           run-id: 51029218831
           github-token: ${{ github.token }}
           path: input/v923b
+      - name: Reuse original boundary archive from initial run
+        uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v924a-scope
+          run-id: 51032658583
+          github-token: ${{ github.token }}
+          path: input/boundary
       - name: Approved administrative boundary and non-mutating scope plan
-        run: /usr/bin/python3 tools/v924a-scope.py input/v923b artifacts/v924a
+        run: /usr/bin/python3 tools/v924a-scope.py input/v923b artifacts/v924a --boundary-cache input/boundary/boundary-original.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:

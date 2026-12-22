@@ -1,6 +1,6 @@
 """Official administrative scope only. No measurement geometry clipping, transforms or repairs."""
-import argparse,csv,gzip,hashlib,importlib.util,json,math,re,tempfile
-from pathlib import Path
+import argparse,csv,gzip,hashlib,importlib.util,json,math,re,tempfile,zipfile,stat,shutil
+from pathlib import Path,PurePosixPath
 from urllib.parse import urlparse,urlencode
 from osgeo import gdal,ogr,osr
 spec=importlib.util.spec_from_file_location('acq',Path(__file__).with_name('v923b-acquire.py'));acq=importlib.util.module_from_spec(spec);spec.loader.exec_module(acq)
@@ -19,6 +19,27 @@ def boundary_asset(item):
  href=f'https://data.geo.admin.ch/{B}/{ITEM}/{ITEM}_2056_5728.gdb.zip'
  req(any(v.get('href')==href for v in item['assets'].values()),'exact approved GDB missing')
  return href
+def unpack_boundary(src,dest):
+ # Some publisher ZIPs use Windows path separators. Normalize before checking and write explicitly.
+ with zipfile.ZipFile(src) as z:
+  seen={};size=0
+  for i in z.infolist():
+   name=i.filename.replace(chr(92),'/');q=PurePosixPath(name);directory=name.endswith("/") or i.is_dir()
+   req(not q.is_absolute() and '..' not in q.parts and q.parts and not re.match(r'^[A-Za-z]:',name) and not stat.S_ISLNK(i.external_attr>>16),'unsafe boundary member '+repr(i.filename))
+   key=str(q).casefold();size+=i.file_size;req(size<=1024**3,'boundary expanded cap')
+   if key in seen:
+    req(directory and seen[key], 'duplicate boundary file '+repr(i.filename))
+    continue
+   seen[key]=directory
+   target=dest.joinpath(*q.parts)
+   if directory:target.mkdir(parents=True,exist_ok=True)
+   else:
+    target.parent.mkdir(parents=True,exist_ok=True)
+    with z.open(i) as inp,target.open('xb') as out:shutil.copyfileobj(inp,out)
+  print('boundary ZIP members',len(z.infolist()),'normalized paths',len(seen),flush=True)
+  req(z.testzip() is None,'boundary archive CRC')
+ db=list(dest.rglob('*.gdb'));req(len(db)==1 and db[0].is_dir(),'boundary GDB count')
+ return db[0]
 def boundary(db):
  ds=gdal.OpenEx(str(db),gdal.OF_VECTOR|gdal.OF_READONLY);req(ds is not None,'boundary database')
  layers=[ds.GetLayerByIndex(i) for i in range(ds.GetLayerCount())];ls=[l for l in layers if l.GetName().lower()=='tlm_kantonsgebiet'];req(len(ls)==1,'canton layer')
@@ -45,7 +66,7 @@ def tile_plan(poly,candidates):
   for n in range(math.floor(c/1000),math.ceil(f/1000)):
    p=rect(e*1000,n*1000,(e+1)*1000,(n+1)*1000)
    if not expanded.Intersects(p):continue
-   k=f'{e}-{n}';r=d.get(k);area=poly.Intersection(p).GetArea() if poly.Intersects(p) else 0
+   k=f'{e}-{n}';r=d.get(k);inter=poly.Intersection(p) if poly.Intersects(p) else None;area=inter.GetArea() if inter is not None and inter.GetDimension()==2 else 0
    years=sorted({v['year'] for v in r['candidates']}) if r else []
    rows.append({'key':k,'cantonIntersectionM2':area,'scope':'canton' if area>0 else '2m_support','availableYears':years,'has2026':2026 in years,'selected':None})
  return rows
@@ -90,11 +111,14 @@ def catalog_plan(poly,items,acquired):
  req(set(acquired)<=seen,'acquired tile absent from discovery catalogue')
  return sorted(rows,key=lambda r:r['tile'])
 def main():
- p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('out',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('out',type=Path);p.add_argument('--boundary-cache',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  report=json.loads((a.root/'report.json').read_text());req(report['commit']=='6545485ecd83da29cba5834a00b1d0c922d25425' and report['verifiedExtractedTiles']==26 and not report['errors'],'unexpected source report')
  item=acq.fetch(acq.BASE+'collections/'+B+'/items/'+ITEM);href=boundary_asset(item)
- raw=a.out/'boundary-original.zip';h,n=acq.download(href,raw)
- with tempfile.TemporaryDirectory() as tmp:p,records,layer=boundary(acq.unpack(raw,Path(tmp)))
+ raw=a.out/'boundary-original.zip'
+ if a.boundary_cache:
+  shutil.copyfile(a.boundary_cache,raw);h=hashlib.sha256(raw.read_bytes()).hexdigest();n=raw.stat().st_size
+ else:h,n=acq.download(href,raw)
+ with tempfile.TemporaryDirectory() as tmp:p,records,layer=boundary(unpack_boundary(raw,Path(tmp)))
  (a.out/'boundary-source.json').write_text(json.dumps({'collection':B,'item':ITEM,'layer':layer,'href':href,'rawSha256':h,'bytes':n,'approval':APPROVAL,'features':records,'attribution':'©swisstopo'},indent=2)+'\n')
  (a.out/'boundary-planar.wkb').write_bytes(bytes(p.ExportToIsoWkb()))
  # Discover catalogue across the actual scope, not the old reference bbox.

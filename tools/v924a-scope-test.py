@@ -1,4 +1,4 @@
-import importlib.util,tempfile,unittest
+import importlib.util,tempfile,unittest,zipfile
 from pathlib import Path
 from osgeo import ogr,gdal
 s=importlib.util.spec_from_file_location('scope',Path(__file__).with_name('v924a-scope.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
@@ -25,4 +25,19 @@ class Tests(unittest.TestCase):
     f=ogr.Feature(l.GetLayerDefn());f.SetField('name',name);f.SetField('kantonsnummer',num);f.SetGeometry(m.rect(x,1223000,x+1000,1224000));l.CreateFeature(f);f=None
    l=None;ds=None
    q,r,layer=m.boundary(p);self.assertEqual(q.GetArea(),1000000);self.assertEqual(len(r),1)
+ def test_windows_archive(self):
+  with tempfile.TemporaryDirectory() as t:
+   p=Path(t)/'b.zip'
+   with zipfile.ZipFile(p,'w') as z:z.writestr('boundary.gdb'+chr(92)+'x','test')
+   self.assertEqual((m.unpack_boundary(p,Path(t)/'out')/'x').read_text(),'test')
+ def test_archive_traversal(self):
+  with tempfile.TemporaryDirectory() as t:
+   p=Path(t)/'b.zip'
+   with zipfile.ZipFile(p,'w') as z:z.writestr('..'+chr(92)+'x','test')
+   with self.assertRaises(ValueError):m.unpack_boundary(p,Path(t)/'out')
+ def test_archive_duplicate_normalized(self):
+  with tempfile.TemporaryDirectory() as t:
+   p=Path(t)/'b.zip'
+   with zipfile.ZipFile(p,'w') as z:z.writestr('boundary.gdb/x','a');z.writestr('boundary.gdb'+chr(92)+'x','b')
+   with self.assertRaises(ValueError):m.unpack_boundary(p,Path(t)/'out')
 if __name__=='__main__':unittest.main(verbosity=2)
