@@ -1,0 +1,112 @@
+{
+  "version": "V9.25-G",
+  "tiles": 289,
+  "baselinePatches": 1065,
+  "baselineBatches": 26,
+  "maxBatches": 27,
+  "commits": 6,
+  "events": [
+    {
+      "detail": [],
+      "patches": 1065,
+      "batches": 26,
+      "added": 26,
+      "removed": 0,
+      "rebuilt": 1065,
+      "normalCopies": 0,
+      "cpuBytes": 97074156,
+      "gpuUploadBytes": 37350552
+    },
+    {
+      "detail": [
+        "2683-1220"
+      ],
+      "patches": 1065,
+      "batches": 27,
+      "added": 4,
+      "removed": 3,
+      "rebuilt": 9,
+      "normalCopies": 10,
+      "cpuBytes": 127880944,
+      "gpuUploadBytes": 49268808
+    },
+    {
+      "detail": [
+        "2684-1220"
+      ],
+      "patches": 1065,
+      "batches": 27,
+      "added": 5,
+      "removed": 5,
+      "rebuilt": 15,
+      "normalCopies": 14,
+      "cpuBytes": 127880944,
+      "gpuUploadBytes": 49268808
+    },
+    {
+      "detail": [
+        "2695-1224"
+      ],
+      "patches": 1065,
+      "batches": 27,
+      "added": 7,
+      "removed": 7,
+      "rebuilt": 13,
+      "normalCopies": 14,
+      "cpuBytes": 127794736,
+      "gpuUploadBytes": 49236480
+    },
+    {
+      "detail": [
+        "2684-1220"
+      ],
+      "patches": 1065,
+      "batches": 27,
+      "added": 7,
+      "removed": 7,
+      "rebuilt": 13,
+      "normalCopies": 14,
+      "cpuBytes": 127880944,
+      "gpuUploadBytes": 49268808
+    },
+    {
+      "detail": [],
+      "patches": 1065,
+      "batches": 26,
+      "added": 4,
+      "removed": 5,
+      "rebuilt": 9,
+      "normalCopies": 10,
+      "cpuBytes": 97074156,
+      "gpuUploadBytes": 37350552
+    }
+  ],
+  "detailFetches": 6,
+  "staleRequests": 2,
+  "expectedFailures": 1,
+  "reusedBatches": 107,
+  "verticesVerified": 2759955,
+  "samplerChecks": 6390,
+  "sharedNormalsChecked": 337726,
+  "maxCpuTypedArrayBytes": 127880944,
+  "maxGpuUploadBytes": 49268808,
+  "peakCpuTransitionBytes": 169961780,
+  "peakGpuTransitionBytes": 71889768,
+  "peakReservedCpuBytes": 170676748,
+  "peakReservedGpuBytes": 71889768,
+  "cpuBudget": 201326592,
+  "gpuBudget": 134217728,
+  "browserTested": false,
+  "releaseAllowed": false,
+  "geometryChanged": false,
+  "verificationRunId": 51118508314,
+  "verificationJobId": 157857544658,
+  "conclusion": "success",
+  "failedPriorRuns": [
+    51117921710,
+    51118282734
+  ],
+  "failureCause": "Audit Z-origin omitted on source side, corrected exact equality in common world coordinates. Height copy hardened bitwise; 11 unit regressions pass.",
+  "notes": "Node 22 full canton streaming simulation; typed-array CPU/reserved upload budgets only, not actual mobile RAM/VRAM/FPS. Renderer hookup and releases not done. V9.21-C, main and source data unchanged.",
+  "next": "V9.25-H Three.js terrain renderer adapter, spatial batch bounding boxes/frustum culling, staged mesh upload + atomic sampler swap + GPU cleanup, browser smoke/regression on existing camera. Then full-canton building streaming/collision and ground contact."
+}
