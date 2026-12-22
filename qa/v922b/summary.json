@@ -1,0 +1,21 @@
+{
+  "version": "V9.22-B",
+  "scope": "43 offline visual cases; exact original WKB sections over unchanged native terrain; no source intent validation",
+  "cases": 43,
+  "views": 172,
+  "sourcePositive": 1290,
+  "stable": 1154,
+  "priorities": {
+    "P1": 2,
+    "P2": 33,
+    "P3": 8
+  },
+  "fineEdgeCases": 8,
+  "fineEdgeSamples": 7688,
+  "fineNoAdditionalPositive": 3,
+  "fineIsolatedPositive": 4,
+  "fineLocalNearThreshold": 1,
+  "sourceGeometryChanges": 0,
+  "authorizedRepairs": 0,
+  "maxSectionDifferenceM": 0.0
+}
