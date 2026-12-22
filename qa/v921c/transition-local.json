@@ -1,0 +1,462 @@
+{
+  "nativeValues": 363,
+  "templateShapes": 81,
+  "poses": 49,
+  "patches": 1518,
+  "sourceVertices": 100854,
+  "points": 336180,
+  "maxErrorM": 3.0127011996228248e-12,
+  "edgeSamples": 257720,
+  "maxBorderDeltaM": 0,
+  "witnessChecks": 343,
+  "witnessBad": [],
+  "newWitnessBad": [],
+  "oldWorstM": 11.729137335883237,
+  "newWorstM": 0,
+  "peakExtraTriangles": 698,
+  "peakExtraVertices": 349,
+  "peakTiles": 36,
+  "rows": [
+    {
+      "cx": 1240,
+      "cy": 1240,
+      "d": 8000,
+      "patches": 15,
+      "extraTriangles": 698,
+      "extraVertices": 349,
+      "tiles": 0
+    },
+    {
+      "cx": 355,
+      "cy": 735,
+      "d": 80,
+      "patches": 10,
+      "extraTriangles": 466,
+      "extraVertices": 233,
+      "tiles": 28
+    },
+    {
+      "cx": 453,
+      "cy": 835,
+      "d": 80,
+      "patches": 27,
+      "extraTriangles": 582,
+      "extraVertices": 291,
+      "tiles": 36
+    },
+    {
+      "cx": 255,
+      "cy": 633,
+      "d": 80,
+      "patches": 23,
+      "extraTriangles": 638,
+      "extraVertices": 319,
+      "tiles": 28
+    },
+    {
+      "cx": 451,
+      "cy": 735,
+      "d": 80,
+      "patches": 10,
+      "extraTriangles": 466,
+      "extraVertices": 233,
+      "tiles": 36
+    },
+    {
+      "cx": 355,
+      "cy": 735,
+      "d": 700,
+      "patches": 58,
+      "extraTriangles": 610,
+      "extraVertices": 305,
+      "tiles": 28
+    },
+    {
+      "cx": 453,
+      "cy": 835,
+      "d": 700,
+      "patches": 43,
+      "extraTriangles": 648,
+      "extraVertices": 324,
+      "tiles": 36
+    },
+    {
+      "cx": 255,
+      "cy": 633,
+      "d": 700,
+      "patches": 31,
+      "extraTriangles": 668,
+      "extraVertices": 334,
+      "tiles": 28
+    },
+    {
+      "cx": 451,
+      "cy": 735,
+      "d": 700,
+      "patches": 58,
+      "extraTriangles": 610,
+      "extraVertices": 305,
+      "tiles": 36
+    },
+    {
+      "cx": 355,
+      "cy": 735,
+      "d": 2000,
+      "patches": 22,
+      "extraTriangles": 690,
+      "extraVertices": 345,
+      "tiles": 28
+    },
+    {
+      "cx": 453,
+      "cy": 835,
+      "d": 2000,
+      "patches": 26,
+      "extraTriangles": 684,
+      "extraVertices": 342,
+      "tiles": 36
+    },
+    {
+      "cx": 255,
+      "cy": 633,
+      "d": 2000,
+      "patches": 22,
+      "extraTriangles": 690,
+      "extraVertices": 345,
+      "tiles": 28
+    },
+    {
+      "cx": 451,
+      "cy": 735,
+      "d": 2000,
+      "patches": 24,
+      "extraTriangles": 684,
+      "extraVertices": 342,
+      "tiles": 36
+    },
+    {
+      "cx": 355,
+      "cy": 735,
+      "d": 8000,
+      "patches": 22,
+      "extraTriangles": 690,
+      "extraVertices": 345,
+      "tiles": 28
+    },
+    {
+      "cx": 453,
+      "cy": 835,
+      "d": 8000,
+      "patches": 22,
+      "extraTriangles": 690,
+      "extraVertices": 345,
+      "tiles": 36
+    },
+    {
+      "cx": 255,
+      "cy": 633,
+      "d": 8000,
+      "patches": 22,
+      "extraTriangles": 690,
+      "extraVertices": 345,
+      "tiles": 28
+    },
+    {
+      "cx": 451,
+      "cy": 735,
+      "d": 8000,
+      "patches": 20,
+      "extraTriangles": 690,
+      "extraVertices": 345,
+      "tiles": 36
+    },
+    {
+      "cx": 1835,
+      "cy": 995,
+      "d": 80,
+      "patches": 17,
+      "extraTriangles": 430,
+      "extraVertices": 215,
+      "tiles": 36
+    },
+    {
+      "cx": 1933,
+      "cy": 1095,
+      "d": 80,
+      "patches": 22,
+      "extraTriangles": 348,
+      "extraVertices": 174,
+      "tiles": 36
+    },
+    {
+      "cx": 1735,
+      "cy": 893,
+      "d": 80,
+      "patches": 23,
+      "extraTriangles": 636,
+      "extraVertices": 318,
+      "tiles": 28
+    },
+    {
+      "cx": 1931,
+      "cy": 995,
+      "d": 80,
+      "patches": 17,
+      "extraTriangles": 430,
+      "extraVertices": 215,
+      "tiles": 36
+    },
+    {
+      "cx": 1835,
+      "cy": 995,
+      "d": 700,
+      "patches": 69,
+      "extraTriangles": 590,
+      "extraVertices": 295,
+      "tiles": 36
+    },
+    {
+      "cx": 1933,
+      "cy": 1095,
+      "d": 700,
+      "patches": 86,
+      "extraTriangles": 558,
+      "extraVertices": 279,
+      "tiles": 36
+    },
+    {
+      "cx": 1735,
+      "cy": 893,
+      "d": 700,
+      "patches": 31,
+      "extraTriangles": 666,
+      "extraVertices": 333,
+      "tiles": 28
+    },
+    {
+      "cx": 1931,
+      "cy": 995,
+      "d": 700,
+      "patches": 69,
+      "extraTriangles": 590,
+      "extraVertices": 295,
+      "tiles": 36
+    },
+    {
+      "cx": 1835,
+      "cy": 995,
+      "d": 2000,
+      "patches": 25,
+      "extraTriangles": 686,
+      "extraVertices": 343,
+      "tiles": 36
+    },
+    {
+      "cx": 1933,
+      "cy": 1095,
+      "d": 2000,
+      "patches": 37,
+      "extraTriangles": 668,
+      "extraVertices": 334,
+      "tiles": 36
+    },
+    {
+      "cx": 1735,
+      "cy": 893,
+      "d": 2000,
+      "patches": 22,
+      "extraTriangles": 688,
+      "extraVertices": 344,
+      "tiles": 28
+    },
+    {
+      "cx": 1931,
+      "cy": 995,
+      "d": 2000,
+      "patches": 28,
+      "extraTriangles": 676,
+      "extraVertices": 338,
+      "tiles": 36
+    },
+    {
+      "cx": 1835,
+      "cy": 995,
+      "d": 8000,
+      "patches": 25,
+      "extraTriangles": 686,
+      "extraVertices": 343,
+      "tiles": 36
+    },
+    {
+      "cx": 1933,
+      "cy": 1095,
+      "d": 8000,
+      "patches": 29,
+      "extraTriangles": 680,
+      "extraVertices": 340,
+      "tiles": 36
+    },
+    {
+      "cx": 1735,
+      "cy": 893,
+      "d": 8000,
+      "patches": 22,
+      "extraTriangles": 688,
+      "extraVertices": 344,
+      "tiles": 28
+    },
+    {
+      "cx": 1931,
+      "cy": 995,
+      "d": 8000,
+      "patches": 21,
+      "extraTriangles": 686,
+      "extraVertices": 343,
+      "tiles": 36
+    },
+    {
+      "cx": 1895,
+      "cy": 1145,
+      "d": 80,
+      "patches": 17,
+      "extraTriangles": 430,
+      "extraVertices": 215,
+      "tiles": 19
+    },
+    {
+      "cx": 1993,
+      "cy": 1245,
+      "d": 80,
+      "patches": 27,
+      "extraTriangles": 582,
+      "extraVertices": 291,
+      "tiles": 36
+    },
+    {
+      "cx": 1795,
+      "cy": 1043,
+      "d": 80,
+      "patches": 18,
+      "extraTriangles": 404,
+      "extraVertices": 202,
+      "tiles": 36
+    },
+    {
+      "cx": 1991,
+      "cy": 1145,
+      "d": 80,
+      "patches": 10,
+      "extraTriangles": 466,
+      "extraVertices": 233,
+      "tiles": 28
+    },
+    {
+      "cx": 1895,
+      "cy": 1145,
+      "d": 700,
+      "patches": 69,
+      "extraTriangles": 590,
+      "extraVertices": 295,
+      "tiles": 19
+    },
+    {
+      "cx": 1993,
+      "cy": 1245,
+      "d": 700,
+      "patches": 43,
+      "extraTriangles": 648,
+      "extraVertices": 324,
+      "tiles": 36
+    },
+    {
+      "cx": 1795,
+      "cy": 1043,
+      "d": 700,
+      "patches": 74,
+      "extraTriangles": 578,
+      "extraVertices": 289,
+      "tiles": 36
+    },
+    {
+      "cx": 1991,
+      "cy": 1145,
+      "d": 700,
+      "patches": 58,
+      "extraTriangles": 610,
+      "extraVertices": 305,
+      "tiles": 28
+    },
+    {
+      "cx": 1895,
+      "cy": 1145,
+      "d": 2000,
+      "patches": 25,
+      "extraTriangles": 686,
+      "extraVertices": 343,
+      "tiles": 19
+    },
+    {
+      "cx": 1993,
+      "cy": 1245,
+      "d": 2000,
+      "patches": 26,
+      "extraTriangles": 684,
+      "extraVertices": 342,
+      "tiles": 36
+    },
+    {
+      "cx": 1795,
+      "cy": 1043,
+      "d": 2000,
+      "patches": 33,
+      "extraTriangles": 674,
+      "extraVertices": 337,
+      "tiles": 36
+    },
+    {
+      "cx": 1991,
+      "cy": 1145,
+      "d": 2000,
+      "patches": 24,
+      "extraTriangles": 684,
+      "extraVertices": 342,
+      "tiles": 28
+    },
+    {
+      "cx": 1895,
+      "cy": 1145,
+      "d": 8000,
+      "patches": 25,
+      "extraTriangles": 686,
+      "extraVertices": 343,
+      "tiles": 19
+    },
+    {
+      "cx": 1993,
+      "cy": 1245,
+      "d": 8000,
+      "patches": 22,
+      "extraTriangles": 690,
+      "extraVertices": 345,
+      "tiles": 36
+    },
+    {
+      "cx": 1795,
+      "cy": 1043,
+      "d": 8000,
+      "patches": 29,
+      "extraTriangles": 680,
+      "extraVertices": 340,
+      "tiles": 36
+    },
+    {
+      "cx": 1991,
+      "cy": 1145,
+      "d": 8000,
+      "patches": 20,
+      "extraTriangles": 690,
+      "extraVertices": 345,
+      "tiles": 28
+    }
+  ]
+}
