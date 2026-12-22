@@ -1,0 +1,18 @@
+✔ coarse startup batches preserve vertex, face and normal data (31.12654ms)
+✔ LOD swap reuses unaffected geometry and never mutates prior snapshot (289.233513ms)
+✔ request coalescing rejects stale in-flight and intermediate queued requests (115.146191ms)
+✔ failed download preserves committed height and retry works (55.094478ms)
+✔ budget failure before download; valid coarse remains (5.147541ms)
+✔ invalid startup budget prevents any overview load (0.849773ms)
+✔ transaction hook failure preserves old mesh and sampler (56.37736ms)
+✔ close during inflight load never commits; exposes removed batches (7.169559ms)
+✔ selection hysteresis, distance and detail count (0.385207ms)
+✔ batch disposal list excludes reused buffers and unchanged requests fetch nothing (45.109731ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 754.866692

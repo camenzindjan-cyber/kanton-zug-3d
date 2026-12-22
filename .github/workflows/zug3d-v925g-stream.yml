@@ -1,0 +1,39 @@
+name: ZUG3D V9.25-G Terrain Streaming
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - '.github/workflows/zug3d-v925g-stream.yml'
+      - 'runtime/v925g-*.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  terrain-stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Streaming regression
+        run: node --test runtime/v925g-stream-test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925d-terrain-pack
+          run-id: 51111069513
+          github-token: ${{ github.token }}
+          path: input/v925d
+      - name: Audit real full canton streaming and discontinuous focus changes
+        run: node runtime/v925g-stream-audit.mjs input/v925d artifacts/v925g
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: zug3d-v925g-stream-report
+          path: artifacts/v925g/
+          if-no-files-found: error
+          retention-days: 30
