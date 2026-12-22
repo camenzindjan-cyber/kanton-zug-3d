@@ -1,0 +1,75 @@
+{
+  "project": "Kanton Zug 3D",
+  "version": 145,
+  "startedAt": "2026-12-09T05:01:38.370273+00:00",
+  "baseUrl": "http://127.0.0.1:34829/index.html",
+  "httpServerProbe": {
+    "status": 200,
+    "content_type": "text/html"
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "profile": "desktop",
+      "status": "blocked_by_admin_policy",
+      "checks": {},
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34829/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:34829/index.html\", waiting until \"domcontentloaded\"\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/mnt/data/v145-audit/zug126-work/tests/browser/run_browser_matrix.py\", line 57, in run_case\n    response = page.goto(url, wait_until=\"domcontentloaded\", timeout=120000)\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py\", line 9050, in goto\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.goto(\n        ^^^^^^^^^^^^^^^^^^^^\n            url=url, timeout=timeout, waitUntil=wait_until, referer=referer\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        )\n        ^\n    )\n    ^\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\nplaywright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34829/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:34829/index.html\", waiting until \"domcontentloaded\"\n\n"
+    },
+    {
+      "browser": "chromium",
+      "profile": "mobile-touch",
+      "status": "blocked_by_admin_policy",
+      "checks": {},
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34829/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:34829/index.html\", waiting until \"domcontentloaded\"\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/mnt/data/v145-audit/zug126-work/tests/browser/run_browser_matrix.py\", line 57, in run_case\n    response = page.goto(url, wait_until=\"domcontentloaded\", timeout=120000)\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py\", line 9050, in goto\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.goto(\n        ^^^^^^^^^^^^^^^^^^^^\n            url=url, timeout=timeout, waitUntil=wait_until, referer=referer\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        )\n        ^\n    )\n    ^\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\nplaywright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34829/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:34829/index.html\", waiting until \"domcontentloaded\"\n\n"
+    },
+    {
+      "browser": "chromium",
+      "profile": "tablet-touch",
+      "status": "blocked_by_admin_policy",
+      "checks": {},
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34829/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:34829/index.html\", waiting until \"domcontentloaded\"\n",
+      "traceback": "Traceback (most recent call last):\n  File \"/mnt/data/v145-audit/zug126-work/tests/browser/run_browser_matrix.py\", line 57, in run_case\n    response = page.goto(url, wait_until=\"domcontentloaded\", timeout=120000)\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py\", line 9050, in goto\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.goto(\n        ^^^^^^^^^^^^^^^^^^^^\n            url=url, timeout=timeout, waitUntil=wait_until, referer=referer\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        )\n        ^\n    )\n    ^\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\nplaywright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34829/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:34829/index.html\", waiting until \"domcontentloaded\"\n\n"
+    },
+    {
+      "browser": "firefox",
+      "profile": "desktop",
+      "status": "not_installed",
+      "checks": {},
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "error": "BrowserType.launch: Executable doesn't exist at /home/oai/.cache/ms-playwright/firefox-1497/firefox/firefox\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+      "traceback": "Traceback (most recent call last):\n  File \"/mnt/data/v145-audit/zug126-work/tests/browser/run_browser_matrix.py\", line 44, in run_case\n    browser = browser_type.launch(**launch_options)\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py\", line 14568, in launch\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.launch(\n        ^^^^^^^^^^^^^^^^^^^^^^\n    ...<17 lines>...\n        )\n        ^\n    )\n    ^\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\nplaywright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /home/oai/.cache/ms-playwright/firefox-1497/firefox/firefox\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝\n"
+    },
+    {
+      "browser": "webkit",
+      "profile": "desktop",
+      "status": "not_installed",
+      "checks": {},
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "error": "BrowserType.launch: Executable doesn't exist at /home/oai/.cache/ms-playwright/webkit-2227/pw_run.sh\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+      "traceback": "Traceback (most recent call last):\n  File \"/mnt/data/v145-audit/zug126-work/tests/browser/run_browser_matrix.py\", line 44, in run_case\n    browser = browser_type.launch(**launch_options)\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py\", line 14568, in launch\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.launch(\n        ^^^^^^^^^^^^^^^^^^^^^^\n    ...<17 lines>...\n        )\n        ^\n    )\n    ^\n  File \"/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ~~~~~~~~~~~^^\nplaywright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /home/oai/.cache/ms-playwright/webkit-2227/pw_run.sh\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝\n"
+    }
+  ],
+  "completedAt": "2026-12-09T05:01:40.241277+00:00",
+  "summary": {
+    "total": 5,
+    "passed": 0,
+    "blocked": 3,
+    "notInstalled": 2,
+    "failed": 0
+  }
+}

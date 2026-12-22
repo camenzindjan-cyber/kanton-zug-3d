@@ -1,0 +1,12 @@
+PASS Playwright pinned dependency declared
+PASS browser runner uses local HTTP server
+PASS browser matrix covers Chromium Firefox WebKit
+PASS mobile touch profile configured
+PASS WebGL and frame-rate telemetry configured
+PASS screenshots and runtime error logs configured
+PASS release gate invokes browser matrix
+PASS CI release job blocks failed browser matrix
+PASS CI workflow has no itch.io publish action
+PASS V145 uses separate audit database namespace
+PASS browser policy diagnosis is recorded
+V145 tests passed: 11.

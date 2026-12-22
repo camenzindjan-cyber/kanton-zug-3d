@@ -1,0 +1,21 @@
+{
+  "project": "Kanton Zug 3D",
+  "version": 144,
+  "baseVersion": 143,
+  "engine": "NE-003",
+  "sourceVersion": 141,
+  "createdAt": "2026-12-09",
+  "sourceDataMutated": false,
+  "automaticRepairsApplied": 0,
+  "sceneIntegrations": 0,
+  "visualChecksCompleted": 0,
+  "browserTestsCompleted": false,
+  "mobileDeviceTestsCompleted": false,
+  "itchIoPublished": false,
+  "deliverables": [
+    "Kanton-Zug-3D-V144-Automatische-Pruefengine.zip",
+    "CHANGELOG-V144.md",
+    "INSTALLATION-V144.md",
+    "new-engine/reports/V144-TESTERGEBNISSE.md"
+  ]
+}

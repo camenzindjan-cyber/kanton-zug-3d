@@ -1,0 +1,89 @@
+{
+  "project": "Kanton Zug 3D",
+  "release": "V142 / NE-001",
+  "approach": "Parallel new building engine; V141 preserved as legacy reference",
+  "sourceBaseline": "V141",
+  "baselineZipSha256": "2138832de0e79014850d0608a48c8d727a72833e1a5c2a688f63c7bee7be7a1b",
+  "implementation": [
+    {
+      "item": "V141 read-only data bridge",
+      "status": "implemented_static",
+      "details": "Defensive copies for building ID, footprint ring and raw attributes; metadata and terrain sampler bridge."
+    },
+    {
+      "item": "Internal building data adapter",
+      "status": "implemented_static",
+      "details": "Normalizes IDs, source version, footprint, raw attributes and data-source presence flags."
+    },
+    {
+      "item": "Polygon/ring validator",
+      "status": "implemented_unit_tested",
+      "details": "Duplicate vertices, zero-length edges, proper crossings, T contacts, collinear contacts/overlaps, zero area."
+    },
+    {
+      "item": "Facade candidate generator",
+      "status": "implemented_unit_tested",
+      "details": "Builds isolated wall-only BufferGeometry candidate for valid rings and known eaves-height field; no roof/floor cap and no scene insertion."
+    },
+    {
+      "item": "Batch audit pipeline",
+      "status": "implemented_static",
+      "details": "Chunked scan API for all records; per-building statuses and summary."
+    },
+    {
+      "item": "Development UI",
+      "status": "implemented_static",
+      "details": "Collapsible panel for target buildings 17524/18549, full footprint scan and JSON export."
+    },
+    {
+      "item": "V141 preservation",
+      "status": "implemented",
+      "details": "Original V141 index.html and README retained byte-for-byte in legacy/V141; baseline SHA-256 manifest recorded."
+    }
+  ],
+  "tests": {
+    "nodeSyntaxChecks": "passed for all 7 new-engine JavaScript modules/tests",
+    "inlineScriptSyntaxChecks": "passed for all executable inline JavaScript blocks in index.html",
+    "htmlDuplicateIds": "0 duplicates",
+    "scriptReferences": "all 6 external script references resolve",
+    "unitTests": {
+      "passed": 9,
+      "failed": 0
+    },
+    "embeddedBuildingRecords": "21,573 records decoded and record stream fully consumed",
+    "zipIntegrity": "passed (unzip -t)",
+    "baselineComparison": {
+      "originalFiles": 247,
+      "unchanged": 245,
+      "changed": [
+        "zug126-work/index.html",
+        "zug126-work/README.txt"
+      ],
+      "missing": 0,
+      "originalIndexSnapshot": "byte-identical",
+      "originalReadmeSnapshot": "byte-identical",
+      "otherOriginalFiles": "byte-identical"
+    },
+    "liveBrowserWebGL": "not_run",
+    "visualQA": "not_run",
+    "mobileDeviceTest": "not_run",
+    "fullDatasetRuntimeScan": "not_run; panel added for browser execution"
+  },
+  "dataProtection": {
+    "sourceDataModified": false,
+    "automaticRepair": false,
+    "convexHullFallback": false,
+    "newMeshesInsertedIntoMainScene": false,
+    "legacyV141Preserved": true,
+    "originalIndexSnapshot": "legacy/V141/index-v141-original.html",
+    "baselineManifest": "reports/baseline/v141-source-manifest.json"
+  },
+  "notYetImplemented": [
+    "Roof generator and roof-wall alignment",
+    "Verified semantics for every source attribute",
+    "Production scene integration and engine switch",
+    "Visual acceptance testing",
+    "Live browser and physical mobile tests"
+  ],
+  "releaseNote": "This is the first parallel-engine foundation, not a completed replacement of all buildings. The full 21,573-building runtime scan must be run from the new panel in a browser."
+}
