@@ -1,0 +1,115 @@
+name: ZUG3D V9.16 Unified Zoom Gestures QA
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths: ['tools/build-v916.py', 'tools/package-v916.py', 'tools/v916-near-camera.mjs', 'tools/v916-map-touch.mjs', 'tools/test-v916-gesture.mjs', 'tools/test-v916-browser.cjs', '.github/workflows/zug3d-v916-gestures.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct verified mobile package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/17456525396/zip" -o base.zip
+          python tools/v9-rebuild-mobile.py base.zip mobile-extracted
+          python tools/rebuild-v98-diagnosis.py mobile-extracted
+          python tools/optimize-v981.py mobile-extracted
+          node tools/test-v981-reuse.mjs mobile-extracted
+          python tools/build-v99-profile.py mobile-extracted
+          python tools/build-v910.py mobile-extracted
+          python tools/build-v9101.py mobile-extracted
+          python tools/build-v9102.py mobile-extracted
+          cp -a mobile-extracted baseline-extracted
+          python tools/build-v911.py mobile-extracted
+          python tools/build-v912.py mobile-extracted
+          cp -a mobile-extracted baseline-v912
+          python tools/build-v913.py mobile-extracted
+          cp -a mobile-extracted baseline-v913
+          python tools/build-v914.py mobile-extracted
+          python tools/build-v915.py mobile-extracted
+          python tools/build-v916.py mobile-extracted
+          node tools/test-v916-gesture.mjs mobile-extracted
+          node tools/test-v915-near.mjs mobile-extracted
+          node --check mobile-extracted/near-camera.mjs
+          node tools/test-v913-terrain.mjs mobile-extracted
+          node tools/test-v912-touch.mjs mobile-extracted
+          node tools/v911-culling-study.mjs baseline-extracted v911-culling-study.json
+          node tools/test-v910-fans.mjs mobile-extracted
+          node tools/test-v911-profile.mjs mobile-extracted
+          node tools/test-v911-startup.cjs mobile-extracted
+          node --check mobile-extracted/map-touch.mjs
+          node --check mobile-extracted/v8-streaming.mjs
+          node --check mobile-extracted/v9-building-overlay.mjs
+      - name: Desktop and mobile profile tests plus camera regression
+        run: |
+          npm install --prefix /tmp/v9-mobile playwright@1.56.1
+          # Disable only the unrelated Microsoft apt feed (HTTP 403).
+          sudo python - <<'PY'
+          from pathlib import Path
+          import re
+          for path in Path('/etc/apt/sources.list.d').iterdir():
+              if path.suffix not in ('.list', '.sources') or not path.is_file():
+                  continue
+              active = '\n'.join(line for line in path.read_text().splitlines() if not line.lstrip().startswith('#'))
+              urls = re.findall(r'https?://[^\s]+', active)
+              if urls and all(url.startswith('https://packages.microsoft.com/ubuntu/24.04/prod') for url in urls):
+                  path.rename(path.with_name(path.name + '.disabled'))
+                  print('Disabled unrelated Microsoft apt source:', path.name)
+          PY
+          /tmp/v9-mobile/node_modules/.bin/playwright install --with-deps chromium webkit
+          python -m http.server 8770 --bind 127.0.0.1 --directory mobile-extracted >/tmp/v9-mobile-http.log 2>&1 &
+          python -m http.server 8771 --bind 127.0.0.1 --directory baseline-extracted >/tmp/v911-baseline-http.log 2>&1 &
+          python -m http.server 8772 --bind 127.0.0.1 --directory baseline-v912 >/tmp/v912-baseline-http.log 2>&1 &
+          python -m http.server 8773 --bind 127.0.0.1 --directory baseline-v913 >/tmp/v913-baseline-http.log 2>&1 &
+          for i in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8770/index.html -o /dev/null && curl --fail --silent http://127.0.0.1:8771/index.html -o /dev/null && curl --fail --silent http://127.0.0.1:8772/index.html -o /dev/null && curl --fail --silent http://127.0.0.1:8773/index.html -o /dev/null; then break; fi
+            sleep 1
+          done
+          set -o pipefail
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v911-startup.cjs mobile-extracted --browser | tee startup-browser.log
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v910-browser.cjs | tee profile-browser.log
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v911-culling.cjs | tee culling-browser.log
+          # V9.13 exact-pose comparison is deliberately run on its original camera baseline; V9.14 changes near camera poses.
+          sed 's/127.0.0.1:8770/127.0.0.1:8773/g' tools/test-v913-terrain-browser.cjs > /tmp/test-v913-terrain-baseline.cjs
+          NODE_PATH=/tmp/v9-mobile/node_modules node /tmp/test-v913-terrain-baseline.cjs | tee terrain-culling-browser.log
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v916-browser.cjs | tee ground-browser.log
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v9102-sharp.cjs | tee motion-browser.log
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v912-camera.cjs | tee mobile-browser.log
+      - name: Build verified itch test ZIP
+        run: python tools/package-v916.py mobile-extracted ZUG3D-V9.16-MOBILE-ITCH.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zug3D-v916-itch-test
+          path: ZUG3D-V9.16-MOBILE-ITCH.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v916-browser-report
+          path: |
+            v910-profile-report.json
+            profile-browser.log
+            startup-browser.log
+            v912-camera-stream-report.json
+            v9102-sharp-report.json
+            v911-culling-report.json
+            v913-terrain-culling-report.json
+            v916-gesture-report.json
+            ground-browser.log
+            /tmp/v913-baseline-http.log
+            terrain-culling-browser.log
+            /tmp/v912-baseline-http.log
+            v911-culling-study.json
+            culling-browser.log
+            /tmp/v911-baseline-http.log
+            motion-browser.log
+            mobile-browser.log
+            /tmp/v9-mobile-http.log
