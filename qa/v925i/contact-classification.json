@@ -1,0 +1,27 @@
+{
+  "version": "V9.25-I-A.1",
+  "sourceRunId": 51122934101,
+  "objects": 24708,
+  "probeCount": 290971,
+  "thresholdM": 0.25,
+  "counts": {
+    "allSampledLowerVerticesAbove": 18,
+    "partialAbove": 14,
+    "aboveAndBelow": 1,
+    "allSampledLowerVerticesBelow": 24670,
+    "partialBelow": 5,
+    "withinBand": 0,
+    "incomplete": 0,
+    "overviewOnlyAbove": 19,
+    "nativeOnlyAbove": 4
+  },
+  "candidates": 52,
+  "sourceModified": false,
+  "releaseAllowed": false,
+  "screeningOnly": true,
+  "interpretation": "All means all sampled lower-envelope vertices, not footprint or entire building. Negative heights can represent subsurface base. No automatic repair.",
+  "verificationRunId": 51123468077,
+  "verificationJobId": 157874968635,
+  "conclusion": "success",
+  "next": "V9.25-I-B: integrate bounded BuildingStream with H renderer and existing camera/collision; test real browser, inspect 18 high-priority lower-envelope candidates visually/exactly, 19 overview-only candidates may be LOD-specific. No unverified corrections."
+}
