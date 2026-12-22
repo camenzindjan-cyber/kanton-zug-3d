@@ -13,15 +13,19 @@
       return root.ZUG_NEW_ENGINE.wallGenerator.buildCandidate(rec,function(x,z){return root.ZUG_NEW_ENGINE.adapter.getTerrainHeight(x,z);},root.THREE);
     },
     scan:function(ids,onProgress,onDone,batchSize){
-      var list=ids||Array.from({length:root.ZUG_NEW_ENGINE.adapter.getCount()},function(_,i){return i;}), pos=0, results=[], size=Math.max(1,batchSize||150);
+      var list=ids||Array.from({length:root.ZUG_NEW_ENGINE.adapter.getCount()},function(_,i){return i;}), pos=0, results=[], size=Math.max(1,batchSize||150), budgetMs=8;
+      function now(){return root.performance&&typeof root.performance.now==='function'?root.performance.now():Date.now();}
       function next(){
-        var end=Math.min(pos+size,list.length);
-        for(;pos<end;pos++) results.push(api.inspectBuilding(list[pos]));
+        var start=now(), startPos=pos, end=Math.min(pos+size,list.length);
+        while(pos<end && (pos===startPos || now()-start<budgetMs)){
+          results.push(api.inspectBuilding(list[pos]));
+          pos++;
+        }
         if(onProgress) onProgress(pos,list.length,results);
         if(pos<list.length) setTimeout(next,0); else if(onDone) onDone(results,api.summarize(results));
       }
       next();
-      return {total:list.length,batchSize:size,sourceMutated:false};
+      return {total:list.length,batchSize:size,timeBudgetMs:budgetMs,sourceMutated:false};
     },
     summarize:function(results){
       var s={total:results.length,valid:0,invalid:0,notAssessed:0,issues:0,sourceMutated:false,visualChecksCompleted:0};

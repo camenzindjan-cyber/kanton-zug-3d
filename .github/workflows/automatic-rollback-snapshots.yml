@@ -1,0 +1,43 @@
+name: Automatic rollback snapshots – Kanton Zug 3D
+on:
+  push:
+    branches:
+      - main
+      - import/v145-extracted
+  schedule:
+    - cron: '11 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: automatic-rollback-snapshots
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    name: Create immutable branch snapshots
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Snapshot main and V145 import refs
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const sources = context.eventName === 'push'
+              ? [context.ref.replace('refs/heads/', '')]
+              : ['main', 'import/v145-extracted'];
+            const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+            for (const source of sources) {
+              const ref = await github.rest.git.getRef({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                ref: 'heads/' + source
+              });
+              const safe = source.replace(/[^a-zA-Z0-9._-]/g, '-');
+              const branch = `backup/auto/${safe}/${stamp}-run-${context.runId}`;
+              await github.rest.git.createRef({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                ref: 'refs/heads/' + branch,
+                sha: ref.data.object.sha
+              });
+              core.info(`Created ${branch} at ${ref.data.object.sha}`);
+            }

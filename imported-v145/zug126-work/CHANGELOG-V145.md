@@ -1,6 +1,6 @@
 # Kanton Zug 3D – V145
 
-## Browser-Test- und Release-Gate
+## Adapter-Cache-Optimierung (10.12.2026)\n- V141-Read-only-Adapter: LRU-Verwaltung von separatem Array mit `indexOf`/`splice` auf die Einfügereihenfolge der JavaScript-Map umgestellt. Cache-Hits aktualisieren die MRU-Position durch `delete`/`set`; ältester Eintrag wird über den ersten Map-Schlüssel entfernt.\n- Ziel: konstante Cache-Verwaltungsoperationen statt linearer Array-Suche/Verschiebung; Cache-Limit 512, defensive Kopien und Fresh-Read-Bypass unverändert.\n- Regressionstest ergänzt: 512 Einträge füllen, Eintrag 0 erneut verwenden, 512 laden und nachweisen, dass Eintrag 1 als ältester Eintrag verdrängt wird.\n- Node-/CI-Nachprüfung: ausstehend.\n\n## Browser-Test- und Release-Gate
 - Ursache `ERR_BLOCKED_BY_ADMINISTRATOR` anhand der aktiven Chromium-Verwaltungsrichtlinie untersucht.
 - Bestätigter Befund: `/etc/chromium/policies/managed/000_policy_merge.json` enthält `URLBlocklist: ["*"]`.
 - Ein lokaler HTTP-Server startet erfolgreich und liefert `200 OK`; erst Chromium-Navigation auf `http://127.0.0.1` wird mit `ERR_BLOCKED_BY_ADMINISTRATOR` abgewiesen. Auch `file://` wird abgewiesen.

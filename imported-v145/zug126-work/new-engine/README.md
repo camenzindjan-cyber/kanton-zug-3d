@@ -4,7 +4,7 @@
 NE-003 läuft parallel zur V141-Bestands-Engine. Die eingebetteten V141-Daten werden ausschliesslich über defensive Kopien gelesen. Die Engine ersetzt keine Bestands-Meshes, verändert keine Originaldaten und fügt keine Kandidaten in die Hauptszene ein.
 
 ## Automatischer Prüfprozess
-- Vollscan aller Gebäude beim Laden der Anwendung.
+- Automatischer Vollscan aller Gebäude erst nach abgeschlossenem Kartenstart und in einer Browser-Leerlaufphase (bei ausgeblendetem Tab pausiert); manueller Vollscan bleibt verfügbar.
 - Asynchrone Pakete (Standard 40 Gebäude) zur Begrenzung langer synchroner Blockaden.
 - Fortschrittsanzeige, erneuter Scan und JSON-/CSV-Export.
 - IndexedDB-Historie für Läufe, Befunde, Kandidaten und Fingerprint-Baseline; flüchtiger Fallback bei fehlender Speicherung.
