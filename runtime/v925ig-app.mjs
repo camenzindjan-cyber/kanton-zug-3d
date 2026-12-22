@@ -45,7 +45,9 @@ try{
  controls.enabled=false;
  const nativeRatio=Math.min(devicePixelRatio,1.5);let interactive=false,qualityTimer=0;
  const setQuality=active=>{interactive=active;const ratio=active?Math.min(nativeRatio,1):nativeRatio;if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio)};
- const render=()=>{if(frameId)cancelAnimationFrame(frameId);frameId=0;if(closed||document.hidden)return;renderer.render(scene,camera);status.dataset.calls=String(renderer.info.render.calls);status.dataset.triangles=String(renderer.info.render.triangles)};
+ const frustum=new T.Frustum(),projection=new T.Matrix4(),worldBox=new T.Box3();let culled=0;
+ const updateVisibility=()=>{camera.updateMatrixWorld(true);projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(projection);culled=0;for(const mesh of buildingBridge.meshes.values()){mesh.updateWorldMatrix(true,false);worldBox.copy(mesh.geometry.boundingBox).expandByScalar(.001).applyMatrix4(mesh.matrixWorld);mesh.visible=frustum.intersectsBox(worldBox);if(!mesh.visible)culled++}};
+ const render=()=>{if(frameId)cancelAnimationFrame(frameId);frameId=0;if(closed||document.hidden)return;updateVisibility();renderer.render(scene,camera);status.dataset.calls=String(renderer.info.render.calls);status.dataset.triangles=String(renderer.info.render.triangles)};
  const invalidate=()=>{if(!closed&&!frameId)frameId=requestAnimationFrame(render)};
  function updateStatus(){status.dataset.detail=stream.active.join(',');status.dataset.meshes=String(bridge.meshes.size);status.dataset.buildingMeshes=String(buildingBridge.meshes.size);status.textContent='V9.25-I-G · '+visual.objects+' Gebäude · Diagnose';status.dataset.ready='true'}
  const cameraFocus=()=>{const p=near.mode==='ground'?camera.position:controls.target;return {x:p.x,z:p.z,distance:near.mode==='ground'?0:camera.position.distanceTo(controls.target)}};
@@ -71,7 +73,7 @@ try{
  // Only diagnostic/test API, no public release UI.
  window.zug3dIG={renderer,scene,camera,controls,near,stream,bridge,buildings,buildingBridge,adapter,focus,render,dispose,get quality(){return {interactive,ratio:renderer.getPixelRatio(),nativeRatio}},
   setView(x,z,d){const h=stream.height(x,z);if(h===null)throw Error('View outside terrain');controls.target.set(x,h,z);camera.position.set(x+d*.5,h+d*.70710678,z+d*.5);camera.lookAt(controls.target);controls.update();clearTimeout(timer);timer=0;invalidate()},
-  get stats(){return {terrain:bridge.stats(),buildings:buildingBridge.stats(),objects:buildings.current?.objects,collision:buildings.collision.stats(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,active:[...stream.active],mode:near.mode}},
+  get stats(){return {culled,terrain:bridge.stats(),buildings:buildingBridge.stats(),objects:buildings.current?.objects,collision:buildings.collision.stats(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,active:[...stream.active],mode:near.mode}},
   sample(){return stream.height(camera.position.x,camera.position.z)}
  };
 }catch(e){status.textContent='Streaming-Diagnose fehlgeschlagen';status.dataset.error=String(e.message??e);stream?.close();buildings?.close();bridge?.close();buildingBridge?.close();material?.dispose();renderer?.dispose();console.error(e)}
