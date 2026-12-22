@@ -15,7 +15,7 @@ export function relativeURL(base,path){
  const b=new URL(base),u=new URL(path,b);ensure(b.pathname.endsWith('/')&&u.origin===b.origin&&u.pathname.startsWith(b.pathname),'Invalid data URL');return u.href
 }
 export class ByteCache{
- constructor({maxBytes=32*1024*1024,maxPending=3,fetcher=globalThis.fetch}={}){
+ constructor({maxBytes=32*1024*1024,maxPending=3,fetcher=(...args)=>globalThis.fetch(...args)}={}){
   ensure(int(maxBytes)&&maxBytes>0&&int(maxPending)&&maxPending>0,'Cache budget');this.maxBytes=maxBytes;this.maxPending=maxPending;this.fetcher=fetcher;this.cache=new Map();this.pending=new Map();this.resident=0;this.reserved=0;this.peak=0;this.hits=0;this.fetches=0;this.evictions=0;
  }
  async get(url,size,hash){

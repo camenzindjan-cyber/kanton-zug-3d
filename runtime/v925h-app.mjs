@@ -10,7 +10,7 @@ const json=async p=>{const r=await fetch(url(p));if(!r.ok)throw Error('HTTP '+r.
 let renderer,bridge,stream,closed=false,frameId=0,timer=0,token=0;
 try{
  const [b,t]=await Promise.all([json('data/buildings/manifest.json'),json('data/terrain/manifest.json')]);
- const adapter=new DataAdapter(b,t,{buildingBase:url('data/buildings/'),terrainBase:url('data/terrain/'),maxBytes:32*1024*1024});
+ const adapter=new DataAdapter(b,t,{buildingBase:url('data/buildings/'),terrainBase:url('data/terrain/'),maxBytes:32*1024*1024,fetcher:globalThis.fetch.bind(globalThis)});
  const scene=new T.Scene();scene.background=new T.Color(0xdce3e7);const camera=new T.PerspectiveCamera(45,innerWidth/innerHeight,1,80000);
  const mobile=matchMedia('(pointer:coarse)').matches;renderer=new T.WebGLRenderer({antialias:!mobile,powerPreference:mobile?'low-power':'default'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:1.5));renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);
