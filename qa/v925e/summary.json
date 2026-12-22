@@ -1,0 +1,32 @@
+{
+  "version": "V9.25-E",
+  "objects": 24708,
+  "triangles": 1752383,
+  "buildingChunks": 371,
+  "terrainTiles": 289,
+  "nativeSamples": 72250000,
+  "overviewSamples": 751689,
+  "seams": 532,
+  "mixedLODVariants": 2128,
+  "seamTriangles": 1168272,
+  "diagonalAdjacencies": 512,
+  "completeCornerPatches": 244,
+  "cache": {
+    "residentBytes": 33006756,
+    "reservedBytes": 0,
+    "peakAccountedBytes": 33551112,
+    "cacheHits": 288,
+    "fetches": 661,
+    "evictions": 630,
+    "pending": 0
+  },
+  "httpAdapterTested": true,
+  "browserTested": false,
+  "geometryChanged": false,
+  "releaseAllowed": false,
+  "verificationRunId": 51112315402,
+  "verificationJobId": 157835640266,
+  "conclusion": "success",
+  "next": "V9.25-F Terrain-Mesh-Generator: native Randpunkte, vollständige LOD-Topologie, Normalen/Winding, 3D-Stitching, Sampler-Abgleich. Anschliessend Kamera/Kollisionsregression und itch-Gate.",
+  "notes": "Node HTTP, kein Browser. Cachebudget keine RAM-Messung. V9.21-C und Originaldaten unverändert."
+}
