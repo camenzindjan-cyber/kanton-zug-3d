@@ -44,14 +44,14 @@ const report={version:'V9.25-I-H',scope:'Actual canton terrain and full visual b
   assert.equal(r.transition.failed.status,'error');assert.ok(r.transition.preserved);assert.equal(r.transition.next.status,'committed',JSON.stringify(r.transition.next));assert.ok(['committed','unchanged'].includes(r.transition.restore.building.status)&&r.transition.valid);
   r.performance=await page.evaluate(async()=>{const h=window.zug3dIG;
    const measure=async()=>{const times=[];let last=performance.now();for(let i=0;i<60;i++){await new Promise(requestAnimationFrame);h.render();const now=performance.now();times.push(now-last);last=now}const sorted=[...times].sort((a,b)=>a-b);return {frames:times.length,meanMs:times.reduce((a,b)=>a+b,0)/times.length,p95Ms:sorted[Math.ceil(sorted.length*.95)-1],calls:h.stats.calls,triangles:h.stats.triangles}};
-   const initial=await measure(),p=h.controls.target.clone();h.setView(p.x,p.z,12000);const overviewDistance=h.camera.position.distanceTo(h.controls.target),overview=await measure();
-   return {initial,overview,overviewDistance,heap:performance.memory?{used:performance.memory.usedJSHeapSize,total:performance.memory.totalJSHeapSize}:null,cache:h.adapter.cache.stats()};
+   const initial=await measure(),p=h.controls.target.clone(),originalDistance=h.camera.position.distanceTo(h.controls.target);h.setView(p.x,p.z,12000);const overviewDistance=h.camera.position.distanceTo(h.controls.target),overview=await measure();
+   h.setView(p.x,p.z,originalDistance);await h.focus({x:p.x,z:p.z,distance:originalDistance});return {initial,overview,overviewDistance,heap:performance.memory?{used:performance.memory.usedJSHeapSize,total:performance.memory.totalJSHeapSize}:null,cache:h.adapter.cache.stats()};
   });
   r.ground=await page.evaluate(async()=>{const h=window.zug3dIG,s=h.buildings,p=h.camera.position;const points=[];for(const c of s.current.batches.values())for(const o of c.entries){const a=o.original; if(a.length)points.push([a[0]+8,a[2]+8]);if(points.length>=80)break} 
    // Use a verified safe spawn in currently resident collision coverage. Never bypass camera guards.
-   let entered=false,moved=false,eye=null;
-   for(const [x,z] of points.slice(0,80)){const q=s.collision.spawn(x,z,(a,b)=>h.stream.height(a,b));if(!q)continue;h.setView(q.x,q.z,25);for(let i=0;i<12&&h.near.mode!=='ground';i++)h.near.zoom(.65);if(h.near.mode==='ground'){entered=true;const before=h.camera.position.clone();for(const [dx,dy] of [[0,10],[10,0],[0,-10],[-10,0]]){h.near.pan(dx,dy,null,true);if(h.camera.position.distanceTo(before)>.01){moved=true;break}}eye=h.camera.position.y-h.sample();break}}
-   return {entered,moved,eye,valid:h.near.validPose()};
+   let entered=false,moved=false,eye=null;const attempts=[];
+   for(const [x,z] of points.slice(0,80)){const q=s.collision.spawn(x,z,(a,b)=>h.stream.height(a,b));if(!q)continue;if(h.near.mode!=='orbit')break;h.setView(q.x,q.z,25);await h.focus({x:q.x,z:q.z,distance:25});const modes=[];for(let i=0;i<12&&h.near.mode!=='ground';i++){h.near.zoom(.65);modes.push({mode:h.near.mode,distance:h.camera.position.distanceTo(h.controls.target),valid:h.near.validPose()})}attempts.push({x:q.x,z:q.z,modes});if(h.near.mode==='ground'){entered=true;const before=h.camera.position.clone();for(const [dx,dy] of [[0,10],[10,0],[0,-10],[-10,0]]){h.near.pan(dx,dy,null,true);if(h.camera.position.distanceTo(before)>.01){moved=true;break}}eye=h.camera.position.y-h.sample();break}}
+   return {entered,moved,eye,valid:h.near.validPose(),attempts};
   });
   assert.ok(r.ground.entered&&r.ground.moved&&r.ground.valid&&Math.abs(r.ground.eye-1.7)<.01,JSON.stringify(r.ground));
   r.end=await page.evaluate(()=>{const h=window.zug3dIG,gl=h.renderer.getContext(),error=gl.getError();h.dispose();return {error,terrain:h.bridge.stats(),buildings:h.buildingBridge.stats(),closed:document.querySelector('#status').dataset.closed}});
