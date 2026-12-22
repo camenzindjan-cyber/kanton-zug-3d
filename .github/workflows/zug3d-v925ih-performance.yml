@@ -5,6 +5,10 @@ on:
     paths:
       - '.github/workflows/zug3d-v925ih-performance.yml'
       - 'runtime/v925ih-*'
+      - 'runtime/v925ig-*'
+      - 'runtime/v925i-buildings.mjs'
+      - 'runtime/v925h-renderer.mjs'
+      - 'runtime/v925e-data.mjs'
       - 'tools/v925ig-prepare.py'
   workflow_dispatch:
 permissions:
