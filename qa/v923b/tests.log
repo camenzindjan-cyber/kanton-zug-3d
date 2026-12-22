@@ -1,0 +1,17 @@
+test_bad_2d (__main__.Test.test_bad_2d) ... ok
+test_exact_building (__main__.Test.test_exact_building) ... ok
+test_lossless_roundtrip (__main__.Test.test_lossless_roundtrip) ... ok
+test_reject_host (__main__.Test.test_reject_host) ... ok
+test_reject_missing (__main__.Test.test_reject_missing) ... ok
+test_reject_newer (__main__.Test.test_reject_newer) ... ok
+test_reject_wrong_tile (__main__.Test.test_reject_wrong_tile) ... ok
+test_terrain_candidates_no_selection (__main__.Test.test_terrain_candidates_no_selection) ... ok
+test_zip_duplicate (__main__.Test.test_zip_duplicate) ... /usr/lib/python3.13/zipfile/__init__.py:1655: UserWarning: Duplicate name: 'fake.gdb/a'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+ok
+test_zip_traversal (__main__.Test.test_zip_traversal) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.074s
+
+OK

@@ -1,0 +1,44 @@
+name: ZUG3D V9.23-B Original Acquisition
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - 'tools/v923b-acquire.py'
+      - 'tools/v923b-acquire-test.py'
+      - '.github/workflows/zug3d-v923b-acquire.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install GDAL
+        run: sudo apt-get update && sudo apt-get install -y python3-gdal
+      - name: Lossless import regression tests
+        run: /usr/bin/python3 tools/v923b-acquire-test.py
+      - name: Resolve approved catalogue and acquire original building archives
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 tools/v923b-acquire.py qa/v923a/inventory.json "$(cat qa/v923a/inventory-sha256.txt)" artifacts/v923b
+      - name: Upload original archives and WKB (including partial evidence)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zug3d-v923b-originals
+          path: artifacts/v923b/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Upload compact catalogue and extraction reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zug3d-v923b-reports
+          path: artifacts/v923b/*.json
+          retention-days: 30
+          if-no-files-found: error

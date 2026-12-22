@@ -1,0 +1,10 @@
+{
+  "gdal": "3100300",
+  "records": 3459,
+  "triangleFaces": 270856,
+  "types": {
+    "TIN": 3451,
+    "MULTIPOLYGON": 8
+  },
+  "exactWkbRoundtrip": true
+}
