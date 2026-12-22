@@ -1,6 +1,6 @@
 import importlib.util,tempfile,unittest,zipfile
 from pathlib import Path
-from osgeo import ogr,gdal
+from osgeo import ogr,gdal,osr
 s=importlib.util.spec_from_file_location('scope',Path(__file__).with_name('v924a-scope.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 gdal.UseExceptions();ogr.UseExceptions()
 class Tests(unittest.TestCase):
@@ -40,4 +40,8 @@ class Tests(unittest.TestCase):
    p=Path(t)/'b.zip'
    with zipfile.ZipFile(p,'w') as z:z.writestr('boundary.gdb/x','a');z.writestr('boundary.gdb'+chr(92)+'x','b')
    with self.assertRaises(ValueError):m.unpack_boundary(p,Path(t)/'out')
+ def test_compound_crs(self):
+  vert=osr.SpatialReference();vert.ImportFromEPSG(5728);c=osr.SpatialReference();c.SetCompoundCS('LV95 LN02',m.srs(2056),vert);self.assertTrue(m.horizontal_lv95(c).IsSame(m.srs(2056)))
+ def test_wrong_horizontal_crs(self):
+  with self.assertRaises(ValueError):m.horizontal_lv95(m.srs(4326))
 if __name__=='__main__':unittest.main(verbosity=2)

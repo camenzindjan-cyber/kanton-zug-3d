@@ -1,7 +1,9 @@
 test_approved_boundary_asset (__main__.Tests.test_approved_boundary_asset) ... ok
 test_archive_duplicate_normalized (__main__.Tests.test_archive_duplicate_normalized) ... ok
 test_archive_traversal (__main__.Tests.test_archive_traversal) ... ok
-test_boundary_identity (__main__.Tests.test_boundary_identity) ... ok
+test_boundary_identity (__main__.Tests.test_boundary_identity) ... boundary CRS PROJCS["CH1903+ / LV95",GEOGCS["CH1903+",DATUM["CH1903+",SPHEROID["Bessel 1841",6377397.155,299.1528128,AUTHORITY["EPSG","7004"]],AUTHORITY["EPSG","6150"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4150"]],PROJECTION["Hotine_Oblique_Mercator_Azimuth_Center"],PARAMETER["latitude_of_center",46.9524055555556],PARAMETER["longitude_of_center",7.43958333333333],PARAMETER["azimuth",90],PARAMETER["rectified_grid_angle",90],PARAMETER["scale_factor",1],PARAMETER["false_easting",2600000],PARAMETER["false_northing",1200000],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","2056"]]
+ok
+test_compound_crs (__main__.Tests.test_compound_crs) ... ok
 test_cross (__main__.Tests.test_cross) ... ok
 test_degenerate (__main__.Tests.test_degenerate) ... ok
 test_hole (__main__.Tests.test_hole) ... ok
@@ -11,8 +13,9 @@ test_support_and_no_selection (__main__.Tests.test_support_and_no_selection) ...
 test_touch (__main__.Tests.test_touch) ... ok
 test_windows_archive (__main__.Tests.test_windows_archive) ... boundary ZIP members 1 normalized paths 1
 ok
+test_wrong_horizontal_crs (__main__.Tests.test_wrong_horizontal_crs) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.027s
+Ran 14 tests in 0.026s
 
 OK

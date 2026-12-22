@@ -40,10 +40,18 @@ def unpack_boundary(src,dest):
   req(z.testzip() is None,'boundary archive CRC')
  db=list(dest.rglob('*.gdb'));req(len(db)==1 and db[0].is_dir(),'boundary GDB count')
  return db[0]
+def horizontal_lv95(sr):
+ req(sr is not None,'missing boundary CRS')
+ h=sr.Clone()
+ # Vertical reference is explicitly unused for administrative planning.
+ if h.IsCompound():h.StripVertical()
+ h.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
+ req(bool(h.IsSame(srs(2056))),'boundary horizontal CRS mismatch: '+sr.ExportToWkt())
+ return h
 def boundary(db):
  ds=gdal.OpenEx(str(db),gdal.OF_VECTOR|gdal.OF_READONLY);req(ds is not None,'boundary database')
  layers=[ds.GetLayerByIndex(i) for i in range(ds.GetLayerCount())];ls=[l for l in layers if l.GetName().lower()=='tlm_kantonsgebiet'];req(len(ls)==1,'canton layer')
- l=ls[0];sr=l.GetSpatialRef();req(sr is not None and sr.GetAuthorityCode(None)=='2056','boundary CRS')
+ l=ls[0];sr=l.GetSpatialRef();horizontal_lv95(sr);print('boundary CRS',sr.ExportToWkt(),flush=True)
  fields={f.GetName().lower():f.GetName() for f in l.schema};req('name' in fields and 'kantonsnummer' in fields,'canton fields')
  parts=[];raw=[]
  for f in l:
