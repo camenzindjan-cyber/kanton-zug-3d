@@ -1,0 +1,31 @@
+{
+  "version": "V9.22-A",
+  "scope": "Diagnostic-only 1m column screening on all original rendered triangle faces, with projected line/point extrema and edge tolerance; selected 43 source WKB meshes independently compared at original candidates and a 3x3 0.1m neighborhood. Not an engineering/foundation or survey-intent certification.",
+  "buildings": 3459,
+  "legacySamples": 964160,
+  "correctedSamples": 964160,
+  "legacyAbove": 1290,
+  "correctedAbove": 1290,
+  "legacyCandidateBuildings": 42,
+  "correctedCandidateBuildings": 42,
+  "removed": 0,
+  "verticalOnly": 0,
+  "addedColumns": 0,
+  "lowered": 0,
+  "newCandidates": [],
+  "selected": 43,
+  "classifications": {
+    "SOURCE_EDGE_OR_NARROW_GAP": 8,
+    "SOURCE_FULLY_BELOW": 1,
+    "SOURCE_PERSISTENT_LOCAL_GAP": 33,
+    "SOURCE_FULLY_ABOVE": 1
+  },
+  "sourceWkbHashesVerified": 3459,
+  "sourceConnectedClosedEdgeShells": 43,
+  "sourceTerrainCrossingBuildings": 41,
+  "maxSourceRenderExtremumDifference": 0.00002,
+  "sourceStableWitnesses": 1154,
+  "sourcePositiveWitnesses": 1290,
+  "sourceMissing": 0,
+  "sourceNotPositive": 0
+}
