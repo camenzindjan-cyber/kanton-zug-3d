@@ -43,6 +43,8 @@ try{
  buildings=new BuildingStream(adapter,{onSwap:e=>buildingBridge.precommit(e.next,e.previous)});
  const near=createNearCamera(T,camera,controls,renderer.domElement,{height:(x,z)=>stream.height(x,z),collision:buildings.collision,onState:mode=>status.dataset.cameraMode=mode});
  controls.enabled=false;
+ const nativeRatio=Math.min(devicePixelRatio,1.5);let interactive=false,qualityTimer=0;
+ const setQuality=active=>{interactive=active;const ratio=active?Math.min(nativeRatio,1):nativeRatio;if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio)};
  const render=()=>{frameId=0;if(closed||document.hidden)return;renderer.render(scene,camera);status.dataset.calls=String(renderer.info.render.calls);status.dataset.triangles=String(renderer.info.render.triangles)};
  const invalidate=()=>{if(!closed&&!frameId)frameId=requestAnimationFrame(render)};
  function updateStatus(){status.dataset.detail=stream.active.join(',');status.dataset.meshes=String(bridge.meshes.size);status.dataset.buildingMeshes=String(buildingBridge.meshes.size);status.textContent='V9.25-I-G · '+visual.objects+' Gebäude · Diagnose';status.dataset.ready='true'}
@@ -58,16 +60,16 @@ try{
   updateStatus();invalidate();return {building:b,terrain:r};
  }
  let last='';
- const schedule=()=>{invalidate();if(timer)return;timer=setTimeout(()=>{timer=0;const f=cameraFocus(),p=camera.position,k=[f.x,f.z,p.x,p.z].map(v=>Math.floor(v/50)).join(':')+':'+Math.floor(Math.log2(Math.max(1,f.distance)));if(k===last)return;last=k;focus(f).then(r=>{if(r.building.status==='error'||r.terrain.status==='error')last=''}).catch(e=>{status.dataset.error=e.message})},150)};
+ const schedule=()=>{setQuality(true);clearTimeout(qualityTimer);qualityTimer=setTimeout(()=>{if(!closed){setQuality(false);invalidate()}},220);invalidate();if(timer)return;timer=setTimeout(()=>{timer=0;const f=cameraFocus(),p=camera.position,k=[f.x,f.z,p.x,p.z].map(v=>Math.floor(v/50)).join(':')+':'+Math.floor(Math.log2(Math.max(1,f.distance)));if(k===last)return;last=k;focus(f).then(r=>{if(r.building.status==='error'||r.terrain.status==='error')last=''}).catch(e=>{status.dataset.error=e.message})},150)};
  await stream.init();const visual=await stageFullBuildings(adapter);buildingBridge.swap({next:visual,previous:null,added:[...visual.batches.values()],removed:[]});const initial=await focus(cameraFocus());if(!buildings.current||initial.building.status==='error'||initial.terrain.status==='error')throw Error('Initial stream failed: '+JSON.stringify(initial));controls.enabled=true;updateStatus();invalidate();
  controls.addEventListener('change',schedule);
  installMapTouch(T,camera,controls,renderer.domElement,schedule,{near,onEnd:schedule});
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);invalidate()});
  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();status.dataset.error='WebGL context lost';dispose()});
- function dispose(){if(closed)return;closed=true;clearTimeout(timer);cancelAnimationFrame(frameId);controls.dispose();stream.close();buildings.close();bridge.close();buildingBridge.close();material.dispose();renderer.dispose();status.dataset.closed='true'}
+ function dispose(){if(closed)return;closed=true;clearTimeout(timer);clearTimeout(qualityTimer);cancelAnimationFrame(frameId);controls.dispose();stream.close();buildings.close();bridge.close();buildingBridge.close();material.dispose();renderer.dispose();status.dataset.closed='true'}
  addEventListener('pagehide',dispose,{once:true});
  // Only diagnostic/test API, no public release UI.
- window.zug3dIG={renderer,scene,camera,controls,near,stream,bridge,buildings,buildingBridge,adapter,focus,render,dispose,
+ window.zug3dIG={renderer,scene,camera,controls,near,stream,bridge,buildings,buildingBridge,adapter,focus,render,dispose,get quality(){return {interactive,ratio:renderer.getPixelRatio(),nativeRatio}},
   setView(x,z,d){const h=stream.height(x,z);if(h===null)throw Error('View outside terrain');controls.target.set(x,h,z);camera.position.set(x+d*.5,h+d*.70710678,z+d*.5);camera.lookAt(controls.target);controls.update();clearTimeout(timer);timer=0;invalidate()},
   get stats(){return {terrain:bridge.stats(),buildings:buildingBridge.stats(),objects:buildings.current?.objects,collision:buildings.collision.stats(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,active:[...stream.active],mode:near.mode}},
   sample(){return stream.height(camera.position.x,camera.position.z)}
