@@ -1,0 +1,19 @@
+{
+  "file": "ZUG3D-V9.21-C-MOBILE-ITCH.zip",
+  "staticGatePassed": true,
+  "rootIndex": true,
+  "files": 123,
+  "extractedBytes": 37162121,
+  "largestFileBytes": 9776520,
+  "limits": {
+    "files": 1000,
+    "extractedBytes": 500000000,
+    "singleFileBytes": 200000000,
+    "pathCharacters": 240
+  },
+  "errors": [],
+  "browserTested": false,
+  "published": false,
+  "releaseDecision": "separate gate required",
+  "sha256": "139b117f0054a4f44fe21c9b1e772f0e9d08a37b557e89482d4f9e0c9c0a2c46"
+}

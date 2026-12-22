@@ -1,0 +1,20 @@
+name: ZUG3D Itch ZIP Structure Guard
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - 'tools/v925-itch-gate.py'
+      - 'tools/v925-itch-gate-test.py'
+      - '.github/workflows/zug3d-itch-zip-guard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: ZIP structure and size guard regression tests
+        run: python3 tools/v925-itch-gate-test.py

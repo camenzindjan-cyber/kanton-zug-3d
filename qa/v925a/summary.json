@@ -1,0 +1,28 @@
+{
+  "version": "V9.25-A",
+  "boundarySha256": "e51cb809ba27844de9984e324490adfee26f986da34fa994156b5d3b44c6cf40",
+  "cellSizeM": 1000,
+  "chunkUncompressedLimitBytes": 2097152,
+  "sourceFeatures": 38676,
+  "scopeCounts": {
+    "outside": 13968,
+    "inside": 24704,
+    "crossing_included": 4,
+    "review": 0
+  },
+  "boundaryDisplayPolicy": "2026-12-22 user approved full display of four confirmed crossing objects; no clipping; uncertain objects separate",
+  "buildingIndexSha256": "ea072c689653060a617d8cbe08d231e7786583acd48a15a89075673fa503544b",
+  "geometryChanged": false,
+  "releaseAllowed": false,
+  "coverageCertified": false,
+  "format": "lossless original WKB JSONL.gz staging, not browser mesh",
+  "chunkCount": 371,
+  "buildingCells": 250,
+  "terrainTiles": 289,
+  "stagedWkbBytes": 28058046,
+  "uncompressedStageBytes": 388551152,
+  "maxChunkBytes": 2097141,
+  "oversizeSingleObjects": 0,
+  "maxChunksPerCell": 18,
+  "verificationRunId": 51105397461
+}

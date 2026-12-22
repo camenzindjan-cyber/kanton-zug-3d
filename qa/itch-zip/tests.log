@@ -1,0 +1,11 @@
+test_case (__main__.Tests.test_case) ... ok
+test_collision (__main__.Tests.test_collision) ... ok
+test_good (__main__.Tests.test_good) ... ok
+test_limits (__main__.Tests.test_limits) ... ok
+test_nested (__main__.Tests.test_nested) ... ok
+test_unsafe (__main__.Tests.test_unsafe) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
