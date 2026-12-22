@@ -1,0 +1,44 @@
+name: ZUG3D V9.25-I-C Source Candidate Audit
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - '.github/workflows/zug3d-v925ic-source-audit.yml'
+      - 'tools/v925ic-source-audit*'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install GDAL and NumPy
+        run: sudo apt-get update && sudo apt-get install -y python3-gdal python3-numpy
+      - name: Source topology regression tests
+        run: /usr/bin/python3 tools/v925ic-source-audit-test.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925a-stage
+          run-id: 51105397461
+          github-token: ${{ github.token }}
+          path: input/v925a
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v925c-render
+          run-id: 51110861828
+          github-token: ${{ github.token }}
+          path: input/v925c
+      - name: Verify source geometry and exact neighbour connections
+        run: /usr/bin/python3 tools/v925ic-source-audit.py input/v925a input/v925c docs/v925ib-contact-report.json artifacts/v925ic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zug3d-v925ic-source-report
+          path: artifacts/v925ic/
+          if-no-files-found: warn
+          retention-days: 30
