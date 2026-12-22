@@ -1,0 +1,9 @@
+test_dtype (__main__.Tests.test_dtype) ... ok
+test_nan (__main__.Tests.test_nan) ... ok
+test_neighbors (__main__.Tests.test_neighbors) ... ok
+test_split (__main__.Tests.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+OK

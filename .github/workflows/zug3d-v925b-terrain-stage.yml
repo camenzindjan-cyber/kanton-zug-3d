@@ -1,0 +1,39 @@
+name: ZUG3D V9.25-B Native Terrain Staging
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - '.github/workflows/zug3d-v925b-terrain-stage.yml'
+      - 'tools/v925b-terrain-stage.py'
+      - 'tools/v925b-terrain-stage-test.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  terrain-stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install GDAL and NumPy
+        run: sudo apt-get update && sudo apt-get install -y python3-gdal python3-numpy
+      - name: Native chunk regression tests
+        run: /usr/bin/python3 tools/v925b-terrain-stage-test.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v924b-native-terrain
+          run-id: 51033903485
+          github-token: ${{ github.token }}
+          path: input/v924b
+      - name: Build original native sample chunks and global lattice map
+        run: /usr/bin/python3 tools/v925b-terrain-stage.py input/v924b artifacts/v925b
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: zug3d-v925b-terrain-stage
+          path: artifacts/v925b/
+          if-no-files-found: error
+          retention-days: 30
