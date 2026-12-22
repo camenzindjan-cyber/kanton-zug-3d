@@ -65,7 +65,11 @@ function buildBatches(patches,old){
   if(prev&&keysEqual(prev.parts,ps)){batches.set(key,prev);continue}
   const verts=ps.reduce((n,p)=>n+count(p),0),ni=ps.reduce((n,p)=>n+p.indices.length,0);
   const origin=ps[0].origin.slice(),positions=new Float32Array(verts*3),normals=new Float32Array(verts*3),indices=new Uint32Array(ni);let v=0,i=0;
-  for(const p of ps){const dx=p.origin[0]-origin[0],dz=p.origin[1]-origin[1];for(let j=0;j<p.positions.length;j+=3){positions[v*3+j]=p.positions[j]+dx;positions[v*3+j+1]=p.positions[j+1];positions[v*3+j+2]=p.positions[j+2]+dz}
+  for(const p of ps){const dx=p.origin[0]-origin[0],dz=p.origin[1]-origin[1],offset=v*3;
+   // Copy original height bits unchanged; translate only horizontal coordinates.
+   new Uint32Array(positions.buffer,offset*4,p.positions.length).set(new Uint32Array(p.positions.buffer,p.positions.byteOffset,p.positions.length));
+   for(let j=0;j<p.positions.length;j+=3){positions[offset+j]=p.positions[j]+dx;positions[offset+j+2]=p.positions[j+2]+dz;
+    check(positions[offset+j]+origin[0]===p.positions[j]+p.origin[0]&&positions[offset+j+2]+origin[1]===p.positions[j+2]+p.origin[1],'Batch horizontal precision '+key+' '+p.key+' '+j)}
    normals.set(p.normals,v*3);for(let j=0;j<p.indices.length;j++)indices[i+j]=p.indices[j]+v;v+=count(p);i+=p.indices.length
   }
   batches.set(key,{key,parts:ps,origin,translation:[origin[0],-WORLD_ORIGIN[2],origin[1]],positions,normals,indices})

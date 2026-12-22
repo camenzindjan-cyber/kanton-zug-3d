@@ -19,7 +19,7 @@ const stream=new TerrainStream(adapter,{onSwap({next,previous,added,removed}){
  // independently inspect every newly assembled GPU upload buffer against
  // the non-batched patches used by the height sampler.
  for(const b of added){let v=0,i=0;for(const p of b.parts){for(let j=0;j<p.positions.length;j+=3){
-  if(b.positions[v*3+j]+b.origin[0]!==p.positions[j]+p.origin[0]||!Object.is(b.positions[v*3+j+1],p.positions[j+1])||b.positions[v*3+j+2]+b.origin[1]!==p.positions[j+2])throw Error('Batch coordinate mismatch');
+  if(b.positions[v*3+j]+b.origin[0]!==p.positions[j]+p.origin[0]||!Object.is(b.positions[v*3+j+1],p.positions[j+1])||b.positions[v*3+j+2]+b.origin[1]!==p.positions[j+2])throw Error('Batch coordinate mismatch '+JSON.stringify({batch:b.key,patch:p.key,j,v,bOrigin:b.origin,pOrigin:p.origin,b:[...b.positions.subarray(v*3+j,v*3+j+3)],p:[...p.positions.subarray(j,j+3)]}));
   for(let k=0;k<3;k++)if(!Object.is(b.normals[v*3+j+k],p.normals[j+k]))throw Error('Batch normal mismatch');verticesVerified++}
   for(let j=0;j<p.indices.length;j++)if(b.indices[i+j]!==p.indices[j]+v)throw Error('Batch index mismatch');
   v+=p.positions.length/3;i+=p.indices.length}assert.equal(v*3,b.positions.length);assert.equal(i,b.indices.length)}
