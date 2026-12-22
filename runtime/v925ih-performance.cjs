@@ -23,6 +23,8 @@ const report={version:'V9.25-I-H',scope:'Actual canton terrain and full visual b
   });
   assert.ok(r.meshes.exact);assert.equal(r.meshes.objects,24708);assert.ok(r.meshes.pixels>0,'No visible building contribution');
   await page.screenshot({path:out+'/'+name.replace(/ /g,'-')+'-overview.png'});
+  r.visibility=await page.evaluate(async()=>{const h=window.zug3dIG,T=await import('./vendor/three/build/three.module.js');const rt=new T.WebGLRenderTarget(256,256),a=new Uint8Array(256*256*4),b=new Uint8Array(a.length);h.render();const culled=h.stats.culled;h.renderer.setRenderTarget(rt);h.renderer.render(h.scene,h.camera);h.renderer.readRenderTargetPixels(rt,0,0,256,256,a);for(const m of h.buildingBridge.meshes.values())m.visible=true;h.renderer.render(h.scene,h.camera);h.renderer.readRenderTargetPixels(rt,0,0,256,256,b);h.renderer.setRenderTarget(null);rt.dispose();h.render();return {culled,identical:a.every((v,i)=>v===b[i])}});
+  assert.ok(r.visibility.culled>0&&r.visibility.identical);
   r.sharedBuffers=await page.evaluate(()=>{const h=window.zug3dIG;let chunks=0,bytes=0;for(const [k,b] of h.buildings.current.batches){const g=h.buildingBridge.meshes.get(k).geometry;if(b.positions!==g.attributes.position.array||b.normals!==g.attributes.normal.array||b.indices!==g.index.array)throw Error('Unshared buffer '+k);chunks++;bytes+=b.positions.byteLength+b.normals.byteLength+b.indices.byteLength}return {chunks,bytes}});
   assert.ok(r.sharedBuffers.chunks>0&&r.sharedBuffers.bytes>0);
   r.collision=await page.evaluate(()=>{const h=window.zug3dIG,s=h.buildings;
