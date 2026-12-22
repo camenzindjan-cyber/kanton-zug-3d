@@ -9,3 +9,6 @@
 - Run 50935725320/job 157239010931: all steps passed, actual Chromium desktop, Pixel 7 and iPhone XR WebKit ground transition, independent render-surface raycast measured 1.70m clearance, walk, tilt/turn in place and outward pinch restored orbit with original near/far. Canvas backing unchanged; retained full legacy regression. Synthetic touch profiles, not hardware FPS. iPhone XR ground scene 136,121 submitted triangles at entry, 265,548 after rotation; no FPS claims.
 - CI artifact 17495562606 and report 17495976675. Private ZIP delivered, exact CI hash 925b95d530f93143e6c260b73a3899bdcc08bfe32f70f36f01679c590d6517fb, 121 files, root index and CRC verified. No production publication. Rollback V9.13.
 - Next physical iPhone check: slow/fast pinch to ground, walk and look, return to diorama. Building collision open; defer collision work until usability feedback, Android hardware deferred.
+
+## Physical iPhone feedback | 2026-12-22
+User confirms zoom to ground works (screenshot street level). Ground vertical one-finger drag reversed from preferred map convention; wants higher sensitivity. V9.15 changes ground motion direction/gain only. Rollback V9.14. Building collision still open.
