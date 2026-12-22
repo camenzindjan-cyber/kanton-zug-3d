@@ -1,0 +1,10 @@
+test_corrupt (__main__.Tests.test_corrupt) ... ok
+test_exact (__main__.Tests.test_exact) ... ok
+test_wrong_native (__main__.Tests.test_wrong_native) ... ok
+test_wrong_overview (__main__.Tests.test_wrong_overview) ... ok
+test_wrong_placement (__main__.Tests.test_wrong_placement) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.034s
+
+OK
