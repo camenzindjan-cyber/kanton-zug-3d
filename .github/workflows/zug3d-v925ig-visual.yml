@@ -1,0 +1,22 @@
+name: ZUG3D V9.25-I-G Visual regression
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - 'runtime/v925ig-*'
+      - '.github/workflows/zug3d-v925ig-visual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check runtime/v925ig-visual.mjs
+      - run: node --test runtime/v925ig-visual-test.mjs
