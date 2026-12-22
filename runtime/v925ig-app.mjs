@@ -45,7 +45,7 @@ try{
  controls.enabled=false;
  const nativeRatio=Math.min(devicePixelRatio,1.5);let interactive=false,qualityTimer=0;
  const setQuality=active=>{interactive=active;const ratio=active?Math.min(nativeRatio,1):nativeRatio;if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio)};
- const render=()=>{frameId=0;if(closed||document.hidden)return;renderer.render(scene,camera);status.dataset.calls=String(renderer.info.render.calls);status.dataset.triangles=String(renderer.info.render.triangles)};
+ const render=()=>{if(frameId)cancelAnimationFrame(frameId);frameId=0;if(closed||document.hidden)return;renderer.render(scene,camera);status.dataset.calls=String(renderer.info.render.calls);status.dataset.triangles=String(renderer.info.render.triangles)};
  const invalidate=()=>{if(!closed&&!frameId)frameId=requestAnimationFrame(render)};
  function updateStatus(){status.dataset.detail=stream.active.join(',');status.dataset.meshes=String(bridge.meshes.size);status.dataset.buildingMeshes=String(buildingBridge.meshes.size);status.textContent='V9.25-I-G · '+visual.objects+' Gebäude · Diagnose';status.dataset.ready='true'}
  const cameraFocus=()=>{const p=near.mode==='ground'?camera.position:controls.target;return {x:p.x,z:p.z,distance:near.mode==='ground'?0:camera.position.distanceTo(controls.target)}};
