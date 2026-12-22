@@ -1,0 +1,15 @@
+test_cross (__main__.Tests.test_cross) ... ok
+test_inside (__main__.Tests.test_inside) ... ok
+test_invalid_polygon_hull_conservative (__main__.Tests.test_invalid_polygon_hull_conservative) ... Warning 1: Self-intersection at or near point 10 2
+ok
+test_invalid_polygon_hull_inside (__main__.Tests.test_invalid_polygon_hull_inside) ... Warning 1: Self-intersection at or near point 2 2
+ok
+test_lv95_vertical (__main__.Tests.test_lv95_vertical) ... ok
+test_outside (__main__.Tests.test_outside) ... ok
+test_point_projection (__main__.Tests.test_point_projection) ... ok
+test_vertical (__main__.Tests.test_vertical) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.012s
+
+OK

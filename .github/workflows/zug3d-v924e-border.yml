@@ -1,0 +1,51 @@
+name: ZUG3D V9.24-E Robust Boundary Projection
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - '.github/workflows/zug3d-v924e-border.yml'
+      - 'tools/v924e-border.py'
+      - 'tools/v924e-border-test.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  border:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install GDAL
+        run: sudo apt-get update && sudo apt-get install -y python3-gdal
+      - name: Projected face tests
+        run: /usr/bin/python3 tools/v924e-border-test.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v923b-originals
+          run-id: 51029218831
+          github-token: ${{ github.token }}
+          path: input/v923b
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v924c-originals
+          run-id: 51034297359
+          github-token: ${{ github.token }}
+          path: input/v924c
+      - uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v924a-scope
+          run-id: 51033568562
+          github-token: ${{ github.token }}
+          path: input/v924a
+      - name: Combined identity and face projection audit
+        run: /usr/bin/python3 tools/v924e-border.py input/v923b input/v924c input/v924a artifacts/v924e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zug3d-v924e-border
+          path: artifacts/v924e/
+          if-no-files-found: error
+          retention-days: 30

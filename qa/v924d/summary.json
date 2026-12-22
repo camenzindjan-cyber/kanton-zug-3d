@@ -1,0 +1,94 @@
+{
+  "version": "V9.24-D",
+  "sourceTiles": 30,
+  "features": 38676,
+  "bboxScope": {
+    "inside_bbox": 24700,
+    "outside_bbox": 13965,
+    "boundary_review": 11
+  },
+  "exactRepeatedWkbHashes": [],
+  "borderCases": [
+    {
+      "status": "projection_uncertain_review",
+      "error": "invalid nondegenerate face projection",
+      "tile": "1111-43",
+      "fid": 1168,
+      "wkbSha256": "050622d28c154942111d8dbd340e35efc0f724dd9958fd4bcf1f92a5e22dff2e"
+    },
+    {
+      "status": "projection_uncertain_review",
+      "error": "invalid nondegenerate face projection",
+      "tile": "1131-12",
+      "fid": 514,
+      "wkbSha256": "32407b22350961064f6f39b453d2b28db4463545848f6cec4f8748755a33c116"
+    },
+    {
+      "status": "projection_uncertain_review",
+      "error": "invalid nondegenerate face projection",
+      "tile": "1131-12",
+      "fid": 1692,
+      "wkbSha256": "d2926e920d1b59465ea74c9940fc8b16ff276b0d083b53c6d2d3e38b0425462f"
+    },
+    {
+      "status": "projection_uncertain_review",
+      "error": "invalid nondegenerate face projection",
+      "tile": "1131-12",
+      "fid": 1719,
+      "wkbSha256": "37af979a392528d4fff5a550ac19b24adf86cdc5ca1c477c4356a2194b85ab2a"
+    },
+    {
+      "status": "projection_uncertain_review",
+      "error": "invalid nondegenerate face projection",
+      "tile": "1131-13",
+      "fid": 215,
+      "wkbSha256": "59c8155a6c7fd963a2f965593442ea7dc2747101b4aa64c6ec92ae715a90cc59"
+    },
+    {
+      "status": "projection_uncertain_review",
+      "error": "invalid nondegenerate face projection",
+      "tile": "1131-22",
+      "fid": 492,
+      "wkbSha256": "03d9db15944504646528e59c8933d63a539de654f0586efc6541106d3092bbf7"
+    },
+    {
+      "status": "projection_uncertain_review",
+      "error": "invalid nondegenerate face projection",
+      "tile": "1151-21",
+      "fid": 25,
+      "wkbSha256": "0adcf864e7b025637db2e28c0fec2011237ed9fc9a31ae16415660066fd4d05c"
+    },
+    {
+      "status": "projection_uncertain_review",
+      "error": "invalid nondegenerate face projection",
+      "tile": "1151-22",
+      "fid": 6,
+      "wkbSha256": "afea8368ebf33e5db5e8ad64e90ca3c8962c28335b095ad340dd10dde18aa962"
+    },
+    {
+      "status": "projection_uncertain_review",
+      "error": "invalid nondegenerate face projection",
+      "tile": "1152-11",
+      "fid": 420,
+      "wkbSha256": "2457fdf8ccde37140e113ba80a1547d4285a9298b2dacb3a25d246a19d76830f"
+    },
+    {
+      "status": "projection_uncertain_review",
+      "error": "invalid nondegenerate face projection",
+      "tile": "1152-11",
+      "fid": 1116,
+      "wkbSha256": "9154cb6b78a1d8a78afb49e17deffaf1d6abc9f1047946bc11b8d04398e33c5c"
+    },
+    {
+      "status": "projection_uncertain_review",
+      "error": "invalid nondegenerate face projection",
+      "tile": "1152-11",
+      "fid": 1138,
+      "wkbSha256": "5ca4064a0f871451d5f17080f380542c3a911f76594d498ba8c1b8569b255797"
+    }
+  ],
+  "geometryChanged": false,
+  "coverageCertified": false,
+  "releaseAllowed": false,
+  "verificationRunId": 51034775152
+}
