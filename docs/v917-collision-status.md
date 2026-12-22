@@ -6,3 +6,6 @@ Branch work/zug3d-v9. Rückfall V9.16.2. Nutzer hat V9.16.2 auf iPhone als gut f
 
 ## CI 50951892119 – fehlgeschlagen
 Start, Geometrie, Profile und V9.16.2-Baseline grün. Alle drei V9.17 Browserprofile erreichten Bodenansicht und freie Endpunkte, aber der zufällige Prüfweg erzeugte keine Kollision (`must encounter a measured wall in-city`). Kein ZIP-Artefakt. Testkorrektur: feste echte FID 1164-Wandprüfung, Test-only Platzierung bei (-0.3069283435,31.5086264244), Anlauf 3m entlang Wandnormalen, tatsächlicher Kollisionszähler muss steigen, Fortschritt <1.5m, Endpunkt frei. Lokal auf vier gerenderten Geländefenstern bestanden. Laufzeitcode/ZIP unverändert. Browser-CI wiederholen, keine Abschwächung des Kollisionsnachweises.
+
+## CI 50952853991 – bestanden
+Job 157296248581: sämtliche Schritte grün. Drei reale Browserprofile (Chromium Desktop/Pixel 7, WebKit iPhone XR) blockierten bei FID 1164 identisch: 3m Sollbewegung, 1.219726m Fortschritt, 16 blockierte Teilschritte, Endpunkt frei, Augenhöhe 1.70m. Vorherige Gesten-/Streaming-/Profilprüfungen bestanden. ZIP Artefakt 17503835846, Bericht 17503063334; SHA256 identisch mit lokalem ZIP. Library libfile_26cd2e16244c819187e44ad7c1839402. Physischer iPhone-Test noch erforderlich; offene Geometrien bleiben potenzielle Kollisionslücken. Kein Produktionsrelease. Android physisch zurückgestellt.
