@@ -1,0 +1,59 @@
+name: ZUG3D V9.24-B Native Terrain Verification
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths:
+      - '.github/workflows/zug3d-v924b-terrain.yml'
+      - 'tools/v924b-terrain.py'
+      - 'tools/v924b-terrain-test.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  terrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Gate on pinned administrative scope run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for i in $(seq 1 40); do
+            state=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/51033568562" --jq '.conclusion // .status')
+            if [ "$state" = success ]; then exit 0; fi
+            case "$state" in queued|in_progress|waiting|requested|pending) sleep 15;; *) echo "Scope gate: $state"; exit 1;; esac
+          done
+          echo "Scope gate timed out"; exit 1
+      - name: Install GDAL and NumPy
+        run: sudo apt-get update && sudo apt-get install -y python3-gdal python3-numpy
+      - name: Native terrain regression tests
+        run: /usr/bin/python3 tools/v924b-terrain-test.py
+      - name: Retrieve verified administrative scope
+        uses: actions/download-artifact@v4
+        with:
+          name: zug3d-v924a-scope
+          run-id: 51033568562
+          github-token: ${{ github.token }}
+          path: input/v924a
+      - name: Verify 2026 DTM tiles and cross-check existing pilot heights
+        run: /usr/bin/python3 tools/v924b-terrain.py input/v924a qa/v924b/pilot-terrain-manifest.json artifacts/v924b
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('artifacts/v924b/*.json') != ''
+        with:
+          name: zug3d-v924b-native-terrain
+          path: artifacts/v924b/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('artifacts/v924b/*.json') != ''
+        with:
+          name: zug3d-v924b-terrain-report
+          path: artifacts/v924b/*.json
+          if-no-files-found: error
+          retention-days: 30

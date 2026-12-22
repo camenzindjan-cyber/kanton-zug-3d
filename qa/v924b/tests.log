@@ -5,6 +5,6 @@ test_nodata (__main__.Tests.test_nodata) ... ok
 test_pilot_hashes (__main__.Tests.test_pilot_hashes) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.161s
+Ran 5 tests in 0.131s
 
 OK
