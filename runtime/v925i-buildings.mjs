@@ -47,11 +47,11 @@ export function chooseBuildings(coverage,focus,{maxChunks=32,budget=24*MiB,guard
  for(const c of candidates)add(c.name);
  return {names:[...selected].sort(),required:[...must].sort(),bytes,radius,omittedCandidates:candidates.length-(selected.size-must.size)}
 }
-export function makeResident(name,decoded,descriptor){
+export function makeResident(name,decoded,descriptor,shared=null){
  const T=chunkTranslation(descriptor);
  check(decoded.translation.every((v,i)=>v===T[i]),'Decoded translation mismatch');
  check(decoded.positions.length===descriptor.vertexCount*3&&decoded.indices.length===descriptor.indexCount,'Decoded chunk counts');
- const entries=collisionEntries(decoded),normals=buildingNormals(decoded.positions,decoded.indices);
+ const entries=collisionEntries(decoded),normals=shared?.normals??buildingNormals(decoded.positions,decoded.indices);
  return {key:name,positions:decoded.positions,indices:decoded.indices,normals,translation:decoded.translation,objects:decoded.objects,entries,bytes:cost(descriptor)}
 }
 function guarded(coverage,getSnapshot){
@@ -72,9 +72,9 @@ function guarded(coverage,getSnapshot){
  }
 }
 export class BuildingStream{
- constructor(adapter,{maxChunks=32,budget=24*MiB,transitionBudget=48*MiB,guardRadius=180,onSwap=()=>{}}={}){
+ constructor(adapter,{maxChunks=32,budget=24*MiB,transitionBudget=48*MiB,guardRadius=180,onSwap=()=>{},visualBatches=null}={}){
   check(Number.isInteger(maxChunks)&&maxChunks>0&&budget>0&&transitionBudget>=budget&&guardRadius>=50,'Building stream policy');
-  this.adapter=adapter;this.coverage=new BuildingCoverage(adapter.chunks);this.policy={maxChunks,budget,guardRadius};this.transitionBudget=transitionBudget;this.onSwap=onSwap;this.current=null;this.epoch=0;this.pending=null;this.worker=null;this.closed=false;this.stats={loads:0,commits:0,stale:0,errors:0,peakReservedBytes:0};this.collision=guarded(this.coverage,()=>this.current)
+  this.adapter=adapter;this.visualBatches=visualBatches;this.coverage=new BuildingCoverage(adapter.chunks);this.policy={maxChunks,budget,guardRadius};this.transitionBudget=transitionBudget;this.onSwap=onSwap;this.current=null;this.epoch=0;this.pending=null;this.worker=null;this.closed=false;this.stats={loads:0,commits:0,stale:0,errors:0,peakReservedBytes:0};this.collision=guarded(this.coverage,()=>this.current)
  }
  request(focus){check(!this.closed,'Building stream closed');const epoch=++this.epoch;if(this.pending){this.pending.resolve({status:'superseded'});this.stats.stale++}
   const p=new Promise(resolve=>this.pending={focus:{...focus},epoch,resolve});if(!this.worker)this.worker=this.drain();return p
@@ -86,7 +86,7 @@ export class BuildingStream{
   let reserved=previous?.bytes??0;for(const k of plan.names)if(!old.has(k))reserved+=cost(this.coverage.chunks.get(k));
   check(reserved<=this.transitionBudget,'Building transition budget');this.stats.peakReservedBytes=Math.max(this.stats.peakReservedBytes,reserved);
   const batches=new Map(),added=[];
-  for(const k of plan.names){let r=old.get(k);if(!r){this.stats.loads++;const decoded=await this.adapter.building(k);if(this.closed||epoch!==this.epoch){this.stats.stale++;return {status:'superseded'}}r=makeResident(k,decoded,this.adapter.chunks.get(k));added.push(r)}batches.set(k,r)}
+  for(const k of plan.names){let r=old.get(k);if(!r){this.stats.loads++;const shared=this.visualBatches?.get(k);const descriptor=this.adapter.chunks.get(k);const decoded=shared?{...shared,objects:descriptor.objects}:await this.adapter.building(k);if(this.closed||epoch!==this.epoch){this.stats.stale++;return {status:'superseded'}}r=makeResident(k,decoded,descriptor,shared);added.push(r)}batches.set(k,r)}
   if(this.closed||epoch!==this.epoch){this.stats.stale++;return {status:'superseded'}}
   const entries=[...batches.values()].flatMap(r=>r.entries),objects=entries.length;
   check(new Set(entries.map(e=>e.id)).size===objects,'Duplicate building ID in snapshot');for(const k of plan.required)check(batches.has(k),'Missing mandatory coverage');
