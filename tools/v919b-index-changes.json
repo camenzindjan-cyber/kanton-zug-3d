@@ -1,0 +1,38 @@
+[
+  [
+    "V9.18",
+    "V9.19-B"
+  ],
+  [
+    "if(mode==='ground'&&overlay.collision)",
+    "if(overlay.collision)"
+  ],
+  [
+    "status.dataset.terrainBlocks=String(c.terrainBlocks);",
+    "status.dataset.terrainBlocks=String(c.terrainBlocks);status.dataset.sweepBlocks=String(c.sweepBlocks);status.dataset.sweepQueries=String(c.sweeps);status.dataset.volumeBlocks=String(c.volumeBlocks);status.dataset.lastSweepFID=c.lastSweepFID??\"\";"
+  ],
+  [
+    "for(const old of [...ground.children]){ground.remove(old);old.geometry.dispose();}",
+    "const previousHeight=surfaceHeight;surfaceHeight=terrainHeightSampler(m,origin,overview.centers);if(!nearCamera.refresh()){surfaceHeight=previousHeight;for(const mesh of meshes)mesh.geometry.dispose();if(t.band===1)g.dispose();blockedKey=t.key;status.dataset.streamState='blocked';status.textContent='Geländewechsel blockiert – sichere Kameraposition erhalten';retryButton.hidden=false;return;}for(const old of [...ground.children]){ground.remove(old);old.geometry.dispose();}"
+  ],
+  [
+    "surfaceHeight=terrainHeightSampler(m,origin,overview.centers);nearCamera.refresh();",
+    ""
+  ],
+  [
+    "panel.append(activeText);",
+    "panel.append(activeText);\nfunction changeRepair(apply){const previous=new Set(overlay.getActiveIds());apply();if(!nearCamera.validPose()){for(const id of overlay.ids)overlay.setEnabled(id,previous.has(id));syncRepair();activeText.textContent+=' · Profilwechsel blockiert: Kameraposition nicht frei';}else syncRepair();invalidate();}\n"
+  ],
+  [
+    "overlay.setExactProfile(true);syncRepair();invalidate();",
+    "changeRepair(()=>overlay.setExactProfile(true));"
+  ],
+  [
+    "overlay.setExactProfile(false);syncRepair();invalidate();",
+    "changeRepair(()=>overlay.setExactProfile(false));"
+  ],
+  [
+    "overlay.setEnabled(id,b.checked);syncRepair();invalidate();",
+    "changeRepair(()=>overlay.setEnabled(id,b.checked));"
+  ]
+]
