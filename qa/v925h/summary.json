@@ -1,0 +1,286 @@
+{
+  "version": "V9.25-H",
+  "scope": "Actual canton terrain, Chromium desktop and WebKit iPhone emulation; software/headless WebGL, no physical device performance or building collision claim",
+  "profiles": [
+    {
+      "name": "Chromium desktop",
+      "errors": [],
+      "requestFailures": [],
+      "start": {
+        "meshes": 26,
+        "created": 26,
+        "disposed": 0,
+        "swaps": 1,
+        "rejected": 0,
+        "preflightCalls": 1,
+        "rendererGeometries": 26,
+        "calls": 24,
+        "triangles": 1452886,
+        "active": [],
+        "mode": "orbit"
+      },
+      "pixels": {
+        "terrain": 5088,
+        "total": 9216
+      },
+      "transitions": {
+        "first": {
+          "status": "committed",
+          "active": [
+            "2683-1220"
+          ],
+          "added": 4,
+          "removed": 3,
+          "rebuilt": 9,
+          "normalCopies": 10,
+          "cpuBytes": 127880944,
+          "gpuUploadBytes": 49268808
+        },
+        "afterFirst": {
+          "meshes": 27,
+          "created": 30,
+          "disposed": 3,
+          "swaps": 2,
+          "rejected": 0,
+          "preflightCalls": 2,
+          "rendererGeometries": 27,
+          "calls": 9,
+          "triangles": 1108224,
+          "active": [
+            "2683-1220"
+          ],
+          "mode": "orbit"
+        },
+        "failed": {
+          "status": "error",
+          "error": "injected staging rejection after offscreen upload"
+        },
+        "preserved": true,
+        "next": {
+          "status": "committed",
+          "active": [
+            "2684-1220"
+          ],
+          "added": 5,
+          "removed": 5,
+          "rebuilt": 15,
+          "normalCopies": 14,
+          "cpuBytes": 127880944,
+          "gpuUploadBytes": 49268808
+        },
+        "afterSecond": {
+          "meshes": 27,
+          "created": 40,
+          "disposed": 13,
+          "swaps": 3,
+          "rejected": 1,
+          "preflightCalls": 4,
+          "rendererGeometries": 27,
+          "calls": 8,
+          "triangles": 1077010,
+          "active": [
+            "2684-1220"
+          ],
+          "mode": "orbit"
+        },
+        "reset": {
+          "status": "committed",
+          "active": [],
+          "added": 4,
+          "removed": 5,
+          "rebuilt": 9,
+          "normalCopies": 10,
+          "cpuBytes": 97074156,
+          "gpuUploadBytes": 37350552
+        },
+        "afterReset": {
+          "meshes": 26,
+          "created": 44,
+          "disposed": 18,
+          "swaps": 4,
+          "rejected": 1,
+          "preflightCalls": 5,
+          "rendererGeometries": 26,
+          "calls": 7,
+          "triangles": 582212,
+          "active": [],
+          "mode": "orbit"
+        },
+        "focus": {
+          "x": 1001,
+          "z": 5001,
+          "distance": 40
+        }
+      },
+      "camera": {
+        "zoom": true,
+        "nearMode": "near",
+        "groundMode": "ground",
+        "clearance": 1.6999999999999886,
+        "movement": 1.400436286543649,
+        "afterClearance": 1.6999999999999886,
+        "valid": true,
+        "calls": 11
+      },
+      "end": {
+        "error": 0,
+        "stats": {
+          "meshes": 0,
+          "created": 49,
+          "disposed": 49,
+          "swaps": 5,
+          "rejected": 1,
+          "preflightCalls": 6,
+          "rendererGeometries": 0
+        },
+        "closed": "true"
+      },
+      "passed": true
+    },
+    {
+      "name": "WebKit iPhone emulation",
+      "errors": [],
+      "requestFailures": [],
+      "start": {
+        "meshes": 26,
+        "created": 26,
+        "disposed": 0,
+        "swaps": 1,
+        "rejected": 0,
+        "preflightCalls": 1,
+        "rendererGeometries": 26,
+        "calls": 13,
+        "triangles": 924730,
+        "active": [],
+        "mode": "orbit"
+      },
+      "pixels": {
+        "terrain": 6914,
+        "total": 9216
+      },
+      "transitions": {
+        "first": {
+          "status": "committed",
+          "active": [
+            "2683-1220"
+          ],
+          "added": 4,
+          "removed": 3,
+          "rebuilt": 9,
+          "normalCopies": 10,
+          "cpuBytes": 127880944,
+          "gpuUploadBytes": 49268808
+        },
+        "afterFirst": {
+          "meshes": 27,
+          "created": 30,
+          "disposed": 3,
+          "swaps": 2,
+          "rejected": 0,
+          "preflightCalls": 2,
+          "rendererGeometries": 27,
+          "calls": 6,
+          "triangles": 910650,
+          "active": [
+            "2683-1220"
+          ],
+          "mode": "orbit"
+        },
+        "failed": {
+          "status": "error",
+          "error": "injected staging rejection after offscreen upload"
+        },
+        "preserved": true,
+        "next": {
+          "status": "committed",
+          "active": [
+            "2684-1220"
+          ],
+          "added": 5,
+          "removed": 5,
+          "rebuilt": 15,
+          "normalCopies": 14,
+          "cpuBytes": 127880944,
+          "gpuUploadBytes": 49268808
+        },
+        "afterSecond": {
+          "meshes": 27,
+          "created": 40,
+          "disposed": 13,
+          "swaps": 3,
+          "rejected": 1,
+          "preflightCalls": 4,
+          "rendererGeometries": 27,
+          "calls": 6,
+          "triangles": 910854,
+          "active": [
+            "2684-1220"
+          ],
+          "mode": "orbit"
+        },
+        "reset": {
+          "status": "committed",
+          "active": [],
+          "added": 4,
+          "removed": 5,
+          "rebuilt": 9,
+          "normalCopies": 10,
+          "cpuBytes": 97074156,
+          "gpuUploadBytes": 37350552
+        },
+        "afterReset": {
+          "meshes": 26,
+          "created": 44,
+          "disposed": 18,
+          "swaps": 4,
+          "rejected": 1,
+          "preflightCalls": 5,
+          "rendererGeometries": 26,
+          "calls": 5,
+          "triangles": 416056,
+          "active": [],
+          "mode": "orbit"
+        },
+        "focus": {
+          "x": 1001,
+          "z": 5001,
+          "distance": 40
+        }
+      },
+      "camera": {
+        "zoom": true,
+        "nearMode": "near",
+        "groundMode": "ground",
+        "clearance": 1.6999999999999886,
+        "movement": 1.400436286543649,
+        "afterClearance": 1.6999999999999886,
+        "valid": true,
+        "calls": 7
+      },
+      "end": {
+        "error": 0,
+        "stats": {
+          "meshes": 0,
+          "created": 49,
+          "disposed": 49,
+          "swaps": 5,
+          "rejected": 1,
+          "preflightCalls": 6,
+          "rendererGeometries": 0
+        },
+        "closed": "true"
+      },
+      "passed": true
+    }
+  ],
+  "releaseAllowed": false,
+  "browserTested": true,
+  "verificationRunId": 51121143503,
+  "verificationJobId": 157866789651,
+  "conclusion": "success",
+  "failedPriorRun": 51120681262,
+  "failureCause": "Window fetch invoked with cache receiver; fixed shared default fetch wrapper and explicit binding. V9.25-E rerun 51121142932 success.",
+  "localRegressionTests": 31,
+  "notes": "20 F/G tests + 10 E tests + dedicated binding test; local Chromium executable unavailable. Actual browser test in GitHub headless Chromium and WebKit emulated iPhone, no physical iPhone or FPS/RAM claim. Terrain only, no building collision. Prior camera/touch assets byte-identical; source data and main unchanged.",
+  "next": "V9.25-I full-canton building streaming adapter, spatial visibility and collision coverage; preserve source IDs and exact geometry, verify building ground contact against actual rendered terrain, then integrated browser and itch ZIP gate."
+}
