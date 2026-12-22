@@ -1,0 +1,19 @@
+{
+  "version": "V9.25-D",
+  "tiles": 289,
+  "nativeSamples": 72250000,
+  "detailFiles": 289,
+  "overviewFiles": 1,
+  "payloadFiles": 290,
+  "previousPayloadFiles": 1445,
+  "detailBytes": 289000000,
+  "overviewBytes": 3006756,
+  "maxDetailFileBytes": 1000000,
+  "heightResampled": false,
+  "geometryChanged": false,
+  "browserTested": false,
+  "releaseAllowed": false,
+  "verificationRunId": 51111069513,
+  "verificationJobId": 157831256992,
+  "verificationConclusion": "success"
+}

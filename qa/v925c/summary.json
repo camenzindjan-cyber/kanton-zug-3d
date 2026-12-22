@@ -1,0 +1,26 @@
+{
+  "version": "V9.25-C",
+  "sourceObjects": 24708,
+  "renderObjects": 24708,
+  "blockedObjects": 0,
+  "blockedReasons": {},
+  "blockedExamples": [],
+  "sourceTypes": {
+    "TIN": 24662,
+    "MULTIPOLYGON": 46
+  },
+  "triangles": 1752383,
+  "indexedVertices": 925500,
+  "sourceDegenerateTriangles": 30,
+  "maxRenderRoundtripErrorM": 0.000058007819461636245,
+  "maxPolygonPlaneErrorM": 0,
+  "renderBytes": 32134596,
+  "nonIndexedPositionsBytes": 63085788,
+  "chunks": 371,
+  "originalGeometryChanged": false,
+  "releaseAllowed": false,
+  "browserTested": false,
+  "verificationRunId": 51110861828,
+  "verificationJobId": 157830511301,
+  "verificationConclusion": "success"
+}
