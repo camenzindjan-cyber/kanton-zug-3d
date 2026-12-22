@@ -23,6 +23,8 @@ const report={version:'V9.25-I-H',scope:'Actual canton terrain and full visual b
   });
   assert.ok(r.meshes.exact);assert.equal(r.meshes.objects,24708);assert.ok(r.meshes.pixels>0,'No visible building contribution');
   await page.screenshot({path:out+'/'+name.replace(/ /g,'-')+'-overview.png'});
+  r.sharedBuffers=await page.evaluate(()=>{const h=window.zug3dIG;let chunks=0,bytes=0;for(const [k,b] of h.buildings.current.batches){const g=h.buildingBridge.meshes.get(k).geometry;if(b.positions!==g.attributes.position.array||b.normals!==g.attributes.normal.array||b.indices!==g.index.array)throw Error('Unshared buffer '+k);chunks++;bytes+=b.positions.byteLength+b.normals.byteLength+b.indices.byteLength}return {chunks,bytes}});
+  assert.ok(r.sharedBuffers.chunks>0&&r.sharedBuffers.bytes>0);
   r.collision=await page.evaluate(()=>{const h=window.zug3dIG,s=h.buildings;
    let wall=null;
    outer:for(const p of s.current.batches.values())for(const e of p.entries){const P=e.original;for(let i=0;i<P.length;i+=9){const a=P.subarray(i,i+3),b=P.subarray(i+3,i+6),c=P.subarray(i+6,i+9),u=b.map((v,j)=>v-a[j]),v=c.map((v,j)=>v-a[j]),nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0],l=Math.hypot(nx,nz);if(l<1||Math.abs(ny)>l*.4)continue;
