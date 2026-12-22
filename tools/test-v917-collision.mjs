@@ -38,3 +38,21 @@ let tested=0;for(const {id,original:p} of entries){
 }
 assert.equal(tested,40);assert.equal(full.stats().indexed,3459);
 console.log('PASS: '+count+' synthetic/integration checks; 40 measured FID wall crossings blocked; '+JSON.stringify(full.stats()));
+
+// Deterministic browser fixture: surveyed FID 1164 and rendered native terrain.
+// Real terrain at the city-center fine-grid target, not a flat test plane.
+const {TerrainStore,loadOverviewCenters}=await import(pathToFileURL(root+'/v8-streaming.mjs'));
+const {terrainHeightSampler}=await import(pathToFileURL(root+'/near-camera.mjs'));
+const read=async name=>{const b=await fs.readFile(root+'/terrain/'+name);return new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));};
+const overview=await loadOverviewCenters('overview-centers.bin',{fetchImpl:async()=>new Response(await fs.readFile(root+'/terrain/overview-centers.bin'))});
+const store=new TerrainStore(await read('coarse.bin'),id=>read(id+'.bin'),36,overview.centers),origin=idx.origin;
+const x=-.30692834349841425,z=31.50862642443404,dx=1.133429772273129,dz=2.7776495371671506;
+let sampled=0;
+for(const [cx,cy] of [[1240,1240],[1250,1270],[1250,1260],[1260,1270]]){
+ const height=terrainHeightSampler(await store.build(origin,cx,cy,80),origin,overview.centers);
+ assert(full.safe(x,z,height,true),'real FID 1164 start clear');
+ const b=full.stats().blocks,v=full.move(x,z,dx,dz,height),progress=((v.x-x)*dx+(v.z-z)*dz)/3;
+ assert(full.stats().blocks>b&&progress>=0&&progress<1.5,'real FID 1164 must block at native terrain height');
+ assert(full.safe(v.x,v.z,height),'real FID 1164 endpoint clear');sampled++;
+}
+console.log('PASS: targeted FID 1164 wall fixture on '+sampled+' rendered terrain windows, actual collision and clearance');

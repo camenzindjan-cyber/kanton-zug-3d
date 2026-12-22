@@ -12,7 +12,20 @@ async function gesture(page,kind){const n=await page.evaluate(async kind=>{
  const c=document.querySelector('canvas'),x=Math.round(c.clientWidth/2),y=Math.round(c.clientHeight/2),cap=c.setPointerCapture;c.setPointerCapture=()=>{};
  const send=(type,id,dx,dy)=>c.dispatchEvent(new PointerEvent(type,{pointerId:id,pointerType:'touch',isPrimary:id===21,clientX:x+dx,clientY:y+dy,buttons:type==='pointerup'?0:1,bubbles:true,cancelable:true}));
  try{if(kind==='walk'||kind==='back'||kind==='lateral'){const dx=kind==='lateral'?100:0,dy=kind==='walk'?100:kind==='back'?-100:0;send('pointerdown',21,0,0);send('pointermove',21,dx,dy);send('pointerup',21,dx,dy);}
- else if(kind.startsWith('long-')){const [dx,dy]={ 'long-forward':[0,1400], 'long-back':[0,-1400], 'long-left':[1400,0], 'long-right':[-1400,0]}[kind];send('pointerdown',21,0,0);send('pointermove',21,dx,dy);send('pointerup',21,dx,dy);}
+ else if(kind==='wall-fixture'){
+  // Test-only placement near measured FID 1164. No application code or collision state is overridden.
+  const {T,scene,camera}=window.__groundQA,terrain=[];
+  scene.traverse(o=>{if(o.isMesh&&o.material.color?.getHex()===0x82966f)terrain.push(o);});
+  const px=-0.30692834349841425,pz=31.50862642443404,hit=new T.Raycaster(new T.Vector3(px,10000,pz),new T.Vector3(0,-1,0)).intersectObjects(terrain,false)[0];
+  if(!hit)throw Error('FID 1164 fixture terrain missing');
+  camera.position.set(px,hit.point.y+1.7,pz);
+  send('pointerdown',21,0,0);send('pointermove',21,0,0);send('pointerup',21,0,0);
+ }
+ else if(kind==='wall-directed'){
+  const {T,camera}=window.__groundQA,f=camera.getWorldDirection(new T.Vector3());f.y=0;f.normalize();
+  const r=new T.Vector3(-f.z,0,f.x),v=new T.Vector3(1.133429772273129,0,2.7776495371671506),dx=-v.dot(r)/.035,dy=v.dot(f)/.035;
+  send('pointerdown',21,0,0);send('pointermove',21,dx,dy);send('pointerup',21,dx,dy);
+ }
  else if(kind==='pairpan'){send('pointerdown',21,-65,0);send('pointerdown',22,65,0);for(let i=10;i<=40;i+=10){send('pointermove',21,-65+i,0);send('pointermove',22,65+i,0);}send('pointerup',21,-25,0);send('pointerup',22,105,0);}
  else if(kind==='noisy'){send('pointerdown',21,-65,0);send('pointerdown',22,65,0);send('pointermove',21,-35,0);await new Promise(r=>setTimeout(r,55));send('pointermove',22,95,0);send('pointermove',21,5,-13);await new Promise(r=>setTimeout(r,55));send('pointermove',22,100,22);send('pointerup',21,5,-13);send('pointermove',22,104,22);send('pointerup',22,104,22);}
  else if(kind==='look'){send('pointerdown',21,-65,0);send('pointerdown',22,65,0);for(let i=15;i<=60;i+=15){send('pointermove',21,-65,-i);send('pointermove',22,65,-i);}send('pointerup',21,-65,-60);send('pointerup',22,65,-60);}
@@ -32,15 +45,20 @@ const eye=s=>{assert.equal(s.cameraMode,'ground');assert(Number.isFinite(s.clear
  eye(s);assert.equal(s.collisionBuildings,'3459','all measured buildings indexed');
  async function outside(){return page.evaluate(async()=>{const {scene,camera}=window.__groundQA,{createBuildingCollision}=await import('/building-collision.mjs');const entries=[];scene.traverse(o=>{if(o.isMesh&&o.material.color?.getHex()===0xd4c7b5)entries.push({original:o.geometry.attributes.position.array});});const c=createBuildingCollision(entries);return c.safe(camera.position.x,camera.position.z,()=>camera.position.y-1.7);});}
  assert(await outside(),'ground spawn has body clearance from rendered walls');
- const firstBlocks=Number(s.collisionBlocks);
- for(const kind of ['long-forward','long-left','long-back','long-right','long-forward','long-left']){
-  s=await gesture(page,kind);eye(s);assert(await outside(),'ground move must end clear of measured surfaces');result.steps.push(s);if(Number(s.collisionBlocks)>firstBlocks)break;
- }
- assert(Number(s.collisionBlocks)>firstBlocks,'must encounter a measured wall in-city');
+ // The initial spawn may be far from buildings: deterministic wall approach is mandatory.
+ s=await gesture(page,'wall-fixture');eye(s);assert(await outside(),'fixture starts outside wall');
+ assert(Math.hypot(s.position[0]+.30692834349841425,s.position[2]-31.50862642443404)<.01,'fixture position applied');
+ const firstBlocks=Number(s.collisionBlocks),before=s;
+ s=await gesture(page,'wall-directed');eye(s);assert(await outside(),'ground move must end clear of measured surfaces');result.steps.push(s);
+ const normalX=1.133429772273129/3,normalZ=2.7776495371671506/3;
+ const progress=(s.position[0]-before.position[0])*normalX+(s.position[2]-before.position[2])*normalZ;
+ console.log(profile,'FID 1164 measured-wall fixture',JSON.stringify({before:before.position,after:s.position,progress,firstBlocks,blocks:s.collisionBlocks}));
+ assert(Number(s.collisionBlocks)>firstBlocks,'directed FID 1164 wall must block');
+ assert(progress>=0&&progress<1.5,'must stop on starting side of measured wall');
  const look=s;s=await gesture(page,'look');eye(s);assert(Math.hypot(...s.position.map((v,i)=>v-look.position[i]))<.01);assert(Math.abs(s.direction[1]-look.direction[1])>.1);
  const turn=s;s=await gesture(page,'turn');eye(s);assert(Math.hypot(...s.direction.map((v,i)=>v-turn.direction[i]))>.1);assert(Math.hypot(...s.position.map((v,i)=>v-turn.position[i]))<.01);
  assert.equal(s.pixels,initialPixels);
  for(let i=0;i<14&&s.cameraMode!=='orbit';i++){s=await gesture(page,'out');result.steps.push(s);}
  assert.equal(s.cameraMode,'orbit');assert.equal(s.near,1);assert.equal(s.far,30000);assert.deepEqual(result.errors,[]);result.status='passed';console.log(profile,'PASS all 3459 indexed, actual wall blocked, body clearance, ground eye height, tilt/turn, return, stable canvas',JSON.stringify(result.steps.map(s=>({mode:s.cameraMode,clearance:s.clearance,lod:s.lod,triangles:s.submittedTriangles}))));
- }catch(e){result.status='failed';result.failure=String(e);console.error(profile,e);}finally{await browser.close();}
+ }catch(e){result.status='failed';result.failure=String(e);console.error(profile,e,JSON.stringify(result.steps.map(s=>({mode:s.cameraMode,position:s.position,blocks:s.collisionBlocks,clearance:s.clearance}))));}finally{await browser.close();}
  }fs.writeFileSync('v917-collision-report.json',JSON.stringify(report,null,2));if(report.profiles.some(p=>p.status!=='passed'))process.exitCode=1;})().catch(e=>{console.error(e);process.exitCode=1});
