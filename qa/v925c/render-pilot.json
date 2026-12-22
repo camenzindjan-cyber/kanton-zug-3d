@@ -1,0 +1,9 @@
+{
+  "pilotObjects": 3459,
+  "renderObjects": 3459,
+  "blocked": [],
+  "triangles": 271570,
+  "vertices": 142671,
+  "sourceDegenerateTriangles": 20,
+  "maxRoundtripErrorM": 3.0271708965301514e-05
+}

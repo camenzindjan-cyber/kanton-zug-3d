@@ -1,0 +1,15 @@
+test_collapsed (__main__.Tests.test_collapsed) ... ok
+test_concave (__main__.Tests.test_concave) ... ok
+test_float_precision (__main__.Tests.test_float_precision) ... ok
+test_hole (__main__.Tests.test_hole) ... ok
+test_index_exact (__main__.Tests.test_index_exact) ... ok
+test_nonplanar (__main__.Tests.test_nonplanar) ... ok
+test_polygon_source_triangle (__main__.Tests.test_polygon_source_triangle) ... ok
+test_preserve_source_degenerate (__main__.Tests.test_preserve_source_degenerate) ... ok
+test_vertical (__main__.Tests.test_vertical) ... ok
+test_zero_area_bowtie (__main__.Tests.test_zero_area_bowtie) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.026s
+
+OK
