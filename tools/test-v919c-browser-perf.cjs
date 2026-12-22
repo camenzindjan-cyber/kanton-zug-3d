@@ -1,6 +1,6 @@
 const {chromium,webkit,devices}=require('playwright');const assert=require('node:assert/strict'),fs=require('node:fs');
 const before='http://127.0.0.1:8775',after='http://127.0.0.1:8770',report=[];
-const ready=p=>p.waitForFunction(()=>{const d=document.querySelector('#status')?.dataset;return d?.interaction==='idle'&&d.streamState==='ready'&&d.loading==='false'&&d.meshKey===d.targetKey;},{},{timeout:90000});
+const ready=p=>p.waitForFunction(()=>{const d=document.querySelector('#status')?.dataset;return d?.interaction==='idle'&&d.streamState==='ready'&&d.loading==='false'&&d.meshKey===d.targetKey&&!!d.lod;},{},{timeout:90000});
 async function measure(browser,profile,url){
  const page=await browser.newPage({...devices[profile],defaultBrowserType:undefined}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  try{await page.goto(url+'/index.html');await ready(page);
@@ -15,7 +15,7 @@ async function measure(browser,profile,url){
  });
  // Real application, actual pointer events. Observe render camera without changing it.
  await page.evaluate(async()=>{const T=await import('/vendor/three/build/three.module.js'),original=T.Scene.prototype.onAfterRender;T.Scene.prototype.onAfterRender=function(renderer,scene,camera,...rest){window.__perfQA={camera,renderer};return original.call(this,renderer,scene,camera,...rest);};window.dispatchEvent(new Event('resize'));});await page.waitForFunction(()=>!!window.__perfQA);
- for(let i=0;i<15;i++){const mode=await page.locator('#status').getAttribute('data-camera-mode');if(mode==='ground')break;await page.evaluate(()=>{const c=document.querySelector('canvas'),x=c.clientWidth/2,y=c.clientHeight/2,cap=c.setPointerCapture;c.setPointerCapture=()=>{};const e=(type,id,dx)=>c.dispatchEvent(new PointerEvent(type,{pointerType:'touch',pointerId:id,clientX:x+dx,clientY:y,bubbles:true,cancelable:true,buttons:type==='pointerup'?0:1}));try{e('pointerdown',21,-40);e('pointerdown',22,40);e('pointermove',21,-105);e('pointermove',22,105);e('pointerup',21,-105);e('pointerup',22,105);}finally{c.setPointerCapture=cap;}});await ready(page);}
+ for(let i=0;i<15;i++){const mode=await page.locator('#status').getAttribute('data-camera-mode');if(mode==='ground')break;const frameBefore=await page.evaluate(()=>{const c=document.querySelector('canvas'),x=Math.round(c.clientWidth/2),y=Math.round(c.clientHeight/2),cap=c.setPointerCapture;c.setPointerCapture=()=>{};const e=(type,id,dx)=>c.dispatchEvent(new PointerEvent(type,{pointerType:'touch',pointerId:id,isPrimary:id===21,clientX:x+dx,clientY:y,bubbles:true,cancelable:true,buttons:type==='pointerup'?0:1}));try{e('pointerdown',21,-40);e('pointerdown',22,40);e('pointermove',21,-105);e('pointermove',22,105);e('pointerup',21,-105);e('pointerup',22,105);}finally{c.setPointerCapture=cap;}return Number(document.querySelector('#status').dataset.renderCount);});await page.waitForFunction(n=>Number(document.querySelector('#status').dataset.renderCount)>n,frameBefore,{timeout:30000});await ready(page);}
  assert.equal(await page.locator('#status').getAttribute('data-camera-mode'),'ground');
  const actual=await page.evaluate(async()=>{
   const c=document.querySelector('canvas'),d=document.querySelector('#status').dataset,x=c.clientWidth/2,y=c.clientHeight/2,cap=c.setPointerCapture;c.setPointerCapture=()=>{};
@@ -30,7 +30,7 @@ async function measure(browser,profile,url){
  const browser=await engine.launch(engine===chromium?{args:['--enable-unsafe-swiftshader']}:{});const result={profile};report.push(result);
  try{result.baseline=await measure(browser,profile,before);result.candidate=await measure(browser,profile,after);
  assert.deepEqual(result.baseline.collision.outputs,result.candidate.collision.outputs);for(const k of ['queries','blocks','terrainBlocks','sweeps','sweepBlocks','volumeBlocks'])assert.equal(result.baseline.collision.stats[k],result.candidate.collision.stats[k],k);
- for(const k of ['initial','final'])assert(Math.hypot(...result.baseline.actual[k].map((v,i)=>v-result.candidate.actual[k][i]))<.01,k);
+ for(const k of ['initial','final'])assert(Math.hypot(...result.baseline.actual[k].map((v,i)=>v-result.candidate.actual[k][i]))<.01,JSON.stringify({field:k,baseline:result.baseline.actual[k],candidate:result.candidate.actual[k]}));
  assert.deepEqual(result.baseline.actual.canvas,result.candidate.actual.canvas);assert.deepEqual([...new Set(result.baseline.actual.ratios)].sort(),[...new Set(result.candidate.actual.ratios)].sort());
  result.status='PASS';console.log(profile,'matched physics and canvas; software-runner timing',JSON.stringify({baseline:result.baseline.collision.batches,candidate:result.candidate.collision.batches,frames:[result.baseline.actual.frames,result.candidate.actual.frames]}));
  }catch(e){result.status='FAIL';result.error=String(e);console.error(profile,e);}finally{await browser.close();}
