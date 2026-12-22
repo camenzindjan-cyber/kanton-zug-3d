@@ -61,7 +61,7 @@ try{
  }
  let last='';
  const schedule=()=>{setQuality(true);clearTimeout(qualityTimer);qualityTimer=setTimeout(()=>{if(!closed){setQuality(false);invalidate()}},220);invalidate();if(timer)return;timer=setTimeout(()=>{timer=0;const f=cameraFocus(),p=camera.position,k=[f.x,f.z,p.x,p.z].map(v=>Math.floor(v/50)).join(':')+':'+Math.floor(Math.log2(Math.max(1,f.distance)));if(k===last)return;last=k;focus(f).then(r=>{if(r.building.status==='error'||r.terrain.status==='error')last=''}).catch(e=>{status.dataset.error=e.message})},150)};
- await stream.init();const visual=await stageFullBuildings(adapter);buildingBridge.swap({next:visual,previous:null,added:[...visual.batches.values()],removed:[]});const initial=await focus(cameraFocus());if(!buildings.current||initial.building.status==='error'||initial.terrain.status==='error')throw Error('Initial stream failed: '+JSON.stringify(initial));controls.enabled=true;updateStatus();invalidate();
+ await stream.init();const visual=await stageFullBuildings(adapter);buildings.visualBatches=visual.batches;buildingBridge.swap({next:visual,previous:null,added:[...visual.batches.values()],removed:[]});const initial=await focus(cameraFocus());if(!buildings.current||initial.building.status==='error'||initial.terrain.status==='error')throw Error('Initial stream failed: '+JSON.stringify(initial));controls.enabled=true;updateStatus();invalidate();
  controls.addEventListener('change',schedule);
  installMapTouch(T,camera,controls,renderer.domElement,schedule,{near,onEnd:schedule});
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);invalidate()});
