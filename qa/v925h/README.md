@@ -1,0 +1,7 @@
+# V9.25-H – Three.js Terrain-Renderer
+2026-12-22, work/zug3d-v9. Getestete Kamera/Touch-Dateien V9.21-C bytegleich kopiert (SHA256-Gate); Three.js r160/OrbitControls aus geprüftem ursprünglichen ZIP. V9.21-C, main und Daten unverändert.
+- Diagnose-Seite nur Gelände, kein Gebäude- oder Kollisionsbetrieb. V9.25-G-Streaming mit verzögertem Fokusupdate nach Kameraänderung.
+- Geometrie/Normalen/Indizes exakt aus G; Bounds berechnet, Three.js-Frustum-Culling aktiviert. Neue Meshes vor Commit in 1x1-Offscreen-Renderziel mit deaktiviertem Culling gezeichnet und WebGL-Fehler geprüft. Rendererzustand wiederhergestellt; nach Erfolg synchroner Mesh-/Sampler-Swap, alte Geometrien dispose. Fehler vor Commit hält alte Szene.
+- Nähe-/Bodenmodus nutzt den aktuellen Terrain-Sampler; nach LOD-Wechsel refresh. Kamera ohne Gebäudekollision – nur Gelände-Diagnose. Keine physische iPhone-/Android-Prüfung, keine Freigabe. Keine FPS-/RAM-/VRAM-Aussagen.
+- Lokaler Browserstart fehlgeschlagen: Chromium Launcher vorhanden, Binary /usr/lib/chromium/chromium fehlt. Statische JS/Python-Syntaxprüfung, tatsächliche Browserprüfung mittels GitHub Actions: Chromium Desktop und WebKit iPhone-Profil, echte Kanton-Daten, sichtbare Pixel, Upload-/Dispose-Zähler, Frustum, injizierter Fehler, Kamera-Zoom/Bodenhöhe. Emulator kein echter iPhone-Test, Gesten nicht vollständig geprüft.
+- Nächster Schritt: Gebäude-Streaming mit sichtbarer und kollisionsrelevanter Abdeckung; Bodenkontaktprüfungen und sichere Interaktion; danach itch-ZIP-Gate.
