@@ -1,0 +1,95 @@
+name: ZUG3D V9.20-C Exact Profile QA
+on:
+  push:
+    branches: [work/zug3d-v9]
+    paths: ['tools/*v920c*', 'qa/v920c/**', '.github/workflows/zug3d-v920c-profile.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruct verified mobile package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/17456525396/zip" -o base.zip
+          python tools/v9-rebuild-mobile.py base.zip mobile-extracted
+          python tools/rebuild-v98-diagnosis.py mobile-extracted
+          python tools/optimize-v981.py mobile-extracted
+          node tools/test-v981-reuse.mjs mobile-extracted
+          python tools/build-v99-profile.py mobile-extracted
+          python tools/build-v910.py mobile-extracted
+          python tools/build-v9101.py mobile-extracted
+          python tools/build-v9102.py mobile-extracted
+          python tools/build-v911.py mobile-extracted
+          python tools/build-v912.py mobile-extracted
+          python tools/build-v913.py mobile-extracted
+          python tools/build-v914.py mobile-extracted
+          python tools/build-v915.py mobile-extracted
+          python tools/build-v916.py mobile-extracted
+          python tools/build-v9161.py mobile-extracted
+          python tools/build-v9162.py mobile-extracted
+          python tools/build-v917.py mobile-extracted
+          python tools/build-v918.py mobile-extracted
+          python tools/build-v919b.py mobile-extracted
+          python tools/build-v919fix1.py mobile-extracted
+          python tools/build-v919c.py mobile-extracted
+          python tools/build-v920c.py mobile-extracted
+          mkdir -p v920c-results
+          node tools/test-v920c-collision.mjs mobile-extracted v920c-results/collision.json
+          cmp qa/v920c/collision-local.json v920c-results/collision.json
+          node tools/test-v911-profile.mjs mobile-extracted
+          node tools/test-v919fix1-transition.mjs mobile-extracted
+          node tools/test-v9162-gesture.mjs mobile-extracted
+      - name: Desktop and mobile profile tests plus camera regression
+        run: |
+          npm install --prefix /tmp/v9-mobile playwright@1.56.1
+          # Disable only the unrelated Microsoft apt feed (HTTP 403).
+          sudo python - <<'PY'
+          from pathlib import Path
+          import re
+          for path in Path('/etc/apt/sources.list.d').iterdir():
+              if path.suffix not in ('.list', '.sources') or not path.is_file():
+                  continue
+              active = '\n'.join(line for line in path.read_text().splitlines() if not line.lstrip().startswith('#'))
+              urls = re.findall(r'https?://[^\s]+', active)
+              if urls and all(url.startswith('https://packages.microsoft.com/ubuntu/24.04/prod') for url in urls):
+                  path.rename(path.with_name(path.name + '.disabled'))
+                  print('Disabled unrelated Microsoft apt source:', path.name)
+          PY
+          /tmp/v9-mobile/node_modules/.bin/playwright install --with-deps chromium webkit
+          python -m http.server 8770 --bind 127.0.0.1 --directory mobile-extracted >/tmp/v9-mobile-http.log 2>&1 &
+          for i in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8770/index.html -o /dev/null; then break; fi
+            sleep 1
+          done
+          set -o pipefail
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v920c-browser.cjs | tee v920c-browser.log
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v918-browser.cjs | tee v920c-terrain.log
+          NODE_PATH=/tmp/v9-mobile/node_modules node tools/test-v919fix1-browser.cjs | tee v920c-camera.log
+      - name: Build verified itch test ZIP
+        run: python tools/package-v920c.py mobile-extracted ZUG3D-V9.20-C-MOBILE-ITCH.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zug3D-v920c-itch-test
+          path: ZUG3D-V9.20-C-MOBILE-ITCH.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v920c-profile-report
+          path: |
+            v920c-results/
+            v920c-browser-report.json
+            v920c-browser.log
+            v920c-terrain.log
+            v920c-camera.log
+            v918-terrain-report.json
+            v919b1-path-browser-report.json
+            /tmp/v9-mobile-http.log
