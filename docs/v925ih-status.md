@@ -1,0 +1,2 @@
+# V9.25-I-H performance
+2026-12-22, work/zug3d-v9. Run 51144669723: ground entry, movement, 1.7m eye height passed Chromium and WebKit. Run 51145540883: adaptive pixel ratio and idle restoration passed both. Ready 3526/3524 ms; idle overview mean 1375.005/181.567 ms. Container measurements only. No demonstrated interactive speedup yet. Added separate interactive overview benchmark; pending. Original geometry unchanged. Physical device and total memory measurements pending; release blocked. Rollback adaptive resolution: commit dd31e3be6faf396f9b2febd282bd1f3a2f054022.
